@@ -18,7 +18,7 @@ other person. The contract's rules decide where it goes: to the taker on fill, b
 |---|---|---|
 | **OTCEscrow (live)** | `0xD907701A2D96f7D0E7596b02737C9F36446cf5CA` | `contracts/OTCEscrow_v3.sol`. Verified on explorer.bdagexplorer.com |
 | OTCEscrow (original) | `0x3A8716b7260D2F808250d37F4534Ebe22b6C4b8a` | `contracts/OTCEscrow_v3_original.sol`. **Paused**, never had an offer, holds nothing |
-| Owner: 2-of-2 multisig (Trezor + Ledger) | `0x4E2401bFD24c66166fABF9Cc5cD5B6B2c5c860fc` | Since 1 Oct 2026 (block 22975549). Same multisig that owns Nodal and holds Reef's `feeToSetter` |
+| Owner: 2-of-3 multisig (Trezor + 2 Ledgers; 2-of-2 until 9 Oct 2026) | `0x4E2401bFD24c66166fABF9Cc5cD5B6B2c5c860fc` | Since 1 Oct 2026 (block 22975549). Same multisig that owns Nodal and holds Reef's `feeToSetter` |
 | Fee recipient | `0x26bDba7b184df8b88965Bed46AEd6ea0E60fF940` | |
 
 Both sources compile to exactly the deployed runtime code with **Solidity 0.8.24, optimizer on / 200 runs, EVM
