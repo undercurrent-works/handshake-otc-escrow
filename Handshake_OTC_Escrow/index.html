@@ -120,6 +120,15 @@
     color: var(--ink);
     font-family: 'Instrument Sans', sans-serif;
   }
+  /* Backdrop (4 Dec 2026): a harbour at night, two boats tied up side by side, toned to Handshake's silver, fixed behind
+     the page and fading into the background. Boxes stay solid. Dark only. */
+  body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background: linear-gradient(180deg, rgba(5,15,20,.3) 0%, rgba(5,15,20,.2) 40%, rgba(5,15,20,.7) 72%, var(--bg) 96%),
+      url("/assets/hs-backdrop.webp") 60% 50% / cover no-repeat; }
+  @media (max-width: 700px) { body::before { background: linear-gradient(180deg, rgba(5,15,20,.6) 0%, rgba(5,15,20,.5) 40%, rgba(5,15,20,.8) 75%, var(--bg) 100%),
+      url("/assets/hs-backdrop-sm.webp") 68% 30% / auto 70vh no-repeat; } }
+  @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) body::before { display: none; } }
+  :root[data-theme="light"] body::before { display: none; }
   .wrap { max-width: 1180px; margin: 0 auto; padding: 32px 24px 100px; }
   ::selection { background: var(--accent); color: var(--on-accent); }
 
