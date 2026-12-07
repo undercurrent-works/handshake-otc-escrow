@@ -1,0 +1,23 @@
+# Handshake
+
+> Non-custodial peer-to-peer OTC on BlockDAG (chain 1404). A maker names an exact price for BDAG against a token (or the reverse); anyone, or one named wallet, fills it; both sides move wallet to wallet in one transaction. Funds stay in the maker's wallet until the fill, and the contract never holds them between trades. Fee: 0.25% of the BDAG side, capped at 3% in the contract. Public beta: not independently audited, with per-offer limits.
+
+Built by Undercurrent Works, alongside Reef DEX, Nodal and the Kitchen on chain 1404. Security reports: security@handshakeotc.fyi
+
+## Using it
+
+- [Handshake](https://handshakeotc.fyi/): post an offer, browse open offers, fill one. Each open offer shows how its price compares with swapping the same amount on Reef DEX right now, plus the token's Reef liquidity and LP lock.
+- [Embed widget](https://handshakeotc.fyi/embed/): show open offers on another site.
+- [Overview brief (PDF)](https://handshakeotc.fyi/overview.pdf)
+
+## Safety
+
+- Wallets on the OFAC sanctions list can't create or fill offers through the site.
+- Token checks: every token links to its Reef safety report (https://reefdex.fyi/token/?a=<address>); a token with no Reef pool gets a caution.
+- Source and tests: https://github.com/undercurrent-works/handshake-otc-escrow
+
+## Related
+
+- [Reef DEX](https://reefdex.fyi/): the AMM on chain 1404, and its Terminal of every token (https://reefdex.fyi/#terminal)
+- [Nodal](https://www.nodaldex.fyi/): swap aggregator on chain 1404
+- [Reef Sonar](https://t.me/reefsonar): Telegram alerts for chain 1404, including new Handshake offers

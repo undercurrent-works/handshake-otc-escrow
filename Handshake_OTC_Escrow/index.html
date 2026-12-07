@@ -530,6 +530,9 @@
   .offer-reef.better { color: var(--get); }
   .offer-reef.worse { color: var(--danger); }
   .offer-reef a { color: inherit; }
+  .offer-safe { font-size: 12px; color: var(--ink-faint); margin-top: 4px; }
+  .offer-safe.warn { color: var(--dot-warn); }
+  .offer-safe a { color: inherit; text-decoration: underline; }
   .price-check { font-size: 12.5px; line-height: 1.5; color: var(--ink-dim); margin: -4px 0 14px; }
   .price-check:empty { display: none; }
   .quickpick { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
@@ -1826,6 +1829,8 @@ details to be added here before this is used for real.]
     if (!ethers.isAddress(tokenAddr)) { statusEl.textContent = "Enter a valid token address."; statusEl.className = "status-msg error"; return; }
     if (!amountNativeStr || !amountTokenStr) { statusEl.textContent = "Enter both amounts."; statusEl.className = "status-msg error"; return; }
     if (takerInput && !ethers.isAddress(takerInput)) { statusEl.textContent = "Restricted address isn't valid."; statusEl.className = "status-msg error"; return; }
+    if (await isSanctioned(userAddress)) { statusEl.textContent = SANCTION_MSG; statusEl.className = "status-msg error"; return; }
+    if (takerInput && await isSanctioned(takerInput)) { statusEl.textContent = "That wallet is on a sanctions list, so an offer can't be made for it."; statusEl.className = "status-msg error"; return; }
     if (lastVerdict && lastVerdict.level === "warn" && !createArmed) {
       createArmed = true;
       document.getElementById("createBtn").textContent = "Create anyway";
@@ -1987,6 +1992,47 @@ details to be added here before this is used for real.]
     const url = `${location.origin}${location.pathname}#c=4.1&offer=${id}`;
     copyToClipboard(url, btn);
   }
+  // Sanctions screening (Dec 2026, as on Chord OTC): OFAC SDN wallet addresses, checked in the browser before create
+  // and fill. The list is /sanctions/evm.json, refreshed with scripts/update-sanctions.mjs.
+  let SANCTIONED = null;
+  async function loadSanctions() {
+    if (SANCTIONED) return SANCTIONED;
+    try { const j = await (await fetch("/sanctions/evm.json", { cache: "no-cache" })).json(); SANCTIONED = new Set(j.addresses); }
+    catch (e) { return new Set(); }
+    return SANCTIONED;
+  }
+  const isSanctioned = async (a) => !!a && (await loadSanctions()).has(String(a).toLowerCase());
+  const SANCTION_MSG = "This wallet is on a sanctions list, so it can't use Handshake.";
+  loadSanctions();
+
+  // Token safety line on open offers (Dec 2026): Reef Terminal's data for the token (data.reefdex.fyi): liquidity
+  // and how much LP is locked or burned, with a link to its chart and safety report. No Reef pool gets a caution.
+  let reefTerminal = null;
+  async function loadReefTerminal() {
+    if (reefTerminal && Date.now() - reefTerminal.at < 120000) return reefTerminal.byToken;
+    try {
+      const j = await (await fetch("https://data.reefdex.fyi/api/terminal", { signal: AbortSignal.timeout(10000) })).json();
+      const byToken = new Map((j.pools || []).map((p) => [String(p.token).toLowerCase(), p]));
+      reefTerminal = { at: Date.now(), byToken };
+    } catch (e) { if (!reefTerminal) return null; }
+    return reefTerminal.byToken;
+  }
+  async function fillSafety(rows) {
+    const byToken = await loadReefTerminal();
+    if (!byToken) return;
+    rows.filter((r) => r.status === "Open").forEach((r) => {
+      const t = r.o.token.toLowerCase(), p = byToken.get(t), report = `https://reefdex.fyi/token/?a=${r.o.token}`;
+      let cls = "", html;
+      if (!p) { cls = "warn"; html = `No Reef pool for this token, so there's no market price to check against. <a href="${report}" target="_blank" rel="noopener">Check the token's safety report</a> before trading.`; }
+      else {
+        const lp = p.lpLockedPct, liq = p.liquidityBDAG;
+        const bits = [`Reef liquidity ${fmtNum(liq)} ${NATIVE_SYMBOL}`, lp == null ? "LP lock unknown" : `${lp >= 99.95 ? "100" : lp.toFixed(lp >= 10 ? 0 : 1)}% of LP locked or burned`];
+        if ((lp != null && lp < 50) || liq < 10000) cls = "warn";
+        html = `${bits.join(" · ")}${cls ? " (take care)" : ""}. <a href="${report}" target="_blank" rel="noopener">Chart and safety report</a>`;
+      }
+      document.querySelectorAll(`[data-safe-id="${r.id}"]`).forEach((el) => { el.className = "offer-safe" + (cls ? " " + cls : ""); el.innerHTML = html; });
+    });
+  }
   // Compare filling the offer with swapping the same amount on Reef right now (Reef's fee and price impact included).
   const REEF = { ROUTER: "0xbd6fbA41Ab84292163A599510a12d6Bf8B7CCc76", WBDAG: "0x62ba5c4F067989a7f6644488C875bEa69Bfa1FBA" };
   const REEF_ROUTER_ABI = ["function getAmountsOut(uint256,address[]) view returns (uint256[])"];
@@ -2056,6 +2102,7 @@ details to be added here before this is used for real.]
         renderOfferCard(id, o, status, meta).replace('class="offer-card ', 'class="offer-card shared ');
       attachOfferActions();
       fillReefComparisons([{ id, o, status }]);
+      fillSafety([{ id, o, status }]);
       box.scrollIntoView({ behavior: "smooth", block: "start" });
     } catch (e) {
       box.innerHTML = `<div class="shared-head"><span>Shared offer #${id}</span><button type="button" class="link-btn" onclick="history.replaceState(null,'',location.pathname+location.search);showSharedOffer()">Close</button></div><div class="gallery-empty" style="padding:12px 0">Couldn't find offer #${id}. Check the link, or try again in a moment.</div>`;
@@ -2290,6 +2337,7 @@ details to be added here before this is used for real.]
     document.getElementById("loadMoreBtn").style.display = rows.length > shownCount || scanCursor >= 1 ? "" : "none";
     attachOfferActions();
     fillReefComparisons(show);
+    fillSafety(show);
     updateMineTab();
   }
   async function loadOffers(more) {
@@ -2374,7 +2422,7 @@ details to be added here before this is used for real.]
           ${isRestricted ? ` · <span class="private-tag">restricted to ${o.taker.slice(0,6)}…${o.taker.slice(-4)}</span>` : " · open to anyone"}
         </div>
         ${unavailable ? `<div class="offer-meta" style="color:var(--give)">Can't be filled right now: ${isMaker ? "your wallet no longer has the funds or approval for this offer. Top up or re-approve, or cancel it." : "the maker no longer has the funds or approval in their wallet."}</div>` : ""}
-        ${status === "Open" && !unavailable ? `<div class="offer-reef" data-reef-id="${id}"></div>` : ""}
+        ${status === "Open" && !unavailable ? `<div class="offer-reef" data-reef-id="${id}"></div><div class="offer-safe" data-safe-id="${id}"></div>` : ""}
         <div class="offer-actions">${actions}<button type="button" class="link-btn" onclick="copyOfferLink(${id}, this)" title="Copy a link straight to this offer">Copy link</button></div>
         <div class="status-msg" id="offerStatus-${id}"></div>
       </div>
@@ -2400,6 +2448,11 @@ details to be added here before this is used for real.]
         const tx = await contract.cancelOffer(id);
         await tx.wait();
       } else if (action === "fillGivingToken" || action === "fillGivingNative") {
+        const so = await withReadFallback(p => getReadContract(p).getOffer(id));
+        if (await isSanctioned(userAddress) || await isSanctioned(so.maker)) {
+          statusEl.textContent = (await isSanctioned(userAddress)) ? SANCTION_MSG : "This offer's maker is on a sanctions list, so it can't be filled through Handshake.";
+          statusEl.className = "status-msg error"; btn.disabled = false; return;
+        }
         if (!(await withReadFallback(p => getReadContract(p).offerReady(id)))) {
           statusEl.textContent = "This offer can't be filled right now: the maker no longer has the funds or approval in their wallet, or it has expired. Nothing was sent.";
           statusEl.className = "status-msg error";
