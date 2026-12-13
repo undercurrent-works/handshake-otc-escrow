@@ -712,7 +712,9 @@
   @media (max-width:760px){ .apphead .themebtn{width:32px;height:32px} }
   @media (max-width:420px){ header.apphead { gap:4px; padding-left:12px; padding-right:12px; } .apphead .themebtn{width:30px;height:30px} }
   @media (max-width:385px){ .hbrandbtn .name-text { display:none; } }
-  </style>
+  .exactnote { margin:10px 0 0; font-size:12.5px; color:var(--ink-dim); text-align:center; }
+  #uwApprovals .uwa p { color:var(--ink-dim); } #uwApprovals .uwa { border-color:var(--line-strong); }
+</style>
 </head>
 <body>
 <div id="tosGateOverlay" class="tos-gate-overlay" style="display:none;">
@@ -815,6 +817,8 @@
 
       <button class="btn btn-primary btn-full" id="createBtn">Create offer</button>
       <div class="status-msg" id="createStatus"></div>
+      <p class="exactnote">🔒 Handshake only asks your wallet to approve what your open offers need. Never unlimited.</p>
+      <div id="uwApprovals"></div>
     </div>
 
     <div class="panel offers-panel">
@@ -2619,5 +2623,7 @@ details to be added here before this is used for real.]
   paint();
 })();
 </script>
+<script src="approvals.js?v=1"></script>
+<script>UWApprovals.mount(document.getElementById("uwApprovals"), { getReadProvider: function () { return getHealthyReadProvider(); }, getSigner: function () { return signer; }, getAccount: function () { return userAddress; }, app: "Handshake" });</script>
 </body>
 </html>
