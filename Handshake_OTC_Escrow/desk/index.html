@@ -28,7 +28,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/hs.css?v=3">
+<link rel="stylesheet" href="/hs.css?v=4">
 </head>
 <body>
 <div id="tosGateOverlay" class="tos-gate-overlay" style="display:none;">
@@ -441,7 +441,7 @@
         .sort((a, b) => (Number(b.volume24hBDAG) - Number(a.volume24hBDAG)) || (Number(b.liquidityBDAG) - Number(a.liquidityBDAG)));
       if (!list.length) throw new Error("no data");
       const keep = rail.scrollLeft;
-      window.HS_PRICES = Object.fromEntries(list.map((t) => [String(t.token).toLowerCase(), { px: t.priceBDAG, symbol: t.symbol }]));
+      window.HS_PRICES = Object.fromEntries(list.map((t) => [String(t.token).toLowerCase(), { px: t.priceBDAG, symbol: t.symbol, name: t.name }]));
       document.dispatchEvent(new Event("hs-prices"));
       track.innerHTML = list.map((t) => chip(t)).join("") + (still ? "" : list.map((t) => chip(t, true)).join(""));
       rail.scrollLeft = keep;
@@ -1142,25 +1142,54 @@ details to be added here before this is used for real.]
         const f = new ethers.Contract(REEF_FACTORY, ["function allPairsLength() view returns (uint256)", "function allPairs(uint256) view returns (address)"], p);
         const n = Math.min(Number(await f.allPairsLength()), 100);
         const pairs = await Promise.all(Array.from({ length: n }, (_, i) => f.allPairs(i)));
-        const w = REEF.WBDAG.toLowerCase(), out = new Set();
+        const w = REEF.WBDAG.toLowerCase(), out = new Map(); // token -> BDAG in its pool
         await Promise.all(pairs.map(async (pa, idx) => {
           if (REEF_HIDDEN_PAIR_INDEXES.has(idx)) return;
           const c = new ethers.Contract(pa, ["function token0() view returns (address)", "function token1() view returns (address)", "function getReserves() view returns (uint112,uint112,uint32)"], p);
           const [t0, t1, r] = await Promise.all([c.token0(), c.token1(), c.getReserves()]);
           if (r[0] === 0n || r[1] === 0n) return; // empty pool
-          if (t0.toLowerCase() === w) out.add(t1); else if (t1.toLowerCase() === w) out.add(t0);
+          if (t0.toLowerCase() === w) out.set(t1, r[0]); else if (t1.toLowerCase() === w) out.set(t0, r[1]);
         }));
-        return [...out];
+        return [...out.entries()];
       });
-      const metas = await Promise.all(list.map(async (a) => ({ a, m: await getTokenMeta(a) })));
-      const good = metas.filter((x) => x.m.symbol !== "TOKEN").sort((x, y) => x.m.symbol.localeCompare(y.m.symbol));
+      // Token picker (Dec 2026): the 5 deepest Reef pools as quick chips, then "All tokens" opens a searchable list
+      // sorted by pool depth, so the row stays tidy however many tokens get a pool.
+      const metas = await Promise.all(list.map(async ([a, bdag]) => ({ a, bdag: Number(ethers.formatEther(bdag)), m: await getTokenMeta(a) })));
+      const good = metas.filter((x) => x.m.symbol !== "TOKEN").sort((x, y) => y.bdag - x.bdag);
       if (!good.length) return;
-      box.innerHTML = '<span class="qp-label">Tokens with a Reef pool:</span>' + good.map((x) => `<button type="button" data-addr="${x.a}" title="${x.a}">${escHtml(x.m.symbol)}</button>`).join("");
-      box.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => {
+      const TOP = 5;
+      const nm = (x) => ((window.HS_PRICES || {})[x.a.toLowerCase()] || {}).name || "";
+      const k = (v) => v >= 1e6 ? (v / 1e6).toFixed(1).replace(/\.0$/, "") + "M" : v >= 1e3 ? (v / 1e3).toFixed(1).replace(/\.0$/, "") + "K" : v.toFixed(0);
+      const row = (x) => `<li><button type="button" data-addr="${x.a}" title="${x.a}"><b>${escHtml(x.m.symbol)}</b><span class="qn">${escHtml(nm(x))}</span><span class="ql">${k(x.bdag)} BDAG pool</span></button></li>`;
+      box.innerHTML = '<span class="qp-label">Popular on Reef:</span>' +
+        good.slice(0, TOP).map((x) => `<button type="button" data-addr="${x.a}" title="${x.a}">${escHtml(x.m.symbol)}</button>`).join("") +
+        (good.length > TOP ? `<button type="button" class="qp-more" aria-expanded="false">All ${good.length} tokens &#9662;</button>` : "") +
+        `<div class="qp-list" hidden><input type="search" placeholder="Search symbol, name or address" aria-label="Search tokens"><ul>${good.map(row).join("")}</ul><p class="qp-none" hidden>No Reef pool matches. You can still paste any token address above.</p></div>`;
+      const pick = (addr) => {
         const inp = document.getElementById("tokenAddrInput");
-        inp.value = b.dataset.addr;
+        inp.value = addr;
         inp.dispatchEvent(new Event("input", { bubbles: true }));
-      }));
+      };
+      const panel = box.querySelector(".qp-list"), more = box.querySelector(".qp-more"), search = panel.querySelector("input");
+      const close = () => { panel.hidden = true; if (more) { more.setAttribute("aria-expanded", "false"); more.innerHTML = `All ${good.length} tokens &#9662;`; } };
+      box.addEventListener("click", (e) => {
+        const b = e.target.closest("button"); if (!b) return;
+        if (b === more) {
+          const open = panel.hidden; panel.hidden = !open; more.setAttribute("aria-expanded", String(open));
+          more.innerHTML = open ? "Close &#9652;" : `All ${good.length} tokens &#9662;`;
+          if (open) { search.value = ""; search.dispatchEvent(new Event("input")); search.focus(); }
+          return;
+        }
+        if (b.dataset.addr) { pick(b.dataset.addr); close(); }
+      });
+      search.addEventListener("input", () => {
+        const q = search.value.trim().toLowerCase(); let shown = 0;
+        panel.querySelectorAll("li").forEach((li) => {
+          const b = li.firstElementChild, hit = !q || b.textContent.toLowerCase().includes(q) || b.dataset.addr.toLowerCase().includes(q);
+          li.hidden = !hit; if (hit) shown++;
+        });
+        panel.querySelector(".qp-none").hidden = shown > 0;
+      });
     } catch (e) { box.innerHTML = ""; }
   }
   let balSeq = 0;
