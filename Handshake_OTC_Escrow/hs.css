@@ -752,3 +752,16 @@ footer.foot a { color:inherit; text-decoration:underline; }
 .mktfill button:hover { color: var(--ink); border-color: var(--line-strong); }
 .mktfill button.main { color: var(--get); border-color: color-mix(in srgb, var(--get) 55%, transparent); }
 .mktfill small { color: var(--ink-faint); font-size: 11.5px; }
+/* Token picker (Dec 2026): top pools as chips, the rest in a searchable list */
+.quickpick .qp-more { color: var(--get); border-style: dashed; }
+.quickpick .qp-list { flex-basis: 100%; margin-top: 6px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-raised); padding: 8px; }
+.quickpick .qp-list[hidden] { display: none; }
+.quickpick .qp-list input { width: 100%; margin: 0 0 6px; padding: 8px 10px; font-size: 13px; }
+.quickpick .qp-list ul { list-style: none; margin: 0; padding: 0; max-height: 232px; overflow-y: auto; }
+.quickpick .qp-list li[hidden] { display: none; }
+.quickpick .qp-list li button { width: 100%; display: grid; grid-template-columns: auto 1fr auto; align-items: baseline; gap: 10px; text-align: left; background: transparent; border: 0; border-radius: 7px; padding: 8px 8px; font: 500 13px 'Instrument Sans', sans-serif; color: var(--ink); }
+.quickpick .qp-list li button:hover { background: color-mix(in srgb, var(--get) 10%, transparent); }
+.quickpick .qp-list li b { font: 600 12.5px 'JetBrains Mono', monospace; }
+.quickpick .qp-list .qn { color: var(--ink-faint); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.quickpick .qp-list .ql { color: var(--ink-dim); font-size: 12px; white-space: nowrap; }
+.quickpick .qp-none { margin: 6px 4px 2px; font-size: 12.5px; color: var(--ink-faint); }
