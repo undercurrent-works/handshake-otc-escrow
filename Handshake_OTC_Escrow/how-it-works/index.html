@@ -47,53 +47,20 @@
 
   <div class="hero">
     <div>
-      <div class="hero-eyebrow">HOW IT WORKS · YOUR FUNDS STAY IN YOUR WALLET</div>
-      <h1>Trade hand to hand,<br><em>not order to order.</em></h1>
-      <p>Name your price for BDAG or a token and let anyone — or one specific address — fill it. Nothing is deposited: your side stays in your wallet until someone fills, then both sides move in one transaction or not at all. Cancel anytime.</p>
+      <div class="hero-eyebrow">HOW IT WORKS</div>
+      <h1>The detail behind<br><em>every handshake.</em></h1>
+      <p>What happens to your tokens at each step, what nobody can change, how the contract is tested, and answers to common questions.</p>
     </div>
   </div>
 
-  <div class="beta-banner" id="risks">
-    <span class="beta-banner-tag">BETA</span>
-    Experimental software on an early-stage chain. Source is published but not independently audited — start with small amounts. <a href="https://undercurrent-works.pages.dev/security-review/" target="_blank" rel="noopener noreferrer">AI-assisted security review</a> · <a href="#faq-audit" onclick="var d=document.getElementById('faq-audit'); d.open=true; d.scrollIntoView({behavior:'smooth'}); return false;">Read more</a>
-  </div>
-
-  <div class="panel" style="margin-bottom:20px;">
-    <h3 style="margin-bottom:12px;">What Handshake does</h3>
-    <p style="color: var(--ink-dim); font-size: 14px; line-height: 1.7; margin: 0 0 18px; max-width: none;">
-      Handshake is a peer-to-peer OTC contract on chain 1404 that never holds your funds. When you post an offer,
-      the contract records only its terms; your <span style="color:var(--give)">BDAG</span> or
-      <span style="color:var(--get)">ERC-20 token</span> stays in your own wallet, covered by an ordinary approval.
-      When a counterparty fills, both assets move wallet to wallet in one atomic transaction — either the full trade
-      settles, or nothing moves at all. There's no pooled liquidity, no order book matching engine, and nobody,
-      including the contract and us, ever holds your funds in between.
-    </p>
-    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px;">
-      <div>
-        <div style="font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:1px; color:var(--give); margin-bottom:4px;">TWO-WAY OFFERS</div>
-        <div style="font-size:12.5px; color:var(--ink-faint); line-height:1.55;">Give BDAG for a token, or give a token for BDAG — either direction, same contract.</div>
-      </div>
-      <div>
-        <div style="font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:1px; color:var(--private); margin-bottom:4px;">PRIVATE OR OPEN</div>
-        <div style="font-size:12.5px; color:var(--ink-faint); line-height:1.55;">Restrict a deal to one specific wallet, or leave it open for anyone to fill.</div>
-      </div>
-      <div>
-        <div style="font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:1px; color:var(--get); margin-bottom:4px;">CANCEL ANYTIME</div>
-        <div style="font-size:12.5px; color:var(--ink-faint); line-height:1.55;">Makers can cancel an open offer at any time. Nothing was deposited, so there's nothing to wait for.</div>
-      </div>
-      <div>
-        <div style="font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:1px; color:var(--give); margin-bottom:4px;">LIVE MARKET DATA</div>
-        <div style="font-size:12.5px; color:var(--ink-faint); line-height:1.55;">The per-offer limit, total offers, protocol fee, and your wallet/network status at a glance, all read from the chain.</div>
-      </div>
-      <div>
-        <div style="font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:1px; color:var(--private); margin-bottom:4px;">ON-CHAIN HISTORY</div>
-        <div style="font-size:12.5px; color:var(--ink-faint); line-height:1.55;">Recent fills are read straight from contract events — nothing cached, nothing off-chain.</div>
-      </div>
-      <div>
-        <div style="font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:1px; color:var(--get); margin-bottom:4px;">ANY ERC-20 PAIR</div>
-        <div style="font-size:12.5px; color:var(--ink-faint); line-height:1.55;">Not limited to one token — trade BDAG against any ERC-20 contract on chain 1404. Nothing is vetted, so verify a token yourself before trusting it.</div>
-      </div>
-    </div>
+  <div class="panel" style="margin-bottom:20px;" id="steps">
+    <h3>Step by step</h3>
+    <ul class="plain">
+      <li><b>Making an offer:</b> the contract records only the terms and the fee at that moment. Your side stays in your wallet, covered by an approval for exactly that amount (BDAG is offered as WBDAG, see the FAQ).</li>
+      <li><b>Filling an offer:</b> the taker sends their side and, in the same transaction, the contract moves yours to them. It checks each side receives exactly the agreed amount, or the whole trade is undone.</li>
+      <li><b>Cancelling:</b> one transaction, any time. Nothing was deposited, so there is nothing to withdraw. You can also remove the approval under <b>Your approvals</b> on the desk.</li>
+      <li><b>Private offers:</b> lock an offer to one wallet and only that wallet can fill it. Open offers can be filled by anyone.</li>
+    </ul>
   </div>
 
   <div class="panel" style="margin-bottom:20px;" id="security">
@@ -117,18 +84,6 @@
       </div>
     </details>
     <details class="qa">
-      <summary>Check it yourself</summary>
-      <div class="qa-a">
-        The contract (<a data-contract-link href="#" target="_blank" rel="noopener noreferrer" style="color:var(--get); text-decoration:underline;">see the explorer</a>) is published with its full source, so you can check the deployed code matches it. Read the <a href="https://github.com/undercurrent-works/handshake-otc-escrow/blob/main/Handshake_OTC_Escrow/contracts/HandshakeV4.sol" target="_blank" rel="noopener noreferrer" style="color:var(--get); text-decoration:underline;">source</a> and its <a href="https://github.com/undercurrent-works/handshake-otc-escrow/blob/main/Handshake_OTC_Escrow/contracts/HandshakeV4.REVIEW.md" target="_blank" rel="noopener noreferrer" style="color:var(--get); text-decoration:underline;">review notes and tests</a>.
-      </div>
-    </details>
-    <details class="qa">
-      <summary>Atomic by design</summary>
-      <div class="qa-a">
-        Both sides of a trade settle in the same transaction or not at all. There is no delivery step to dispute and no arbiter who could decide in someone's favour.
-      </div>
-    </details>
-    <details class="qa">
       <summary>Found a vulnerability?</summary>
       <div class="qa-a">
         Please report it privately to <a href="mailto:security@handshakeotc.fyi" target="_blank" rel="noopener noreferrer" style="color:var(--get); text-decoration:underline;">security@handshakeotc.fyi</a> rather than posting it publicly, so it can be fixed (or new offers paused) before anyone exploits it.
@@ -136,13 +91,14 @@
     </details>
   </div>
 
-    <div class="panel" style="margin-bottom:20px;" id="tested">
+    <div class="panel" style="margin-bottom:20px;" id="tested"><span id="risks"></span>
     <h3>How it's tested</h3>
     <ul class="plain">
       <li><b>Never holds funds:</b> a test runs thousands of random trades and checks the contract is never left holding anything (<a href="https://github.com/undercurrent-works/handshake-otc-escrow/blob/main/Handshake_OTC_Escrow/contracts/HandshakeV4.REVIEW.md" target="_blank" rel="noopener">review notes</a>).</li>
       <li><b>Pre-audit fixes:</b> v4.1 (24 Nov 2026) carries the fixes from two pre-audit security scans run on Chord OTC, which shares Handshake's design.</li>
       <li><b>Exact approvals:</b> the desk only asks your wallet to approve what your open offers need, never unlimited, and <b>Your approvals</b> on the desk lets you check and revoke old ones.</li>
-      <li><b>Verified source:</b> the contract on chain matches its published source on the explorer.</li>
+      <li><b>Verified source:</b> the <a data-contract-link href="#" target="_blank" rel="noopener noreferrer">contract on chain</a> matches its published <a href="https://github.com/undercurrent-works/handshake-otc-escrow/blob/main/Handshake_OTC_Escrow/contracts/HandshakeV4.sol" target="_blank" rel="noopener">source</a>.</li>
+      <li><b>Earlier review:</b> an <a href="https://undercurrent-works.pages.dev/security-review/" target="_blank" rel="noopener noreferrer">AI-assisted security review</a> (2 Oct 2026) covered the earlier escrow version. Neither it nor the tests are an audit, and neither can rule out bugs.</li>
       <li><b>Not yet:</b> an independent audit. It's on the <a href="/roadmap/">roadmap</a>, paid for from Handshake's own fees or sponsors.</li>
     </ul>
   </div>
@@ -150,22 +106,11 @@
   <div class="panel" style="margin-bottom:20px;" id="faq">
     <h3>FAQ</h3>
     <details class="qa">
-      <summary>Does this only work if both sides use the same currency?</summary>
+      <summary>Is "any ERC-20" safe to trade?</summary>
       <div class="qa-a">
-        No. Every offer pairs two different assets: <span style="color:var(--give)">BDAG</span> on one side and any
-        <span style="color:var(--get)">ERC-20 token</span> on the other. Both move in the same transaction, so
-        mismatched pairs settle just as safely as identical ones.
-      </div>
-    </details>
-    <details class="qa">
-      <summary>Is "any ERC-20" actually safe to trust?</summary>
-      <div class="qa-a">
-        Handshake doesn't vet, allowlist, or restrict which ERC-20 contracts it accepts — it moves
-        whatever token address you or a counterparty enters. That flexibility cuts both ways: a non-standard or
-        deliberately malicious token contract could report a successful transfer without behaving the way a normal
-        token would. The live check under the token address field confirms a contract exists and returns a
-        symbol/decimals — it does not confirm the token is trustworthy. Only trade tokens you've independently
-        verified yourself.
+        Handshake doesn't vet or allowlist tokens: it moves whatever token address you enter. A non-standard or
+        malicious token can behave in ways a normal token wouldn't. The check under the token address field confirms a
+        token contract exists, not that it's trustworthy, so only trade tokens you've checked yourself.
       </div>
     </details>
     <details class="qa">
@@ -204,13 +149,7 @@
     <details class="qa" id="faq-audit">
       <summary>Has this contract been audited?</summary>
       <div class="qa-a">
-        Not by an independent auditor yet. This version (v4) was rebuilt so it never holds funds, and it ships with
-        its own tests, including one that runs thousands of random trades and checks the contract is never left
-        holding anything (<a href="https://github.com/undercurrent-works/handshake-otc-escrow/blob/main/Handshake_OTC_Escrow/contracts/HandshakeV4.REVIEW.md" target="_blank" rel="noopener noreferrer">review notes</a>).
-        The <a href="https://undercurrent-works.pages.dev/security-review/" target="_blank" rel="noopener noreferrer">AI-assisted security review</a>
-        from 2 October 2026 covered the earlier escrow version. Neither is an audit, and neither can rule out bugs.
-        Handshake is experimental, beta software running on an early-stage chain. Start with amounts you're fully
-        comfortable putting at risk.
+        Not by an independent auditor yet. See <a href="#tested">How it's tested</a> above for what has been done; the audit is on the <a href="/roadmap/">roadmap</a>. Start with amounts you're comfortable putting at risk.
       </div>
     </details>
   </div>
