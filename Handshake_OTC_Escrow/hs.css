@@ -743,3 +743,12 @@ a.card { color:inherit; }
 @media (max-width:1000px) { .vtabs a[href="/partners/"] { display:none; } }
 footer.foot { font-family:'Instrument Sans',sans-serif; line-height:1.7; }
 footer.foot a { color:inherit; text-decoration:underline; }
+/* Fill at Reef price (Dec 2026) */
+.mktfill { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 2px 0 14px; }
+.mktfill[hidden] { display: none; }
+.mktfill .mkrate { flex-basis: 100%; font-size: 12.5px; color: var(--ink-dim); }
+.mktfill .mkrate b { color: var(--get); font: 600 12.5px 'JetBrains Mono', monospace; }
+.mktfill button { background: transparent; border: 1px solid var(--line); color: var(--ink-dim); font: 600 12px 'Instrument Sans', sans-serif; padding: 4px 10px; border-radius: 999px; cursor: pointer; }
+.mktfill button:hover { color: var(--ink); border-color: var(--line-strong); }
+.mktfill button.main { color: var(--get); border-color: color-mix(in srgb, var(--get) 55%, transparent); }
+.mktfill small { color: var(--ink-faint); font-size: 11.5px; }
