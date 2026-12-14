@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://handshakeotc.fyi/</loc></url>
+  <url><loc>https://handshakeotc.fyi/desk/</loc></url>
+  <url><loc>https://handshakeotc.fyi/how-it-works/</loc></url>
+  <url><loc>https://handshakeotc.fyi/partners/</loc></url>
+  <url><loc>https://handshakeotc.fyi/roadmap/</loc></url>
   <url><loc>https://handshakeotc.fyi/embed/</loc></url>
 </urlset>

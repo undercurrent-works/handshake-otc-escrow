@@ -40,7 +40,13 @@ external imports and no immutables.
 
 ## Website
 
-`Handshake_OTC_Escrow/index.html` is a single static page (ethers v6 from cdnjs), deployed with Cloudflare Pages.
+The site in `Handshake_OTC_Escrow/` is static (ethers v6 from cdnjs), deployed with Cloudflare Pages:
+
+- `index.html`: the front page (what Handshake is, how a trade works, live figures read from the chain). Old app links
+  to the root (`#c=4.1&offer=…`, `#new&…`, `#trade`, `#market`) are sent on to the desk.
+- `desk/`: the trading app (Trade and Market).
+- `how-it-works/`, `partners/`, `roadmap/`: site pages.
+- `hs.css`: the shared look; `hs-site.js`: the site pages' menu, theme switch and active tab.
 Pushes to `main` redeploy it. The old `otcescrow.pages.dev` address forwards to https://handshakeotc.fyi.
 
 Before sending anything, the page checks the contract's pause state and the per-offer limit, the user's balance, and

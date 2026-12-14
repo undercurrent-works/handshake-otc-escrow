@@ -6,7 +6,10 @@ Built by Undercurrent Works, alongside Reef DEX, Nodal and the Kitchen on chain 
 
 ## Using it
 
-- [Handshake](https://handshakeotc.fyi/): post an offer, browse open offers, fill one. Each open offer shows how its price compares with swapping the same amount on Reef DEX right now, plus the token's Reef liquidity and LP lock.
+- [Handshake](https://handshakeotc.fyi/): what Handshake is, how a trade works, and live figures read from the chain.
+- [OTC desk](https://handshakeotc.fyi/desk/): post an offer, browse open offers, fill one. Each open offer shows how its price compares with swapping the same amount on Reef DEX right now, plus the token's Reef liquidity and LP lock.
+- [How it works](https://handshakeotc.fyi/how-it-works/): what nobody can do (including us), how it's tested, FAQ.
+- [Roadmap](https://handshakeotc.fyi/roadmap/) and [Partners](https://handshakeotc.fyi/partners/).
 - [Embed widget](https://handshakeotc.fyi/embed/): show open offers on another site.
 - [Overview brief (PDF)](https://handshakeotc.fyi/overview.pdf)
 
