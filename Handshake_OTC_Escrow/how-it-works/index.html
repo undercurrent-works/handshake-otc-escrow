@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<title>How Handshake works: security, tests and FAQ</title>
+<meta name="description" content="How Handshake's peer-to-peer OTC works on chain 1404, what nobody can do (including us), how it's tested, and answers to common questions.">
+<link rel="canonical" href="https://handshakeotc.fyi/how-it-works/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://handshakeotc.fyi/how-it-works/">
+<meta property="og:title" content="How Handshake works">
+<meta property="og:description" content="How Handshake's peer-to-peer OTC works on chain 1404, what nobody can do (including us), how it's tested, and answers to common questions.">
+<meta property="og:image" content="https://handshakeotc.fyi/og-image.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://handshakeotc.fyi/og-image.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/hs.css?v=1">
+</head>
+<body class="page">
+<div class="wrap">
+  <header class="apphead">
+    <div class="hbrand">
+      <button type="button" class="hbrandbtn" id="brandBtn" aria-expanded="false" aria-haspopup="menu" aria-controls="appMenu" aria-label="Handshake menu">
+        <span class="mark">⇄</span><span class="name-text">Handshake</span>
+        <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div class="appmenu" id="appMenu" role="menu" hidden>
+        <div class="mgrp"><b>Resources</b><a href="https://undercurrent-works.pages.dev/security-review/" target="_blank" rel="noopener">Security review</a><a href="https://reefdex.fyi/reefguard/" target="_blank" rel="noopener">ReefGuard: bug bounties in SHARK</a><a href="/overview.pdf" target="_blank" rel="noopener">Overview brief (PDF)</a><a href="/embed/">Embed widget for your site</a><a href="mailto:security@handshakeotc.fyi">Report a vulnerability</a></div>
+        <div class="mgrp"><b>Older offers</b><a href="/v4/">v4 offers</a><a href="/v3/">v3 offers</a></div>
+        <div class="mgrp"><b>Learn</b><a href="/">What is Handshake?</a><a href="/how-it-works/">How it works</a><a href="/how-it-works/#security">Security &amp; trust</a><a href="/how-it-works/#faq">FAQ</a><a href="/roadmap/">Roadmap</a><a href="/partners/">Partners</a></div>
+        <div class="mgrp"><b>Also on BlockDAG</b><a href="https://reefdex.fyi" target="_blank" rel="noopener">Reef DEX</a><a href="https://www.nodaldex.fyi" target="_blank" rel="noopener">Nodal</a><a href="https://cookedmeme.fyi" target="_blank" rel="noopener">The Kitchen</a></div>
+        <div class="msoc"><a href="https://x.com/undercurrent107" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4 4 20"/></svg></a><a href="https://t.me/undercurrentworks" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 4-18 7 6 2 2 6 3-4 5 4 2-15Z"/></svg></a><a href="https://github.com/undercurrent-works/handshake-otc-escrow" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1.5-4-2-6-2.5m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a></div>
+      </div>
+    </div>
+    <span class="betapill">Beta</span>
+    <nav class="vtabs" aria-label="Sections"><a data-s="home" href="/">Home</a><a href="/desk/#trade">OTC desk</a><a href="/desk/#market">Market</a><a data-s="learn" href="/how-it-works/">How it works</a><a data-s="partners" href="/partners/">Partners</a></nav>
+    <span class="hspacer"></span>
+    <button class="themebtn" id="themeBtn" type="button" aria-label="Switch theme"></button>
+    <a class="hcta" href="/desk/">Open the desk</a>
+  </header>
+  <main class="views" style="display:block">
+
+  <div class="hero">
+    <div>
+      <div class="hero-eyebrow">HOW IT WORKS · YOUR FUNDS STAY IN YOUR WALLET</div>
+      <h1>Trade hand to hand,<br><em>not order to order.</em></h1>
+      <p>Name your price for BDAG or a token and let anyone — or one specific address — fill it. Nothing is deposited: your side stays in your wallet until someone fills, then both sides move in one transaction or not at all. Cancel anytime.</p>
+    </div>
+  </div>
+
+  <div class="beta-banner" id="risks">
+    <span class="beta-banner-tag">BETA</span>
+    Experimental software on an early-stage chain. Source is published but not independently audited — start with small amounts. <a href="https://undercurrent-works.pages.dev/security-review/" target="_blank" rel="noopener noreferrer">AI-assisted security review</a> · <a href="#faq-audit" onclick="var d=document.getElementById('faq-audit'); d.open=true; d.scrollIntoView({behavior:'smooth'}); return false;">Read more</a>
+  </div>
+
+  <div class="panel" style="margin-bottom:20px;">
+    <h3 style="margin-bottom:12px;">What Handshake does</h3>
+    <p style="color: var(--ink-dim); font-size: 14px; line-height: 1.7; margin: 0 0 18px; max-width: none;">
+      Handshake is a peer-to-peer OTC contract on chain 1404 that never holds your funds. When you post an offer,
+      the contract records only its terms; your <span style="color:var(--give)">BDAG</span> or
+      <span style="color:var(--get)">ERC-20 token</span> stays in your own wallet, covered by an ordinary approval.
+      When a counterparty fills, both assets move wallet to wallet in one atomic transaction — either the full trade
+      settles, or nothing moves at all. There's no pooled liquidity, no order book matching engine, and nobody,
+      including the contract and us, ever holds your funds in between.
+    </p>
+    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px;">
+      <div>
+        <div style="font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:1px; color:var(--give); margin-bottom:4px;">TWO-WAY OFFERS</div>
+        <div style="font-size:12.5px; color:var(--ink-faint); line-height:1.55;">Give BDAG for a token, or give a token for BDAG — either direction, same contract.</div>
+      </div>
+      <div>
+        <div style="font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:1px; color:var(--private); margin-bottom:4px;">PRIVATE OR OPEN</div>
+        <div style="font-size:12.5px; color:var(--ink-faint); line-height:1.55;">Restrict a deal to one specific wallet, or leave it open for anyone to fill.</div>
+      </div>
+      <div>
+        <div style="font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:1px; color:var(--get); margin-bottom:4px;">CANCEL ANYTIME</div>
+        <div style="font-size:12.5px; color:var(--ink-faint); line-height:1.55;">Makers can cancel an open offer at any time. Nothing was deposited, so there's nothing to wait for.</div>
+      </div>
+      <div>
+        <div style="font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:1px; color:var(--give); margin-bottom:4px;">LIVE MARKET DATA</div>
+        <div style="font-size:12.5px; color:var(--ink-faint); line-height:1.55;">The per-offer limit, total offers, protocol fee, and your wallet/network status at a glance, all read from the chain.</div>
+      </div>
+      <div>
+        <div style="font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:1px; color:var(--private); margin-bottom:4px;">ON-CHAIN HISTORY</div>
+        <div style="font-size:12.5px; color:var(--ink-faint); line-height:1.55;">Recent fills are read straight from contract events — nothing cached, nothing off-chain.</div>
+      </div>
+      <div>
+        <div style="font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:1px; color:var(--get); margin-bottom:4px;">ANY ERC-20 PAIR</div>
+        <div style="font-size:12.5px; color:var(--ink-faint); line-height:1.55;">Not limited to one token — trade BDAG against any ERC-20 contract on chain 1404. Nothing is vetted, so verify a token yourself before trusting it.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" style="margin-bottom:20px;" id="security">
+    <h3>Security &amp; trust</h3>
+    <details class="qa">
+      <summary>What nobody can do, including us</summary>
+      <div class="qa-a">
+        The contract never holds your funds, and has no function that could move them other than a fill you or your counterparty agreed to. While an offer is open your asset stays in your wallet; the contract can only use your approval to move exactly the agreed amount to the taker, in the same transaction that pays you. Nobody, including the contract owner, can move it any other way. You can cancel the offer, or remove the approval in your wallet, at any time.
+      </div>
+    </details>
+    <details class="qa">
+      <summary>What the contract owner can change</summary>
+      <div class="qa-a">
+        Only these settings: the fee (hard-capped in the contract at 3%), where fees are paid, per-offer beta limits, and pausing. Each offer records the fee at the moment it's created, so a later fee change never affects an open offer. Pausing stops new offers and fills, but it can't trap anyone: your funds are in your own wallet the whole time, and cancelling always works.
+      </div>
+    </details>
+    <details class="qa">
+      <summary>Who the owner is</summary>
+      <div class="qa-a">
+        A 2-of-3 multisig wallet (<a href="https://explorer.bdagexplorer.com/address/0x4E2401bFD24c66166fABF9Cc5cD5B6B2c5c860fc" target="_blank" rel="noopener noreferrer" style="color:var(--get); text-decoration:underline;">0x4E24…60fc</a>) controlled by separate hardware wallets. Every owner action needs two of them to sign, so no single key can change anything.
+      </div>
+    </details>
+    <details class="qa">
+      <summary>Check it yourself</summary>
+      <div class="qa-a">
+        The contract (<a data-contract-link href="#" target="_blank" rel="noopener noreferrer" style="color:var(--get); text-decoration:underline;">see the explorer</a>) is published with its full source, so you can check the deployed code matches it. Read the <a href="https://github.com/undercurrent-works/handshake-otc-escrow/blob/main/Handshake_OTC_Escrow/contracts/HandshakeV4.sol" target="_blank" rel="noopener noreferrer" style="color:var(--get); text-decoration:underline;">source</a> and its <a href="https://github.com/undercurrent-works/handshake-otc-escrow/blob/main/Handshake_OTC_Escrow/contracts/HandshakeV4.REVIEW.md" target="_blank" rel="noopener noreferrer" style="color:var(--get); text-decoration:underline;">review notes and tests</a>.
+      </div>
+    </details>
+    <details class="qa">
+      <summary>Atomic by design</summary>
+      <div class="qa-a">
+        Both sides of a trade settle in the same transaction or not at all. There is no delivery step to dispute and no arbiter who could decide in someone's favour.
+      </div>
+    </details>
+    <details class="qa">
+      <summary>Found a vulnerability?</summary>
+      <div class="qa-a">
+        Please report it privately to <a href="mailto:security@handshakeotc.fyi" target="_blank" rel="noopener noreferrer" style="color:var(--get); text-decoration:underline;">security@handshakeotc.fyi</a> rather than posting it publicly, so it can be fixed (or new offers paused) before anyone exploits it.
+      </div>
+    </details>
+  </div>
+
+    <div class="panel" style="margin-bottom:20px;" id="tested">
+    <h3>How it's tested</h3>
+    <ul class="plain">
+      <li><b>Never holds funds:</b> a test runs thousands of random trades and checks the contract is never left holding anything (<a href="https://github.com/undercurrent-works/handshake-otc-escrow/blob/main/Handshake_OTC_Escrow/contracts/HandshakeV4.REVIEW.md" target="_blank" rel="noopener">review notes</a>).</li>
+      <li><b>Pre-audit fixes:</b> v4.1 (24 Nov 2026) carries the fixes from two pre-audit security scans run on Chord OTC, which shares Handshake's design.</li>
+      <li><b>Exact approvals:</b> the desk only asks your wallet to approve what your open offers need, never unlimited, and <b>Your approvals</b> on the desk lets you check and revoke old ones.</li>
+      <li><b>Verified source:</b> the contract on chain matches its published source on the explorer.</li>
+      <li><b>Not yet:</b> an independent audit. It's on the <a href="/roadmap/">roadmap</a>, paid for from Handshake's own fees or sponsors.</li>
+    </ul>
+  </div>
+
+  <div class="panel" style="margin-bottom:20px;" id="faq">
+    <h3>FAQ</h3>
+    <details class="qa">
+      <summary>Does this only work if both sides use the same currency?</summary>
+      <div class="qa-a">
+        No. Every offer pairs two different assets: <span style="color:var(--give)">BDAG</span> on one side and any
+        <span style="color:var(--get)">ERC-20 token</span> on the other. Both move in the same transaction, so
+        mismatched pairs settle just as safely as identical ones.
+      </div>
+    </details>
+    <details class="qa">
+      <summary>Is "any ERC-20" actually safe to trust?</summary>
+      <div class="qa-a">
+        Handshake doesn't vet, allowlist, or restrict which ERC-20 contracts it accepts — it moves
+        whatever token address you or a counterparty enters. That flexibility cuts both ways: a non-standard or
+        deliberately malicious token contract could report a successful transfer without behaving the way a normal
+        token would. The live check under the token address field confirms a contract exists and returns a
+        symbol/decimals — it does not confirm the token is trustworthy. Only trade tokens you've independently
+        verified yourself.
+      </div>
+    </details>
+    <details class="qa">
+      <summary>Which tokens can cause problems?</summary>
+      <div class="qa-a">
+        Two kinds. <b>Tokens with a transfer tax</b> (they keep a percentage every time they move): Handshake
+        checks that the receiver gets exactly the agreed amount, so a fill with one of these simply fails and nothing
+        moves. <b>Tokens with a blocklist or pause switch</b>: if the token's owner blocks either wallet or pauses the
+        token, offers in that token can't be filled until it's unblocked. Your funds are never stuck, because they
+        never leave your wallet, and cancelling always works. Check how a token behaves before you trade it.
+      </div>
+    </details>
+    <details class="qa">
+      <summary>What does this site collect about me?</summary>
+      <div class="qa-a">
+        Nothing is sent to us: there are no accounts, no sign-ups and no server of ours behind this page. Your browser talks directly to public BlockDAG RPC endpoints (listed under RPC status below) to read the chain and send transactions you sign, loads its code library from cdnjs and fonts from Google Fonts. Those services see a normal web request from your browser, as with any website. The only thing stored on your device is a note that you accepted the terms, kept in your browser's local storage.
+      </div>
+    </details>
+    <details class="qa">
+      <summary>Why do I need WBDAG to sell BDAG?</summary>
+      <div class="qa-a">
+        Tokens can be approved for a later trade, but plain BDAG can't. So when you offer BDAG, Handshake asks you to
+        hold it as <b>WBDAG</b>: Reef's wrapped BDAG, always exactly 1 BDAG each, which you can unwrap back at any time.
+        The form wraps it for you in one click if needed. The person who fills your offer still receives normal BDAG:
+        the contract unwraps it during the trade.
+      </div>
+    </details>
+    <details class="qa">
+      <summary>Where are my offers from before?</summary>
+      <div class="qa-a">
+        Offers made before the v4.1 upgrade (24 Nov 2026) are on the <a href="/v4/">v4 offers page</a>, where you can
+        still fill or cancel them. Offers on the original escrow (v3), where funds were deposited, are on the
+        <a href="/v3/">older offers page</a>. You can still fill them, or cancel yours there to get your deposit back.
+      </div>
+    </details>
+    <details class="qa" id="faq-audit">
+      <summary>Has this contract been audited?</summary>
+      <div class="qa-a">
+        Not by an independent auditor yet. This version (v4) was rebuilt so it never holds funds, and it ships with
+        its own tests, including one that runs thousands of random trades and checks the contract is never left
+        holding anything (<a href="https://github.com/undercurrent-works/handshake-otc-escrow/blob/main/Handshake_OTC_Escrow/contracts/HandshakeV4.REVIEW.md" target="_blank" rel="noopener noreferrer">review notes</a>).
+        The <a href="https://undercurrent-works.pages.dev/security-review/" target="_blank" rel="noopener noreferrer">AI-assisted security review</a>
+        from 2 October 2026 covered the earlier escrow version. Neither is an audit, and neither can rule out bugs.
+        Handshake is experimental, beta software running on an early-stage chain. Start with amounts you're fully
+        comfortable putting at risk.
+      </div>
+    </details>
+  </div>
+  </main>
+
+  <footer>
+    Handshake is peer-to-peer OTC on BlockDAG (chain 1404). It never holds your funds: you review and sign every transaction. Beta software, not independently audited. Nothing here is financial, investment, legal or tax advice. ·
+    <a href="/how-it-works/">How it works</a> · <a href="/roadmap/">Roadmap</a> · <a href="/partners/">Partners</a> · <a href="https://github.com/undercurrent-works/handshake-otc-escrow" target="_blank" rel="noopener">Source code</a> · built by <a href="https://undercurrent-works.pages.dev" target="_blank" rel="noopener">Undercurrent Works</a>
+  </footer>
+</div>
+<nav class="bottomnav" aria-label="Sections"><a data-s="home" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7M5 10v10h14V10"/></svg><span>Home</span></a><a href="/desk/#trade"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14l-3.5-3.5M20 16H6l3.5 3.5"/></svg><span>Desk</span></a><a href="/desk/#market"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19v-5M10 19V9M15 19v-7M20 19V5"/></svg><span>Market</span></a><a data-s="learn" href="/how-it-works/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg><span>Learn</span></a></nav>
+<script src="/hs-site.js?v=1"></script>
+<script>
+/* Open the question a link points at (#faq-audit etc.), and fill in the contract links. */
+(function () {
+  var CONTRACT = "https://explorer.bdagexplorer.com/address/0xDf55Ac60F6436CD06b221b4Fd7252990EFC5C040";
+  document.querySelectorAll("[data-contract-link]").forEach(function (a) { a.href = CONTRACT; });
+  function open() { var el = location.hash && document.getElementById(location.hash.slice(1)); if (el && el.tagName === "DETAILS") el.open = true; }
+  window.addEventListener("hashchange", open); open();
+})();
+</script>
+</body>
+</html>
