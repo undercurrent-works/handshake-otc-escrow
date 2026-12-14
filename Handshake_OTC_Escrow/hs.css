@@ -741,3 +741,5 @@ a.card { color:inherit; }
 @media (max-width:1240px) { .vtabs a { padding:8px 11px; } }
 @media (max-width:1320px) { header.apphead .wallet-status { display:none; } }
 @media (max-width:1000px) { .vtabs a[href="/partners/"] { display:none; } }
+footer.foot { font-family:'Instrument Sans',sans-serif; line-height:1.7; }
+footer.foot a { color:inherit; text-decoration:underline; }
