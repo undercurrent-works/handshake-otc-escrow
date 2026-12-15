@@ -27,7 +27,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/hs.css?v=4">
+<link rel="stylesheet" href="/hs.css?v=5">
 </head>
 <body class="page">
 <div class="wrap">
@@ -48,6 +48,7 @@
     <span class="betapill">Beta</span>
     <nav class="vtabs" aria-label="Sections"><a data-s="home" href="/">Home</a><a href="/desk/#trade">OTC desk</a><a href="/desk/#market">Market</a><a data-s="learn" href="/how-it-works/">How it works</a><a data-s="partners" href="/partners/">Partners</a></nav>
     <span class="hspacer"></span>
+    <a class="rpcbtn" id="rpcBadge" href="/desk/?rpcs=1" title="BlockDAG network status: tap to see every public RPC" style="text-decoration:none"><span class="rpcdot"></span><span id="rpcTxt">RPC</span></a>
     <button class="themebtn" id="themeBtn" type="button" aria-label="Switch theme"></button>
     <a class="hcta" href="/desk/">Open the desk</a>
   </header>
@@ -59,6 +60,7 @@
       <p>Swap BDAG for any token on chain 1404 at exactly your price. Post an offer, anyone (or one wallet you choose) can fill it, and both sides settle in one transaction. No sign-up, no slippage, and nobody holds your funds, not even Handshake.</p>
       <div class="ctas"><a class="btn btn-primary" href="/desk/">Open the desk</a><a class="btn btn-outline" href="/how-it-works/">How it works</a></div>
       <div class="hnote"><a href="/desk/#market">See open offers</a></div>
+      <p class="netline" id="netLine"><span class="rpcdot"></span><span id="netTxt">Checking the BlockDAG network…</span> <a href="/desk/?rpcs=1">See RPC status</a></p>
     </div>
   </section>
 
@@ -148,6 +150,40 @@
   read("fee").then(function (v) { set("gFee", nf.format(Number(v) / 100) + "%"); }).catch(function () {});
   read("limit").then(function (v) { set("gLimit", v === 0n ? "No limit" : nf.format(Number(v / 10n ** 14n) / 1e4)); }).catch(function () {});
   read("held").then(function (v) { set("gHeld", nf.format(Number(v / 10n ** 14n) / 1e4)); }).catch(function () {});
+})();
+</script>
+<script>
+/* Network status (Dec 2026): the public RPC list (checked by Nodal) plus the latest block from the first endpoint
+   that answers. Shown in the header pill and under the hero; tap through to the full RPC panel. */
+(function () {
+  var badge = document.getElementById("rpcBadge"), txt = document.getElementById("rpcTxt"), line = document.getElementById("netLine"), ntxt = document.getElementById("netTxt");
+  var OK = "up", BAD = "warn";
+  var FALLBACK = ["https://rpc.community.bdag-us.org", "https://rpc.capedag.com", "https://rpc.bdagexplorer.com"];
+  function block(url) {
+    var c = new AbortController(); setTimeout(function () { c.abort(); }, 5000);
+    return fetch(url, { method: "POST", headers: { "content-type": "application/json" }, signal: c.signal,
+      body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "eth_blockNumber", params: [] }) })
+      .then(function (r) { return r.json(); }).then(function (j) { var n = parseInt(j.result, 16); if (!(n > 0)) throw 0; return n; });
+  }
+  function show(ok, usable, total, n) {
+    [badge, line].forEach(function (el) { el.classList.toggle(OK, ok); el.classList.toggle(BAD, !ok); });
+    var count = total ? usable + " of " + total + " public RPCs answering" : "";
+    txt.textContent = ok ? (total ? usable + "/" + total + " RPCs" : "RPC live") : "RPC slow";
+    ntxt.textContent = ok ? "BlockDAG is live" + (n ? " · block " + n.toLocaleString("en-US") : "") + (count ? " · " + count : "")
+      : "BlockDAG RPCs aren't answering right now, so pages may be slow to load." + (count ? " (" + count + ")" : "");
+  }
+  var c = new AbortController(); setTimeout(function () { c.abort(); }, 5000);
+  fetch("https://www.nodaldex.fyi/api/rpcs", { headers: { accept: "application/json" }, signal: c.signal })
+    .then(function (r) { return r.json(); })
+    .then(function (j) { var list = (j && j.rpcs) || []; return { use: list.filter(function (r) { return r && r.usable; }).map(function (r) { return r.url; }), total: list.length }; })
+    .catch(function () { return { use: FALLBACK, total: 0 }; })
+    .then(function (f) {
+      var urls = f.use.length ? f.use : FALLBACK, i = 0;
+      (function next() {
+        if (i >= urls.length) return show(false, f.use.length, f.total, 0);
+        block(urls[i++]).then(function (n) { show(true, f.use.length, f.total, n); }, next);
+      })();
+    });
 })();
 </script>
 </body>

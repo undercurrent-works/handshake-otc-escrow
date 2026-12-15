@@ -765,3 +765,11 @@ footer.foot a { color:inherit; text-decoration:underline; }
 .quickpick .qp-list .qn { color: var(--ink-faint); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .quickpick .qp-list .ql { color: var(--ink-dim); font-size: 12px; white-space: nowrap; }
 .quickpick .qp-none { margin: 6px 4px 2px; font-size: 12.5px; color: var(--ink-faint); }
+/* Front page network status (Dec 2026) */
+.netline { margin: 14px 0 0; font-size: 14px; line-height: 1.6; color: var(--ink-dim); }
+.netline .rpcdot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--ink-faint); margin-right: 8px; vertical-align: 1px; }
+.netline.up .rpcdot { background: var(--dot-ok); box-shadow: 0 0 8px var(--dot-ok); }
+.netline.warn .rpcdot { background: var(--dot-warn); }
+.netline a { margin-left: 6px; white-space: nowrap; color: var(--get); font-weight: 600; text-decoration: none; }
+.netline a:hover { text-decoration: underline; }
+@media (max-width: 640px) { .apphead .rpcbtn { padding: 5px 8px; font-size: 11px; } }
