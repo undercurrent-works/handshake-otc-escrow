@@ -28,7 +28,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/hs.css?v=4">
+<link rel="stylesheet" href="/hs.css?v=5">
 </head>
 <body>
 <div id="tosGateOverlay" class="tos-gate-overlay" style="display:none;">
@@ -1657,6 +1657,8 @@ details to be added here before this is used for real.]
   // Header RPC button: opens the status dialog; its dot shows the latest check result.
   const rpcDialog = document.getElementById("rpcDialog");
   document.getElementById("rpcBadge").addEventListener("click", () => { rpcDialog.showModal(); });
+  // From the front page's network status (?rpcs=1): open the RPC panel straight away.
+  if (new URLSearchParams(location.search).get("rpcs") === "1") setTimeout(() => { try { rpcDialog.showModal(); } catch (e) {} }, 300);
   document.getElementById("rpcClose").addEventListener("click", () => rpcDialog.close());
   rpcDialog.addEventListener("click", (e) => { if (e.target === rpcDialog) rpcDialog.close(); });
   function updateRpcBadge() {
