@@ -28,7 +28,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/hs.css?v=5">
+<link rel="stylesheet" href="/hs.css?v=6">
 </head>
 <body>
 <div id="tosGateOverlay" class="tos-gate-overlay" style="display:none;">
@@ -100,12 +100,10 @@
       <div class="field" id="tokenAddrField">
         <label>ERC-20 token address</label>
         <input type="text" id="tokenAddrInput" placeholder="0x...">
-        <div class="hint">
-          The token's <strong>contract address</strong> on chain 1404 — not your wallet address, and not the token's
-          ticker or name. Find it on the token's official website, its CoinGecko/CoinMarketCap page (look for
-          "Contract"), or a chain 1404 block explorer. Double-check it's the contract on <em>this</em> chain — the
-          same token on a different chain will have a different address and won't work here.
-        </div>
+        <details class="hint addrhelp"><summary>Paste the token's contract address, or pick one below. <u>Where do I find it?</u></summary>
+          On the token's official website, or on a chain 1404 block explorer. It is not your wallet address, and not the
+          token's name. Check that it's the address on <em>this</em> chain: the same token on another chain has a different one.
+        </details>
         <div class="hint" id="tokenSymbolHint"></div>
         <div class="quickpick" id="quickPick" aria-label="Tokens with a Reef pool"></div>
       </div>
@@ -141,22 +139,25 @@
       <div class="tabs">
         <button class="tab-btn active" id="tabAll" type="button">All open</button>
         <button class="tab-btn" id="tabMine" type="button">My offers</button>
+        <button class="btn btn-outline btn-sm" id="refreshBtn">Refresh</button>
       </div>
       <div class="list-controls">
-        <button class="btn btn-outline btn-sm" id="refreshBtn">Refresh</button>
-        <select id="tokFilter" aria-label="Filter by token"><option value="">All tokens</option></select>
-        <select id="sortSel" aria-label="Sort offers">
-          <option value="new">Newest first</option>
-          <option value="old">Oldest first</option>
-          <option value="big">Largest BDAG amount</option>
-          <option value="reef">Best for taker vs Reef</option>
+        <div class="oft" id="ofTok" hidden><button type="button" id="ofTokBtn" aria-haspopup="true" aria-expanded="false" aria-label="Filter by token"><span></span><i aria-hidden="true">&#9662;</i></button>
+          <div class="tokpop" id="ofTokPop" hidden><input id="ofTokQ" type="search" placeholder="Search name or address" autocomplete="off" spellcheck="false" aria-label="Search tokens"><div id="ofTokList"></div></div></div>
+        <div class="ofg" id="ofSide" role="group" aria-label="Buy or sell" hidden><button type="button" data-side="">All</button><button type="button" data-side="buy">Buy</button><button type="button" data-side="sell">Sell</button></div>
+        <select id="sortSel" aria-label="Sort offers" hidden>
+          <option value="reef">Best price</option>
+          <option value="new">Newest</option>
+          <option value="old">Oldest</option>
+          <option value="big">Largest</option>
         </select>
       </div>
       <div class="shared-wrap" id="sharedOffer" style="display:none"></div>
       <div class="offer-list" id="offerList">
         <div class="gallery-empty">Connect your wallet to load offers.</div>
       </div>
-      <button class="btn btn-outline btn-sm" id="loadMoreBtn" style="display:none;margin-top:12px;">Load more</button>
+      <div class="list-foot"><button class="btn btn-outline btn-sm" id="loadMoreBtn" style="display:none">Load more</button>
+      <button type="button" class="link-btn" id="deadBtn" hidden></button></div>
     </div>
   </div>
   </div>
@@ -388,6 +389,11 @@
   </footer>
 </div>
 <nav class="bottomnav" aria-label="Sections"><a href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7M5 10v10h14V10"/></svg><span>Home</span></a><a data-v="trade" href="#trade"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14l-3.5-3.5M20 16H6l3.5 3.5"/></svg><span>Desk</span></a><a data-v="market" href="#market"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19v-5M10 19V9M15 19v-7M20 19V5"/></svg><span>Market</span></a><a href="/how-it-works/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg><span>Learn</span></a></nav>
+<dialog class="walletdlg filldlg" id="fillDialog" aria-labelledby="fillDlgTitle">
+  <h3 id="fillDlgTitle"></h3>
+  <div id="fillDlgBody"></div>
+  <div class="fd-btns"><button type="button" class="btn btn-outline" id="fillDlgNo">Go back</button><button type="button" class="btn btn-primary" id="fillDlgYes"></button></div>
+</dialog>
 <dialog class="walletdlg" id="walletDialog" aria-labelledby="walletDlgTitle">
   <button type="button" class="dclose" id="walletDlgClose" aria-label="Close">&times;</button>
   <h3 id="walletDlgTitle">Wallet</h3>
@@ -1454,12 +1460,23 @@ details to be added here before this is used for real.]
     const out = await withReadFallback((p) => router(p).getAmountsOut(o.amountNative, [REEF.WBDAG, o.token]));
     return { reef: out[out.length - 1], here: o.amountToken, unit: meta.symbol, decimals: meta.decimals, verb: "receive" };
   }
+  // The last result is kept, so a list that's drawn again doesn't flicker. In the short rows only the % fits.
+  let reefHtml = new Map();
+  const pctPill = (p) => (Math.abs(p) < 0.5 ? "same as Reef" : `${Math.abs(p).toFixed(1)}% ${p > 0 ? "better" : "worse"} than Reef`);
+  function putReef(id, html, cls) {
+    reefHtml.set(id, { html, cls });
+    document.querySelectorAll(`[data-reef-id="${id}"]`).forEach((el) => {
+      const pill = el.dataset.pill !== undefined;
+      el.className = (pill ? "or-pill" : "offer-reef") + (cls ? " " + cls : "");
+      if (pill) el.textContent = reefPctById.has(id) ? pctPill(reefPctById.get(id)) : ""; else el.innerHTML = html;
+    });
+  }
   let reefResortTimer = null;
-  function scheduleReefResort() { clearTimeout(reefResortTimer); reefResortTimer = setTimeout(renderOfferList, 400); }
+  function scheduleReefResort() { clearTimeout(reefResortTimer); reefResortTimer = setTimeout(() => { if (!filling) renderOfferList(); }, 700); }
   async function fillReefComparisons(rows) {
     await Promise.all(rows.filter((r) => r.status === "Open").map(async (r) => {
       const els = document.querySelectorAll(`[data-reef-id="${r.id}"]`);
-      if (!els.length) return;
+      if (!els.length && !(ofSort() === "reef" && !reefPctById.has(r.id))) return;
       const meta = tokenMetaCache.get(r.o.token.toLowerCase()) || { symbol: "TOKEN", decimals: 18 };
       let html = "", cls = "";
       if (userAddress && r.o.maker.toLowerCase() === userAddress.toLowerCase()) {
@@ -1467,7 +1484,7 @@ details to be added here before this is used for real.]
           const c = await makerVsReef(r.o.makerGivesNative, r.o.token, r.o.amountNative, r.o.amountToken, Number(r.o.feeBpsAtCreation), meta);
           if (c) { const v = makerVerdict(c); html = "Your offer: " + v.html; cls = v.level === "ok" ? "better" : "worse"; }
         } catch (e) { html = ""; }
-        els.forEach((el) => { el.className = "offer-reef" + (cls ? " " + cls : ""); el.innerHTML = html; });
+        putReef(r.id, html, cls);
         return;
       }
       try {
@@ -1476,13 +1493,13 @@ details to be added here before this is used for real.]
           const pct = (Number(c.here - c.reef) / Number(c.reef)) * 100;
           const firstTime = !reefPctById.has(r.id);
           reefPctById.set(r.id, pct);
-          if (firstTime && document.getElementById("sortSel").value === "reef") scheduleReefResort();
+          if (firstTime && ofSort() === "reef") scheduleReefResort();
           const amt = `${fmtNum(Number(ethers.formatUnits(c.here, c.decimals)))} ${escHtml(c.unit)} here vs ${fmtNum(Number(ethers.formatUnits(c.reef, c.decimals)))} on Reef`;
           if (Math.abs(pct) < 0.5) html = `About the same as swapping on <a href="https://reefdex.fyi/" target="_blank" rel="noopener">Reef</a> right now (${amt}).`;
-          else { cls = pct > 0 ? "better" : "worse"; html = `For the taker: ${Math.abs(pct).toFixed(1)}% ${pct > 0 ? "more" : "less"} than swapping the same amount on <a href="https://reefdex.fyi/" target="_blank" rel="noopener">Reef</a> right now (${amt}).`; }
+          else { cls = pct > 0 ? "better" : "worse"; html = `For the person filling it: ${Math.abs(pct).toFixed(1)}% ${pct > 0 ? "more" : "less"} than swapping the same amount on <a href="https://reefdex.fyi/" target="_blank" rel="noopener">Reef</a> right now (${amt}).`; }
         }
       } catch (e) { html = ""; } // no Reef pool for this token, or the read failed: show nothing
-      els.forEach((el) => { el.className = "offer-reef" + (cls ? " " + cls : ""); el.innerHTML = html; });
+      putReef(r.id, html, cls);
     }));
   }
   // Open a shared offer link: /#offer=12 shows that offer above the list, whatever its status.
@@ -1679,27 +1696,40 @@ details to be added here before this is used for real.]
   // ---- Load & render offers ----
   // Offers are read newest first, 20 at a time in parallel, and kept in a cache so filters,
   // sorting and "Load more" don't re-read the chain. Refresh or switching tabs reloads.
-  function rowMatches(r) {
-    if (r.status === "None") return false;
-    if (currentTab === "mine") {
-      const me = (userAddress || "").toLowerCase();
-      if (r.o.maker.toLowerCase() !== me && r.o.taker.toLowerCase() !== me) return false;
-    } else if (r.status !== "Open") return false;
-    const f = document.getElementById("tokFilter").value;
-    return !f || r.o.token.toLowerCase() === f;
+  // Tokens go by address everywhere, so a copycat with the same name never sits under the real one.
+  const OF = { tok: "", side: "", sort: "", dead: false }, OF_FEW = 4, OF_COMPACT = 8;
+  const openRows = new Set(); // short rows the visitor has opened
+  let filling = 0; // a fill is under way: don't redraw the list under it
+  const sameAddr = (a, b) => !!a && !!b && a.toLowerCase() === b.toLowerCase();
+  const inTab = (r) => r.status !== "None" && (currentTab === "mine" ? sameAddr(r.o.maker, userAddress) || sameAddr(r.o.taker, userAddress) : r.status === "Open");
+  // Can this wallet take it? Your own offers always count as fine: they need to stay in view.
+  const cantFill = (r) => r.status === "Open" && !sameAddr(r.o.maker, userAddress) && (readyById.get(r.id) === false
+    || (r.o.taker !== ethers.ZeroAddress && !sameAddr(r.o.taker, userAddress)) || !!(SANCTIONED && SANCTIONED.has(r.o.maker.toLowerCase())));
+  const hidden = (r) => currentTab === "all" && !OF.dead && cantFill(r);
+  // Buy and sell are from the side of the person filling: "buy" = you pay BDAG and get the token.
+  const rowMatches = (r) => inTab(r) && (!OF.tok || r.o.token.toLowerCase() === OF.tok) && (!OF.side || (OF.side === "sell") === !!r.o.makerGivesNative);
+  const tabRows = () => [...offerCache.values()].filter(inTab);
+  const ofSort = () => OF.sort || (currentTab === "all" && tabRows().filter((r) => !cantFill(r)).length > OF_COMPACT ? "reef" : "new");
+  // How good the price is for the person filling, in %: Reef's real quote once it's read, its pool price until then.
+  function dealPct(r) {
+    if (reefPctById.has(r.id)) return reefPctById.get(r.id);
+    const p = ((window.HS_PRICES || {})[r.o.token.toLowerCase()] || {}).px, m = tokenMetaCache.get(r.o.token.toLowerCase());
+    if (!(p > 0) || !m) return -1e9;
+    const fair = Number(ethers.formatUnits(r.o.amountToken, m.decimals)) * p, nat = Number(ethers.formatEther(r.o.amountNative));
+    return r.o.makerGivesNative ? (nat / fair - 1) * 100 : (fair / nat - 1) * 100;
   }
   function filteredRows() {
-    const rows = [...offerCache.values()].filter(rowMatches);
-    const by = document.getElementById("sortSel").value;
+    const rows = [...offerCache.values()].filter((r) => rowMatches(r) && !hidden(r));
+    const by = ofSort();
     if (by === "old") rows.sort((x, y) => x.id - y.id);
     else if (by === "big") rows.sort((x, y) => (y.o.amountNative > x.o.amountNative ? 1 : y.o.amountNative < x.o.amountNative ? -1 : y.id - x.id));
-    else if (by === "reef") rows.sort((x, y) => (reefPctById.has(y.id) ? reefPctById.get(y.id) : -1e9) - (reefPctById.has(x.id) ? reefPctById.get(x.id) : -1e9) || y.id - x.id);
+    else if (by === "reef") { const d = new Map(rows.map((r) => [r.id, dealPct(r)])); rows.sort((x, y) => d.get(y.id) - d.get(x.id) || y.id - x.id); }
     else rows.sort((x, y) => y.id - x.id);
-    return rows;
+    return OF.dead ? rows.filter((r) => !cantFill(r)).concat(rows.filter(cantFill)) : rows; // the ones you can't fill go last
   }
   async function scanMore(need, seq) {
     // Read further back until `need` matching offers are cached or every offer has been read.
-    while (scanCursor >= 1 && [...offerCache.values()].filter(rowMatches).length < need) {
+    while (scanCursor >= 1 && [...offerCache.values()].filter((r) => rowMatches(r) && !hidden(r)).length < (ofSort() === "new" ? need : Infinity)) { // "best", "largest" and "oldest" need every offer
       const ids = [];
       for (let id = scanCursor; id >= 1 && ids.length < BATCH; id--) ids.push(id);
       scanCursor -= ids.length;
@@ -1710,12 +1740,62 @@ details to be added here before this is used for real.]
     }
     return true;
   }
+  // Same name, another address: say so. Reef's own token list counts too, not only the offers.
+  function sharedName(addr, sym) {
+    const low = String(sym).toLowerCase(), a = addr.toLowerCase();
+    for (const [k, m] of tokenMetaCache) if (k !== a && m.symbol.toLowerCase() === low) return true;
+    return Object.entries(window.HS_PRICES || {}).some(([k, p]) => k !== a && String(p.symbol).toLowerCase() === low);
+  }
+  const shortAddr = (a) => a.slice(0, 6) + "…" + a.slice(-4);
+  function tokenDot(addr, sym) {
+    const h = parseInt(addr.slice(2, 8), 16) % 360;
+    return `<i class="tdot" aria-hidden="true" style="background:radial-gradient(circle at 50% 22%,hsl(${h} 85% 85%),hsl(${h} 62% 48%) 62%,hsl(${h} 70% 16%))">${escHtml(String(sym).slice(0, 1))}</i>`;
+  }
+  let ofToks = []; // [{ addr, sym, name, n }], most offers first
   function updateTokenFilter() {
-    const sel = document.getElementById("tokFilter"), cur = sel.value;
-    const seen = new Map();
-    offerCache.forEach((r) => { const k = r.o.token.toLowerCase(); if (!seen.has(k)) seen.set(k, (tokenMetaCache.get(k) || {}).symbol || k.slice(0, 6) + "…" + k.slice(-4)); });
-    sel.innerHTML = '<option value="">All tokens</option>' + [...seen.entries()].sort((a, b) => a[1].localeCompare(b[1])).map(([k, sym]) => `<option value="${k}">${escHtml(sym)}</option>`).join("");
-    sel.value = seen.has(cur) ? cur : "";
+    const rows = tabRows(), by = new Map();
+    rows.forEach((r) => {
+      if (hidden(r)) return;
+      const k = r.o.token.toLowerCase();
+      const t = by.get(k) || { addr: k, sym: (tokenMetaCache.get(k) || {}).symbol || "TOKEN", name: String(((window.HS_PRICES || {})[k] || {}).name || ""), n: 0 };
+      t.n++; by.set(k, t);
+    });
+    ofToks = [...by.values()].sort((a, b) => b.n - a.n || a.sym.localeCompare(b.sym));
+    const total = ofToks.reduce((n, t) => n + t.n, 0), few = total <= OF_FEW && !OF.tok && !OF.side;
+    document.getElementById("ofTok").hidden = document.getElementById("ofSide").hidden = document.getElementById("sortSel").hidden = few;
+    const t = by.get(OF.tok), sym = t ? t.sym : (tokenMetaCache.get(OF.tok) || {}).symbol;
+    document.querySelector("#ofTokBtn span").innerHTML = OF.tok ? `${tokenDot(OF.tok, sym || "?")}${escHtml(sym || shortAddr(OF.tok))}<small>${t ? t.n : 0}</small>` : `All tokens<small>${total}</small>`;
+    document.querySelectorAll("#ofSide button").forEach((b) => { const on = b.dataset.side === OF.side; b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); });
+    document.getElementById("sortSel").value = ofSort();
+  }
+  function listTokFilter() {
+    const q = document.getElementById("ofTokQ").value.trim().toLowerCase();
+    const hit = ofToks.filter((t) => !q || t.sym.toLowerCase().includes(q) || t.name.toLowerCase().includes(q) || (q.length > 3 && t.addr.includes(q)));
+    document.getElementById("ofTokList").innerHTML = (q ? "" : `<button type="button" data-tok=""${OF.tok ? "" : ' class="on"'}><b>All tokens</b><span class="cnt">${ofToks.reduce((n, t) => n + t.n, 0)}</span></button>`) +
+      hit.map((t) => `<button type="button" data-tok="${t.addr}"${OF.tok === t.addr ? ' class="on"' : ""} title="${t.addr}">${tokenDot(t.addr, t.sym)}<b>${escHtml(t.sym)}</b><small>${shortAddr(t.addr)}${sharedName(t.addr, t.sym) ? '<em>name used twice</em>' : ""}</small><span class="cnt">${t.n}</span></button>`).join("") +
+      (q && !hit.length ? `<p>No open offers for "${escHtml(q)}".</p>` : "");
+  }
+  async function openTokFilter(yes) {
+    const pop = document.getElementById("ofTokPop"), q = document.getElementById("ofTokQ");
+    pop.hidden = !yes; document.getElementById("ofTokBtn").setAttribute("aria-expanded", String(yes));
+    if (!yes) return;
+    q.value = ""; listTokFilter();
+    if (matchMedia("(hover:hover)").matches) q.focus();
+    if (scanCursor >= 1) { // read the older offers too, so the list and its counts are complete
+      const seq = loadSeq;
+      if (!(await scanMore(Infinity, seq))) return;
+      await Promise.all([...new Set([...offerCache.values()].map((r) => r.o.token.toLowerCase()))].map(getTokenMeta));
+      if (seq !== loadSeq) return;
+      updateTokenFilter(); listTokFilter(); if (!filling) renderOfferList();
+    }
+  }
+  async function applyFilter() {
+    shownCount = PAGE; const seq = loadSeq;
+    updateTokenFilter(); renderOfferList();
+    if (scanCursor >= 1 && (await scanMore(shownCount, seq))) {
+      await Promise.all([...new Set([...offerCache.values()].map((r) => r.o.token.toLowerCase()))].map(getTokenMeta));
+      if (seq === loadSeq) { updateTokenFilter(); renderOfferList(); }
+    }
   }
   // "Filled since your last visit": remembered per wallet in this browser only.
   function seenKey() { return "hs_seen_filled_" + (userAddress || "").toLowerCase(); }
@@ -1735,15 +1815,26 @@ details to be added here before this is used for real.]
     const rows = filteredRows();
     const show = rows.slice(0, shownCount);
     const fresh = currentTab === "mine" ? freshIds : new Set();
+    const compact = tabRows().filter((r) => !hidden(r)).length > OF_COMPACT;
     const cards = show.map((r) => {
-      let html = renderOfferCard(r.id, r.o, r.status, tokenMetaCache.get(r.o.token.toLowerCase()));
+      const meta = tokenMetaCache.get(r.o.token.toLowerCase());
+      let html = compact && !openRows.has(r.id) ? renderOfferRow(r.id, r.o, r.status, meta) : renderOfferCard(r.id, r.o, r.status, meta, compact);
       if (fresh.has(r.id)) html = html.replace(`<span class="offer-id">#${r.id}</span>`, `<span class="offer-id">#${r.id}<span class="new-badge">filled since your last visit</span></span>`);
       return html;
     });
-    listEl.innerHTML = cards.length ? cards.join("") : `<div class="gallery-empty">${currentTab === "mine" ? "You have no offers yet." : "No open offers right now. Post one with the form."}</div>`;
+    const dead = currentTab === "all" ? [...offerCache.values()].filter((r) => rowMatches(r) && cantFill(r)).length : 0;
+    const filtered = OF.tok || OF.side;
+    const keep = listEl.scrollTop;
+    listEl.classList.toggle("compact", compact);
+    listEl.innerHTML = cards.length ? cards.join("") : `<div class="gallery-empty">${filtered ? 'No offers match this. <button type="button" class="link-btn" id="ofClear">Show all offers</button>'
+      : currentTab === "mine" ? "You have no offers yet." : dead ? "There's no offer you can fill right now. Post your own with the form." : "No open offers right now. Post one with the form."}</div>`;
+    listEl.scrollTop = keep;
     document.getElementById("loadMoreBtn").style.display = rows.length > shownCount || scanCursor >= 1 ? "" : "none";
+    const deadBtn = document.getElementById("deadBtn");
+    deadBtn.hidden = !dead;
+    deadBtn.textContent = OF.dead ? "Hide the ones you can't fill" : `Show ${dead} you can't fill right now`;
     attachOfferActions();
-    fillReefComparisons(show);
+    fillReefComparisons(ofSort() === "reef" ? rows : show);
     fillSafety(show);
     updateMineTab();
   }
@@ -1757,7 +1848,7 @@ details to be added here before this is used for real.]
     const seq = ++loadSeq;
     if (!more) {
       listEl.innerHTML = '<div class="gallery-empty">Loading offers from the chain…</div>';
-      offerCache = new Map(); reefPctById = new Map(); shownCount = PAGE;
+      offerCache = new Map(); reefPctById = new Map(); reefHtml = new Map(); shownCount = PAGE;
     } else shownCount += PAGE;
     try {
       if (!more) { offerTotal = Number(await withReadFallback((p) => getReadContract(p).totalOffers())); scanCursor = offerTotal; }
@@ -1777,8 +1868,28 @@ details to be added here before this is used for real.]
     }
   }
   document.getElementById("loadMoreBtn").addEventListener("click", () => loadOffers(true));
-  document.getElementById("tokFilter").addEventListener("change", async () => { shownCount = PAGE; const seq = loadSeq; await scanMore(shownCount, seq); renderOfferList(); });
-  document.getElementById("sortSel").addEventListener("change", () => renderOfferList());
+  document.getElementById("sortSel").addEventListener("change", (e) => { OF.sort = e.target.value; applyFilter(); });
+  document.getElementById("ofSide").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { OF.side = b.dataset.side; applyFilter(); } });
+  document.getElementById("deadBtn").addEventListener("click", () => { OF.dead = !OF.dead; updateTokenFilter(); renderOfferList(); });
+  document.getElementById("ofTokBtn").addEventListener("click", () => openTokFilter(document.getElementById("ofTokPop").hidden));
+  document.getElementById("ofTokQ").addEventListener("input", listTokFilter);
+  document.getElementById("ofTokPop").addEventListener("click", (e) => { const b = e.target.closest("[data-tok]"); if (b) { OF.tok = b.dataset.tok; openTokFilter(false); applyFilter(); } });
+  document.getElementById("ofTokPop").addEventListener("keydown", (e) => {
+    const all = [...document.querySelectorAll("#ofTokList button")], i = all.indexOf(document.activeElement), q = document.getElementById("ofTokQ");
+    if (e.key === "ArrowDown") { e.preventDefault(); all[Math.min(all.length - 1, i + 1)]?.focus(); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); (i <= 0 ? q : all[i - 1]).focus(); }
+    else if (e.key === "Enter" && e.target === q && all.length) { e.preventDefault(); all[0].click(); }
+    else if (e.key === "Escape") { openTokFilter(false); document.getElementById("ofTokBtn").focus(); }
+  });
+  document.addEventListener("click", (e) => { if (!document.getElementById("ofTokPop").hidden && !e.composedPath().includes(document.getElementById("ofTok"))) openTokFilter(false); });
+  document.getElementById("offerList").addEventListener("click", (e) => {
+    if (e.target.closest("#ofClear")) { OF.tok = OF.side = ""; applyFilter(); return; }
+    const t = e.target.closest("[data-toggle]"); if (!t || filling) return;
+    const id = Number(t.dataset.toggle);
+    if (openRows.has(id)) openRows.delete(id); else openRows.add(id);
+    renderOfferList();
+    document.querySelector(`#offerList [data-toggle="${id}"]`)?.focus({ preventScroll: true });
+  });
 
   // v4: an open offer can't be filled if the maker has since moved or un-approved their funds.
   const readyById = new Map();
@@ -1790,50 +1901,100 @@ details to be added here before this is used for real.]
     if (st === "Open" && Number(o.expiresAt) && Date.now() / 1000 > Number(o.expiresAt)) return "Expired";
     return st;
   }
-  function renderOfferCard(id, o, status, tokenMeta) {
-    const nativeAmt = ethers.formatEther(o.amountNative);
-    const meta = tokenMeta || { symbol: "TOKEN", decimals: 18 };
-    const tokenAmt = ethers.formatUnits(o.amountToken, meta.decimals);
-    const tokenShort = o.token.slice(0,6) + "…" + o.token.slice(-4);
-    const tokenTag = `<span class="token-tag" title="${o.token}">${meta.symbol} <code>${tokenShort}</code><button type="button" class="copy-btn" onclick="copyToClipboard('${o.token}', this)" title="Copy full address">⧉</button></span>`;
-    const dirClass = o.makerGivesNative ? "dir-give-native" : "dir-give-token";
-    const giveLabel = o.makerGivesNative
-      ? `<span class="give-amt">${nativeAmt} ${NATIVE_SYMBOL}</span><span class="arrow">⇄</span><span class="get-amt">${tokenAmt} ${tokenTag}</span>`
-      : `<span class="give-amt">${tokenAmt} ${tokenTag}</span><span class="arrow">⇄</span><span class="get-amt">${nativeAmt} ${NATIVE_SYMBOL}</span>`;
-
-    const isMaker = o.maker.toLowerCase() === (userAddress || "").toLowerCase();
-    const isRestricted = o.taker !== ethers.ZeroAddress;
-    const unavailable = status === "Open" && readyById.get(Number(id)) === false;
-    const canFill = status === "Open" && !unavailable && !isMaker && (!isRestricted || o.taker.toLowerCase() === (userAddress || "").toLowerCase());
-    const canCancel = (status === "Open" || status === "Expired") && isMaker;
-
-    let actions = "";
-    if (canFill) {
-      const fillFn = o.makerGivesNative ? "fillGivingToken" : "fillGivingNative";
-      actions += `<button class="btn btn-primary btn-sm" data-action="${fillFn}" data-id="${id}">Fill offer</button>`;
-    }
-    if (canCancel) {
-      actions += `<button class="btn btn-danger btn-sm" data-action="cancel" data-id="${id}">Cancel</button>`;
-    }
-
+  // Full amount without a trailing ".0"; shortAmt is the same, shortened to fit a line (the full one is in the tooltip).
+  const fullAmt = (v, dec) => { const [a, b] = ethers.formatUnits(v, dec).split("."); return a.replace(/\B(?=(\d{3})+$)/g, ",") + (b && b !== "0" ? "." + b : ""); };
+  const shortAmt = (v, dec) => fmtNum(Number(ethers.formatUnits(v, dec)));
+  const netNative = (o) => o.amountNative - (o.amountNative * BigInt(o.feeBpsAtCreation || 0)) / 10000n; // what the BDAG side receives, after the fee
+  // Everything a card or row needs, from the viewer's side: what they pay, what they get, and what they can do.
+  function offerView(id, o, status, tokenMeta) {
+    const meta = tokenMeta || { symbol: "TOKEN", decimals: 18 }, sym = escHtml(meta.symbol);
+    const isMaker = sameAddr(o.maker, userAddress), open = status === "Open";
+    const isRestricted = o.taker !== ethers.ZeroAddress, forMe = !isRestricted || sameAddr(o.taker, userAddress);
+    const unavailable = open && readyById.get(Number(id)) === false;
+    const canFill = open && !unavailable && !isMaker && forMe;
+    const canCancel = (open || status === "Expired") && isMaker;
+    // The person filling gets the token when the maker gives it. The fee always comes out of the BDAG.
+    const sells = isMaker ? !o.makerGivesNative : o.makerGivesNative;
+    const tok = (cls) => `<b class="${cls}" title="${fullAmt(o.amountToken, meta.decimals)} ${sym}">${shortAmt(o.amountToken, meta.decimals)} ${sym}</b>`;
+    const bdag = (cls, v) => `<b class="${cls}" title="${fullAmt(v, 18)} ${NATIVE_SYMBOL}${v < o.amountNative ? " after the fee" : ""}">${shortAmt(v, 18)} ${NATIVE_SYMBOL}</b>`;
+    const net = netNative(o);
+    const who = isMaker ? ["You give", "You get"] : open ? ["You pay", "You get"] : ["Taker pays", "Taker gets"];
+    const pay = sells ? tok("give-amt") : bdag("give-amt", o.amountNative), get = sells ? bdag("get-amt", net) : tok("get-amt");
+    const verb = isMaker ? (sells ? "Selling" : "Buying") : open ? (sells ? "You sell" : "You buy") : (sells ? "Sell" : "Buy");
+    const side = `<span class="side ${isMaker ? "own" : sells ? "sell" : "buy"}">${verb} ${sym}</span>`;
+    const rowSide = side.replace(` ${sym}</span>`, "</span>"); // the amounts next to it name the token
+    const nat = Number(ethers.formatEther(o.amountNative)), t = Number(ethers.formatUnits(o.amountToken, meta.decimals));
+    const each = nat > 0 && t > 0 ? `1 ${sym} = ${fmtNum(nat / t)} ${NATIVE_SYMBOL}` : "";
+    const actions = (canFill ? `<button class="btn btn-primary btn-sm" data-action="${o.makerGivesNative ? "fillGivingToken" : "fillGivingNative"}" data-id="${id}">${isRestricted ? "Accept" : "Fill offer"}</button>` : "")
+      + (canCancel ? `<button class="btn btn-danger btn-sm" data-action="cancel" data-id="${id}">Cancel</button>` : "");
+    return { meta, sym, isMaker, open, isRestricted, unavailable, sells, who, pay, get, side, rowSide, each, actions, dirClass: sells ? "dir-give-native" : "dir-give-token" };
+  }
+  const reefSlot = (id, pill) => { const h = reefHtml.get(Number(id)), p = reefPctById.get(Number(id)); return pill
+    ? `<span class="or-pill${h && h.cls ? " " + h.cls : ""}" data-pill data-reef-id="${id}">${p === undefined ? "" : pctPill(p)}</span>`
+    : `<div class="offer-reef${h && h.cls ? " " + h.cls : ""}" data-reef-id="${id}">${h ? h.html : ""}</div>`; };
+  const nameTwice = (o, v) => (sharedName(o.token, v.meta.symbol) ? ` <span class="twice" title="Another token on this chain has the same name. Check the address: ${o.token}">${shortAddr(o.token)}</span>` : "");
+  // One offer as a short row, used once there are more than eight. Tapping "Details" opens the full card in its place.
+  function renderOfferRow(id, o, status, tokenMeta) {
+    const v = offerView(id, o, status, tokenMeta);
+    const state = v.unavailable ? '<span class="or-pill worse">can\'t be filled now</span>' : !v.open ? `<span class="offer-badge ${status.toLowerCase()}">${status.toLowerCase()}</span>` : v.isMaker ? "" : reefSlot(id, true);
+    return `<div class="offer-card row ${v.dirClass}${v.unavailable ? " stale" : ""}" data-offer-id="${id}">
+        <div class="or-main"><div class="or-l1">${v.rowSide}${v.pay} <span class="arrow">&rarr;</span> ${v.get}</div>
+          <div class="or-l2"><span class="offer-id">#${id}</span><span>${v.each}</span>${nameTwice(o, v)}${v.isRestricted ? '<span class="private-tag">private</span>' : ""}${state}<button type="button" class="or-more" data-toggle="${id}" aria-expanded="false">Details</button></div></div>
+        <div class="or-act">${v.actions.replace("Fill offer", "Fill")}</div>
+        <div class="status-msg"></div>
+      </div>`;
+  }
+  function renderOfferCard(id, o, status, tokenMeta, canClose) {
+    const v = offerView(id, o, status, tokenMeta);
     return `
-      <div class="offer-card ${dirClass}" data-offer-id="${id}">
+      <div class="offer-card ${v.dirClass}${v.unavailable ? " stale" : ""}" data-offer-id="${id}">
         <div class="top-row">
-          <span class="offer-id">#${id}</span>
-          <span class="offer-badge ${status.toLowerCase()}">${status.toLowerCase()}</span>
+          <span class="tr-l">${v.side}<span class="offer-id">#${id}</span></span>
+          ${canClose ? `<button type="button" class="or-more" data-toggle="${id}" aria-expanded="true">Close</button>` : v.unavailable ? '<span class="offer-badge cancelled">can\'t be filled now</span>' : `<span class="offer-badge ${status.toLowerCase()}">${status.toLowerCase()}</span>`}
         </div>
-        <div class="offer-trade">${giveLabel}</div>
-        <div class="offer-rate">${offerRateText(o, meta)}</div>
+        <div class="offer-trade"><div><small>${v.who[0]}</small>${v.pay}</div><span class="arrow" aria-hidden="true">&rarr;</span><div><small>${v.who[1]}</small>${v.get}</div></div>
+        <div class="offer-rate" title="${offerRateText(o, v.meta)}">${v.each}</div>
         <div class="offer-meta">
-          ${offerAgeText(o)} · maker ${o.maker.slice(0,6)}…${o.maker.slice(-4)}
-          ${isRestricted ? ` · <span class="private-tag">restricted to ${o.taker.slice(0,6)}…${o.taker.slice(-4)}</span>` : " · open to anyone"}
+          ${v.sym} <span class="token-tag"><code title="${o.token}">${shortAddr(o.token)}</code><button type="button" class="copy-btn" onclick="copyToClipboard('${o.token}', this)" title="Copy full address">⧉</button></span>${sharedName(o.token, v.meta.symbol) ? ' <span class="twice">another token has this name: check the address</span>' : ""}<br>
+          ${offerAgeText(o)} · ${v.isMaker ? "your offer" : `maker ${shortAddr(o.maker)}`}
+          ${v.isRestricted ? ` · <span class="private-tag">only for ${shortAddr(o.taker)}</span>` : " · open to anyone"}
         </div>
-        ${unavailable ? `<div class="offer-meta" style="color:var(--give)">Can't be filled right now: ${isMaker ? "your wallet no longer has the funds or approval for this offer. Top up or re-approve, or cancel it." : "the maker no longer has the funds or approval in their wallet."}</div>` : ""}
-        ${status === "Open" && !unavailable ? `<div class="offer-reef" data-reef-id="${id}"></div><div class="offer-safe" data-safe-id="${id}"></div>` : ""}
-        <div class="offer-actions">${actions}<button type="button" class="link-btn" onclick="copyOfferLink(${id}, this)" title="Copy a link straight to this offer">Copy link</button></div>
-        <div class="status-msg" id="offerStatus-${id}"></div>
+        ${v.unavailable ? `<div class="offer-meta" style="color:var(--give)">${v.isMaker ? "Your wallet no longer has the funds or approval for this offer. Top up or re-approve, or cancel it." : "The maker no longer has the funds or approval in their wallet. It comes back if they top up."}</div>` : ""}
+        ${v.open && !v.unavailable ? `${reefSlot(id)}<div class="offer-safe" data-safe-id="${id}"></div>` : ""}
+        <div class="offer-actions">${v.actions}<button type="button" class="link-btn" onclick="copyOfferLink(${id}, this)" title="Copy a link straight to this offer">Copy link</button></div>
+        <div class="status-msg"></div>
       </div>
     `;
+  }
+
+  // The last step before the wallet opens: what goes out, what comes in, and how the price compares. The wallet's own
+  // window often shows only "fill" and a number.
+  async function confirmFill(o, meta) {
+    const dlg = document.getElementById("fillDialog"), yes = document.getElementById("fillDlgYes"), no = document.getElementById("fillDlgNo");
+    const sells = o.makerGivesNative, sym = escHtml(meta.symbol), net = netNative(o), fee = o.amountNative - net;
+    const tok = `${fullAmt(o.amountToken, meta.decimals)} ${sym}`, nat = (v) => `${fullAmt(v, 18)} ${NATIVE_SYMBOL}`;
+    const c = await Promise.race([reefComparison(o, meta).catch(() => null), new Promise((r) => setTimeout(() => r(null), 6000))]);
+    const pct = c && c.reef > 0n ? (Number(c.here - c.reef) / Number(c.reef)) * 100 : null;
+    const price = pct === null ? "There's no Reef price to compare with. Check the token before you trade it."
+      : Math.abs(pct) < 0.5 ? "About the same as swapping on Reef right now." : `You get ${Math.abs(pct).toFixed(1)}% ${pct > 0 ? "more" : "less"} than swapping on Reef right now.${pct <= -5 ? " Check it's what you want." : ""}`;
+    const n = Number(ethers.formatEther(o.amountNative)) / Number(ethers.formatUnits(o.amountToken, meta.decimals));
+    document.getElementById("fillDlgTitle").textContent = `${sells ? "Sell" : "Buy"} ${meta.symbol}`;
+    document.getElementById("fillDlgBody").innerHTML = `<dl class="fd"><div><dt>You pay</dt><dd class="give-amt">${sells ? tok : nat(o.amountNative)}</dd></div>
+      <div><dt>You get</dt><dd class="get-amt">${sells ? nat(net) : tok}${sells && fee > 0n ? `<small>after the ${nat(fee)} fee</small>` : ""}</dd></div>
+      <div><dt>Price</dt><dd>1 ${sym} = ${fmtNum(n)} ${NATIVE_SYMBOL}</dd></div>
+      <div><dt>${sym} contract</dt><dd class="fd-addr">${o.token}</dd></div></dl>
+      <p class="fd-note${pct === null || pct <= -5 ? " warn" : pct > 0.5 ? " ok" : ""}">${price}</p>
+      ${sharedName(o.token, meta.symbol) ? `<p class="fd-note warn">Another token on this chain is also called ${sym}. Make sure this is the contract you want.</p>` : ""}
+      <p>Both sides move in one transaction. It can't be undone.</p>`;
+    yes.textContent = `${sells ? "Sell" : "Buy"} ${meta.symbol}`;
+    return new Promise((resolve) => {
+      let ok = false;
+      yes.onclick = () => { ok = true; dlg.close(); };
+      no.onclick = () => dlg.close();
+      dlg.onclick = (e) => { if (e.target === dlg) dlg.close(); };
+      dlg.onclose = () => resolve(ok);
+      dlg.showModal(); no.focus();
+    });
   }
 
   function attachOfferActions() {
@@ -1847,8 +2008,10 @@ details to be added here before this is used for real.]
   async function handleOfferAction(btn) {
     const id = btn.dataset.id;
     const action = btn.dataset.action;
-    const statusEl = document.getElementById(`offerStatus-${id}`);
-    btn.disabled = true;
+    const statusEl = btn.closest(".offer-card").querySelector(".status-msg"); // the same offer can be in the list and shared above it
+    statusEl.className = "status-msg";
+    if (!userAddress) { statusEl.textContent = "Connect your wallet first, then fill the offer."; document.getElementById("connectBtn").click(); return; }
+    btn.disabled = true; filling++;
     try {
       if (action === "cancel") {
         statusEl.textContent = "Cancelling…";
@@ -1884,7 +2047,8 @@ details to be added here before this is used for real.]
           btn.disabled = false;
           return;
         }
-        statusEl.textContent = "Approving token spend…";
+        if (!(await confirmFill(o, await getTokenMeta(o.token)))) { statusEl.textContent = ""; btn.disabled = false; return; }
+        statusEl.textContent = `Approving exactly ${fullAmt(needTok, decimals)} in your wallet…`;
         const allowance = await token.allowance(userAddress, CONTRACT_ADDRESS);
         if (allowance < needTok) {
           const approveTx = await token.approve(CONTRACT_ADDRESS, needTok);
@@ -1902,7 +2066,8 @@ details to be added here before this is used for real.]
           btn.disabled = false;
           return;
         }
-        statusEl.textContent = "Sending BDAG…";
+        if (!(await confirmFill(o, await getTokenMeta(o.token)))) { statusEl.textContent = ""; btn.disabled = false; return; }
+        statusEl.textContent = "Confirm in your wallet…";
         const tx = await contract.fill(id, { value: o.amountNative });
         await tx.wait();
       }
@@ -1916,7 +2081,7 @@ details to be added here before this is used for real.]
       statusEl.textContent = friendlyError(err);
       statusEl.className = "status-msg error";
       btn.disabled = false;
-    }
+    } finally { filling--; }
   }
 </script>
 <script>
