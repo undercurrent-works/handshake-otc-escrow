@@ -657,7 +657,7 @@
   dialog.walletdlg .wbtns { display:grid; gap:8px; margin:0 0 12px; }
   dialog.walletdlg .wbtns a { display:block; text-align:center; padding:12px; border-radius:10px; background: linear-gradient(90deg, var(--give), var(--get)); color:#06131a; font-weight:700; text-decoration:none; }
   @media (max-width: 860px) { header.apphead { flex-wrap:nowrap; row-gap:0; } }
-  @media (max-width: 760px) {
+  @media (max-width: 900px) {
     header.apphead { margin:0 -16px 16px; padding:10px 16px; gap:8px; }
     .wrap { padding-left:16px !important; padding-right:16px !important; padding-bottom:96px !important; }
     .vtabs, .betapill, header.apphead .hide-sm { display:none !important; }
@@ -847,3 +847,13 @@ dialog.filldlg .fd-note.ok { color: var(--dot-ok); } dialog.filldlg .fd-note.war
   #ofTokBtn, .list-controls select { min-height: 40px; } .ofg button { min-height: 34px; }
   .or-more { padding: 6px 0; }
 }
+
+/* Header fits every phone and tablet (22 Dec 2026): tablets use the bottom tabs like phones, and on phones the network
+   badge is just its dot (the full status is under the headline and one tap away). */
+@media (max-width:560px) {
+  .apphead .rpcbtn { flex:none; width:32px; height:32px; padding:0; font-size:0; gap:0; justify-content:center; }
+  .apphead .rpcbtn .rpcdot { margin:0; }
+  .apphead .hcta { padding:9px 13px; font-size:13px; white-space:nowrap; }
+  .page .hero, .views .hero { padding-left:0; padding-right:0; }
+}
+@media (max-width:350px) { .hbrandbtn .name-text { font-size:16px; } .apphead .hcta { padding:8px 10px; } }
