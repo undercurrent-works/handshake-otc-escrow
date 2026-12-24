@@ -27,7 +27,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/hs.css?v=7">
+<link rel="stylesheet" href="/hs.css?v=8">
 </head>
 <body class="page">
 <div class="wrap">
@@ -35,12 +35,12 @@
     <div class="hbrand">
       <button type="button" class="hbrandbtn" id="brandBtn" aria-expanded="false" aria-haspopup="menu" aria-controls="appMenu" aria-label="Handshake menu">
         <span class="mark">⇄</span><span class="name-text">Handshake</span>
-        <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path class="mopen" d="M4 7h16M4 12h16M4 17h16"/><path class="mshut" d="M6 6l12 12M18 6 6 18"/></svg>
       </button>
       <div class="appmenu" id="appMenu" role="menu" hidden>
+        <div class="mgrp"><b>Learn</b><a href="/">What is Handshake?</a><a href="/how-it-works/">How it works</a><a href="/how-it-works/#security">Security &amp; trust</a><a href="/how-it-works/#faq">FAQ</a><a href="/roadmap/">Roadmap</a><a href="/partners/">Partners</a></div>
         <div class="mgrp"><b>Resources</b><a href="https://undercurrent-works.pages.dev/security-review/" target="_blank" rel="noopener">Security review</a><a href="https://reefdex.fyi/reefguard/" target="_blank" rel="noopener">ReefGuard: bug bounties in SHARK</a><a href="/overview.pdf" target="_blank" rel="noopener">Overview brief (PDF)</a><a href="/embed/">Embed widget for your site</a><a href="mailto:security@handshakeotc.fyi">Report a vulnerability</a></div>
         <div class="mgrp"><b>Older offers</b><a href="/v4/">v4 offers</a><a href="/v3/">v3 offers</a></div>
-        <div class="mgrp"><b>Learn</b><a href="/">What is Handshake?</a><a href="/how-it-works/">How it works</a><a href="/how-it-works/#security">Security &amp; trust</a><a href="/how-it-works/#faq">FAQ</a><a href="/roadmap/">Roadmap</a><a href="/partners/">Partners</a></div>
         <div class="mgrp"><b>Also on BlockDAG</b><a href="https://reefdex.fyi" target="_blank" rel="noopener">Reef DEX</a><a href="https://www.nodaldex.fyi" target="_blank" rel="noopener">Nodal</a><a href="https://cookedmeme.fyi" target="_blank" rel="noopener">The Kitchen</a></div>
         <div class="msoc"><a href="https://x.com/undercurrent107" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4 4 20"/></svg></a><a href="https://t.me/undercurrentworks" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 4-18 7 6 2 2 6 3-4 5 4 2-15Z"/></svg></a><a href="https://github.com/undercurrent-works/handshake-otc-escrow" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1.5-4-2-6-2.5m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a></div>
       </div>
@@ -58,8 +58,7 @@
       <div class="hero-eyebrow">PEER-TO-PEER OTC ON CHAIN 1404</div>
       <h1>Trade at the price <em>you set</em>.<br>Hand to hand.</h1>
       <p>Swap BDAG for any token on chain 1404 at exactly your price. Post an offer, anyone (or one wallet you choose) can fill it, and both sides settle in one transaction. No sign-up, no slippage, and nobody holds your funds, not even Handshake.</p>
-      <div class="ctas"><a class="btn btn-primary" href="/desk/">Open the desk</a><a class="btn btn-outline" href="/how-it-works/">How it works</a></div>
-      <div class="hnote"><a href="/desk/#market">See open offers</a></div>
+      <div class="ctas"><a class="btn btn-outline" href="/desk/#market">See open offers</a><a class="btn btn-outline" href="/how-it-works/">How it works</a></div>
       <p class="netline" id="netLine"><span class="rpcdot"></span><span id="netTxt">Checking the BlockDAG network…</span> <a href="/desk/?rpcs=1">See RPC status</a></p>
     </div>
   </section>
