@@ -626,8 +626,11 @@
   .hbrandbtn { display:flex; align-items:center; gap:10px; background:none; border:0; padding:2px 4px 2px 0; cursor:pointer; color:var(--ink); font:inherit; }
   .hbrandbtn .mark { width:34px; height:34px; border-radius:8px; background:linear-gradient(135deg, var(--give), var(--private), var(--get)); display:flex; align-items:center; justify-content:center; color:#06131a; font-weight:700; font-size:17px; }
   .hbrandbtn .name-text { font: 700 21px/1 'Instrument Sans', sans-serif; letter-spacing:-.01em; background: linear-gradient(90deg, var(--give), var(--get)); -webkit-background-clip:text; background-clip:text; color:transparent; }
-  .hbrandbtn .chev { width:15px; height:15px; fill:none; stroke:var(--ink-dim); stroke-width:2; stroke-linecap:round; stroke-linejoin:round; transition:transform .2s; }
-  .hbrandbtn[aria-expanded="true"] .chev { transform:rotate(180deg); }
+/* The site menu: three lines in a small box, a cross while it's open (Dec 2026: the old arrow was easy to miss). */
+.hbrandbtn .chev{flex:none;box-sizing:border-box;width:32px;height:32px;padding:6px;border:1px solid var(--line-strong);border-radius:10px;background:color-mix(in srgb, var(--ink) 6%, transparent);color:var(--ink);fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.hbrandbtn:hover .chev,.hbrandbtn[aria-expanded="true"] .chev{border-color:var(--get)}
+.hbrandbtn .mshut,.hbrandbtn[aria-expanded="true"] .mopen{display:none}
+.hbrandbtn[aria-expanded="true"] .mshut{display:inline}
   .appmenu { position:absolute; top:calc(100% + 12px); left:0; width:270px; max-height:calc(100vh - 90px); overflow:auto; background:var(--surface); border:1px solid var(--line-strong); border-radius:14px; padding:8px; box-shadow:0 24px 48px -16px rgba(0,0,0,.55); z-index:60; }
   .appmenu[hidden] { display:none; }
   .appmenu .mgrp { padding:4px 2px 8px; border-bottom:1px solid var(--line); }
@@ -693,7 +696,7 @@
 a.btn { display:inline-flex; align-items:center; justify-content:center; text-decoration:none; }
 .hcta { flex:none; display:inline-flex; align-items:center; padding:9px 16px; border-radius:10px; background:var(--accent); color:var(--on-accent); font:600 14px/1.2 'Instrument Sans',sans-serif; text-decoration:none; white-space:nowrap; }
 .hcta:hover { box-shadow:0 0 0 3px var(--accent-dim); }
-.page { padding-top:26px; }
+.page header.apphead { margin-bottom:46px; }
 .page .hero { margin-bottom:6px; }
 .ctas { display:flex; gap:10px; flex-wrap:wrap; margin-top:22px; }
 .hnote { margin-top:14px; font-size:13px; color:var(--ink-faint); }
