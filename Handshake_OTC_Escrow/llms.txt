@@ -11,7 +11,7 @@ Built by Undercurrent Works, alongside Reef DEX, Nodal and the Kitchen on chain 
 - [How it works](https://handshakeotc.fyi/how-it-works/): what nobody can do (including us), how it's tested, FAQ.
 - [Roadmap](https://handshakeotc.fyi/roadmap/) and [Partners](https://handshakeotc.fyi/partners/).
 - [Embed widget](https://handshakeotc.fyi/embed/): show open offers on another site.
-- [Overview brief (PDF)](https://handshakeotc.fyi/overview.pdf)
+- [Overview (PDF)](https://handshakeotc.fyi/overview.pdf)
 
 ## Safety
 

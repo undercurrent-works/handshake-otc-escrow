@@ -63,8 +63,8 @@ Experimental software. Not audited. Not financial advice.
 
 ## Fuzz and invariant tests (Foundry)
 
-The live v4.1 contract has 74 Foundry tests in `test/foundry/`, including an invariant that `committed` always equals each
-maker's open offers: see [V4_1.md](V4_1.md). The table below is for the first public escrow,
+The repo has 74 Foundry tests in `test/foundry/`, 40 of them for the live v4.1 contract, including an invariant that
+`committed` always equals each maker's open offers: see [V4_1.md](V4_1.md). The table below is for the first public escrow,
 `Handshake_OTC_Escrow/contracts/OTCEscrow_v3.sol`, whose tests are in the same folder.
 
 ```bash
