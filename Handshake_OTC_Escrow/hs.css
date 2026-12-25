@@ -745,7 +745,8 @@ a.card { color:inherit; }
 .vtabs a { white-space:nowrap; }
 @media (max-width:1240px) { .vtabs a { padding:8px 11px; } }
 @media (max-width:1320px) { header.apphead .wallet-status { display:none; } }
-@media (max-width:1000px) { .vtabs a[href="/partners/"] { display:none; } }
+@media (max-width:1060px) { .vtabs a[href="/partners/"] { display:none; } }
+@media (max-width:960px) { .vtabs { margin-left:0; } .vtabs a { padding:8px 9px; } header.apphead .betapill { display:none; } }
 footer.foot { font-family:'Instrument Sans',sans-serif; line-height:1.7; }
 footer.foot a { color:inherit; text-decoration:underline; }
 /* Fill at Reef price (Dec 2026) */
