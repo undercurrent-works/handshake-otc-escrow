@@ -28,7 +28,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/hs.css?v=8">
+<link rel="stylesheet" href="/hs.css?v=9">
 </head>
 <body>
 <div id="tosGateOverlay" class="tos-gate-overlay" style="display:none;">
@@ -60,7 +60,7 @@
         <div class="mgrp"><b>Learn</b><a href="/">What is Handshake?</a><a href="/how-it-works/">How it works</a><a href="/how-it-works/#security">Security &amp; trust</a><a href="/how-it-works/#faq">FAQ</a><a href="/roadmap/">Roadmap</a><a href="/partners/">Partners</a></div>
         <div class="mgrp"><b>Resources</b><a href="https://undercurrent-works.pages.dev/security-review/" target="_blank" rel="noopener">Security review</a><a href="https://reefdex.fyi/reefguard/" target="_blank" rel="noopener">ReefGuard: bug bounties in SHARK</a><a href="/overview.pdf" target="_blank" rel="noopener">Overview brief (PDF)</a><a href="/embed/">Embed widget for your site</a><a href="mailto:security@handshakeotc.fyi">Report a vulnerability</a></div>
         <div class="mgrp"><b>Older offers</b><a href="/v4/">v4 offers</a><a href="/v3/">v3 offers</a></div>
-        <div class="mgrp"><b>Also on BlockDAG</b><a href="https://reefdex.fyi" target="_blank" rel="noopener">Reef DEX</a><a href="https://www.nodaldex.fyi" target="_blank" rel="noopener">Nodal</a><a href="https://cookedmeme.fyi" target="_blank" rel="noopener">The Kitchen</a></div>
+        <div class="mgrp"><b>Also on BlockDAG</b><a href="https://reefdex.fyi" target="_blank" rel="noopener">Reef DEX</a><a href="https://nodaldex.fyi" target="_blank" rel="noopener">Nodal</a><a href="https://cookedmeme.fyi" target="_blank" rel="noopener">The Kitchen</a></div>
         <div class="msoc"><a href="https://x.com/undercurrent107" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4 4 20"/></svg></a><a href="https://t.me/undercurrentworks" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 4-18 7 6 2 2 6 3-4 5 4 2-15Z"/></svg></a><a href="https://github.com/undercurrent-works/handshake-otc-escrow" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1.5-4-2-6-2.5m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a></div>
       </div>
     </div>
@@ -83,6 +83,7 @@
 
   <main class="views">
   <div class="view" data-view="trade">
+  <h1 class="sr-only">Handshake OTC desk: make or fill an offer</h1>
   <section class="tk" id="ticker" aria-label="Reef pools: price in BDAG and 24-hour change" hidden>
     <div class="lead"><b>Price check</b><span>Reef pools · BDAG · 24h · tap to make an offer</span></div>
     <div class="rail" id="tkRail"><div class="track" id="tkTrack"></div></div>
@@ -98,7 +99,7 @@
       </div>
 
       <div class="field" id="tokenAddrField">
-        <label>ERC-20 token address</label>
+        <label for="tokenAddrInput">ERC-20 token address</label>
         <input type="text" id="tokenAddrInput" placeholder="0x...">
         <details class="hint addrhelp"><summary>Paste the token's contract address, or pick one below. <u>Where do I find it?</u></summary>
           On the token's official website, or on a chain 1404 block explorer. It is not your wallet address, and not the
@@ -110,11 +111,11 @@
 
       <div class="row-2">
         <div class="field">
-          <label id="amountNativeLabel">BDAG amount (you give)</label>
+          <label id="amountNativeLabel" for="amountNativeInput">BDAG amount (you give)</label>
           <input type="text" id="amountNativeInput" placeholder="0.0">
         </div>
         <div class="field">
-          <label id="amountTokenLabel">Token amount (you want)</label>
+          <label id="amountTokenLabel" for="amountTokenInput">Token amount (you want)</label>
           <input type="text" id="amountTokenInput" placeholder="0.0">
         </div>
       </div>
@@ -122,7 +123,7 @@
       <div class="mktfill" id="mktFill" hidden><span class="mkrate" id="fillRate"></span><button type="button" class="main" id="fillMkt">Fill at Reef price</button><button type="button" data-nudge="-1">&minus;1%</button><button type="button" data-nudge="1">+1%</button><small id="fillNote"></small></div>
 
       <div class="field">
-        <label>Restrict to a specific address (optional)</label>
+        <label for="takerInput">Restrict to a specific address (optional)</label>
         <input type="text" id="takerInput" placeholder="0x... — leave blank to allow anyone">
       </div>
 
@@ -273,7 +274,7 @@
     <details class="qa">
       <summary>Check it yourself</summary>
       <div class="qa-a">
-        The contract (<a data-contract-link href="#" target="_blank" rel="noopener noreferrer" style="color:var(--get); text-decoration:underline;">see the explorer</a>) is published with its full source, so you can check the deployed code matches it. Read the <a href="https://github.com/undercurrent-works/handshake-otc-escrow/blob/main/Handshake_OTC_Escrow/contracts/HandshakeV4.sol" target="_blank" rel="noopener noreferrer" style="color:var(--get); text-decoration:underline;">source</a> and its <a href="https://github.com/undercurrent-works/handshake-otc-escrow/blob/main/Handshake_OTC_Escrow/contracts/HandshakeV4.REVIEW.md" target="_blank" rel="noopener noreferrer" style="color:var(--get); text-decoration:underline;">review notes and tests</a>.
+        The contract (<a data-contract-link href="#" target="_blank" rel="noopener noreferrer" style="color:var(--get); text-decoration:underline;">see the explorer</a>) is published with its full source, so you can check the deployed code matches it. Read the <a href="https://github.com/undercurrent-works/handshake-otc-escrow/blob/main/Handshake_OTC_Escrow/contracts/HandshakeV4_1.sol" target="_blank" rel="noopener noreferrer" style="color:var(--get); text-decoration:underline;">source</a> and its <a href="https://github.com/undercurrent-works/handshake-otc-escrow/blob/main/V4_1.md" target="_blank" rel="noopener noreferrer" style="color:var(--get); text-decoration:underline;">review notes and tests</a>.
       </div>
     </details>
     <details class="qa">
@@ -349,7 +350,7 @@
       <div class="qa-a">
         Not by an independent auditor yet. This version (v4) was rebuilt so it never holds funds, and it ships with
         its own tests, including one that runs thousands of random trades and checks the contract is never left
-        holding anything (<a href="https://github.com/undercurrent-works/handshake-otc-escrow/blob/main/Handshake_OTC_Escrow/contracts/HandshakeV4.REVIEW.md" target="_blank" rel="noopener noreferrer">review notes</a>).
+        holding anything (<a href="https://github.com/undercurrent-works/handshake-otc-escrow/blob/main/V4_1.md" target="_blank" rel="noopener noreferrer">review notes</a>).
         The <a href="https://undercurrent-works.pages.dev/security-review/" target="_blank" rel="noopener noreferrer">AI-assisted security review</a>
         from 2 October 2026 covered the earlier escrow version. Neither is an audit, and neither can rule out bugs.
         Handshake is experimental, beta software running on an early-stage chain. Start with amounts you're fully
@@ -534,7 +535,7 @@
   const CHAIN_ID_DEC = 1404;
   const CHAIN_ID_HEX = "0x57c"; // 1404 in hex
   const NETWORK_NAME = "BlockDAG (Chain 1404)";
-  // RPC endpoints for chain 1404. The live list comes from https://www.nodaldex.fyi/api/rpcs, which
+  // RPC endpoints for chain 1404. The live list comes from https://nodaldex.fyi/api/rpcs, which
   // follows the community node board (bdag.community/chain#nodes): only nodes it finds on chain
   // 1404, near the head and with matching block hashes are used, and the flagged fork is never
   // used. So nodes that shut down drop off and new ones appear without a site update.
@@ -542,7 +543,7 @@
   // "add network" prompt. Last reviewed 20 Oct 2026 (community gateway first, nodes as fallbacks). An RPC can misreport balances/gas/tx status to
   // the wallet's confirmation dialogs before a user signs, so this list is a trust decision; the RPC
   // status panel below also cross-checks the nodes live from the visitor's browser.
-  const RPC_LIST_URL = "https://www.nodaldex.fyi/api/rpcs";
+  const RPC_LIST_URL = "https://nodaldex.fyi/api/rpcs";
   const FALLBACK_RPC_URLS = [
     "https://rpc.community.bdag-us.org",
     "https://rpc.capedag.com",
@@ -2154,7 +2155,7 @@ details to be added here before this is used for real.]
     const form = document.getElementById("createBtn")?.closest(".panel");
     if (form) setTimeout(() => form.scrollIntoView({ block: "start", behavior: "smooth" }), 300);
     const st = document.getElementById("createStatus");
-    if (st) { st.textContent = "Filled in from your Reef limit order. Check the amounts, then press Create offer."; st.className = "status-msg"; }
+    if (st) { st.textContent = (num(b) || num(a)) ? "Filled in from your Reef limit order. Check the amounts, then press Create offer." : "Token filled in from your link. Check its address, enter your amounts, then press Create offer."; st.className = "status-msg"; }
   };
   if (document.readyState === "complete") setTimeout(fill, 400); else window.addEventListener("load", () => setTimeout(fill, 400));
 })();

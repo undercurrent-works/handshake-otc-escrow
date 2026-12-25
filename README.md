@@ -1,42 +1,42 @@
-# Handshake — OTC Escrow on BlockDAG
+# Handshake: peer-to-peer OTC on BlockDAG
 
-Peer-to-peer OTC trades between native BDAG and any ERC-20 on BlockDAG (chain ID 1404). A maker locks BDAG or a
-token in an open offer; a counterparty fills it and both sides settle in one atomic transaction, or nothing moves.
-The maker can cancel an unfilled offer at any time and gets their asset straight back.
+Trade native BDAG against any ERC-20 on BlockDAG (chain ID 1404) at a price you set. A maker posts an offer, a taker
+fills it, and both sides settle wallet to wallet in one transaction, or nothing moves.
 
-**Custody, plainly:** while an offer is open, the maker's asset is held by the smart contract, not by us or any
-other person. The contract's rules decide where it goes: to the taker on fill, back to the maker on cancel.
+**Funds, plainly:** since v4 the contract never holds anything. The maker's side stays in the maker's own wallet, under
+an approval for exactly the offered amount, until someone fills the offer. (A maker selling BDAG offers WBDAG, Reef's 1:1
+wrapped BDAG.) Cancelling is one transaction, and there is nothing to refund.
 
-**Status: beta.** Unaudited, experimental software on an early-stage chain. Start with small amounts.
+**Status: beta.** Not independently audited, on an early-stage chain. Start with small amounts.
 
 - Website: https://handshakeotc.fyi
-- Explorer: https://explorer.east.bdag-us.org (the live contract's verified source is on explorer.bdagexplorer.com, linked from the site, until it can be verified on blockdag.engineering)
+- Overview (PDF): https://handshakeotc.fyi/overview.pdf (source: `docs/overview-brief.html`)
+- Explorer: https://explorer.bdagexplorer.com (where the contract's source is verified)
 
 ## Deployed contracts
 
 | What | Address | Notes |
 |---|---|---|
-| **OTCEscrow (live)** | `0xD907701A2D96f7D0E7596b02737C9F36446cf5CA` | `contracts/OTCEscrow_v3.sol`. Verified on explorer.bdagexplorer.com |
-| OTCEscrow (original) | `0x3A8716b7260D2F808250d37F4534Ebe22b6C4b8a` | `contracts/OTCEscrow_v3_original.sol`. **Paused**, never had an offer, holds nothing |
-| Owner: 2-of-3 multisig (Trezor + 2 Ledgers; 2-of-2 until 9 Oct 2026) | `0x4E2401bFD24c66166fABF9Cc5cD5B6B2c5c860fc` | Since 1 Oct 2026 (block 22975549). Same multisig that owns Nodal and holds Reef's `feeToSetter` |
+| **HandshakeV4_1 (live)** | `0xDf55Ac60F6436CD06b221b4Fd7252990EFC5C040` | `Handshake_OTC_Escrow/contracts/HandshakeV4_1.sol`, since 24 Nov 2026. What changed, tests and deploy notes: [V4_1.md](V4_1.md) |
+| HandshakeV4 | `0x7E13D7dC4B35a5a1681Ecb4237580A7d90aeAffe` | Replaced by v4.1. Its open offers can be filled or cancelled at handshakeotc.fyi/v4/ |
+| OTCEscrow v3 | `0xD907701A2D96f7D0E7596b02737C9F36446cf5CA` | The first public version, which held the maker's funds. **Paused**: no new offers. Old ones can be filled or cancelled at handshakeotc.fyi/v3/ |
+| OTCEscrow (original) | `0x3A8716b7260D2F808250d37F4534Ebe22b6C4b8a` | **Paused**, never had an offer, holds nothing |
+| Owner: 2-of-3 multisig (Trezor + 2 Ledgers) | `0x4E2401bFD24c66166fABF9Cc5cD5B6B2c5c860fc` | The same multisig that owns Nodal and holds Reef's `feeToSetter` |
 | Fee recipient | `0x26bDba7b184df8b88965Bed46AEd6ea0E60fF940` | |
 
-Both sources compile to exactly the deployed runtime code with **Solidity 0.8.24, optimizer on / 200 runs, EVM
-`berlin`** (BlockDAG's EVM targets Berlin; newer EVM versions compile but then fail on-chain). The contract has no
-external imports and no immutables.
+Compiled with **Solidity 0.8.24, optimizer on / 200 runs, EVM `berlin`** (BlockDAG's EVM targets Berlin; newer EVM
+versions compile but then fail on-chain). No external imports, not upgradeable.
 
-## Contract rules
+## Contract rules (v4.1)
 
-- **Fee:** 0.25% (`feeBps = 25`), taken from the BDAG side of a filled trade, hard-capped in the contract at 3%.
-- **Pause:** `setPaused(true)` stops *new* offers only. Existing offers can still be filled or cancelled.
-- **Beta limits:** `setMaxOfferAmount(token, cap)` limits how much a maker can lock in one offer. Use the zero
-  address for BDAG. `0` means no limit. Any token without its own cap is unlimited.
-  Currently set: **100 BDAG** and **1,000,000 NOCAP** per offer.
-- **Owner-only:** `setFeeBps`, `setFeeRecipient`, `setPaused`, `setMaxOfferAmount`, `transferOwnership`
-  (single-step, so double-check the address). The owner is the multisig, so each of these needs both hardware
-  wallets: submit → confirm → execute, the same flow as Nodal (see the Nodal README's "Admin actions" section,
-  with `0xD907701A2D96f7D0E7596b02737C9F36446cf5CA` as the target). The multisig doesn't revert if the inner call
-  fails, so always check the proposal shows `executed: true`.
+- **Fee:** 0.25% (`feeBps = 25`) of the BDAG side of a filled trade, capped at 3% in the contract. The fee is fixed when
+  an offer is made, and the maker can set the most they'll accept.
+- **Pause:** `setPaused(true)` stops new offers and fills. Cancelling always works.
+- **Beta limit:** `setMaxOfferAmount(asset, cap)` limits each offer. Currently **1,000,000 BDAG** per offer.
+- **Backing:** a maker's open offers can't promise more than the wallet holds and has approved.
+- **Owner-only:** fee (up to 3%), fee recipient, pause, limits, and a two-step hand-over of ownership. Each needs two of
+  the three hardware wallets: submit, confirm, execute (see the Nodal README's "Admin actions"). The multisig doesn't
+  revert if the inner call fails, so always check that the proposal shows `executed: true`.
 
 ## Website
 
@@ -49,8 +49,8 @@ The site in `Handshake_OTC_Escrow/` is static (ethers v6 from cdnjs), deployed w
 - `hs.css`: the shared look; `hs-site.js`: the site pages' menu, theme switch and active tab.
 Pushes to `main` redeploy it. The old `otcescrow.pages.dev` address forwards to https://handshakeotc.fyi.
 
-Before sending anything, the page checks the contract's pause state and the per-offer limit, the user's balance, and
-that the token address is a real contract, so users get a clear message instead of a failed transaction.
+Before sending anything, the desk checks the contract's pause state and the per-offer limit, the wallet's balance and
+approval, and that the token address is a real contract, so people get a clear message instead of a failed transaction.
 
 ## Reporting a vulnerability
 
@@ -63,8 +63,9 @@ Experimental software. Not audited. Not financial advice.
 
 ## Fuzz and invariant tests (Foundry)
 
-Stateful fuzzing for the deployed escrow, `Handshake_OTC_Escrow/contracts/OTCEscrow_v3.sol`, in `test/foundry/`.
-Same setup as Chord OTC's `foundry-tests` branch.
+The live v4.1 contract has 74 Foundry tests in `test/foundry/`, including an invariant that `committed` always equals each
+maker's open offers: see [V4_1.md](V4_1.md). The table below is for the first public escrow,
+`Handshake_OTC_Escrow/contracts/OTCEscrow_v3.sol`, whose tests are in the same folder.
 
 ```bash
 git submodule update --init      # forge-std v1.17.0
