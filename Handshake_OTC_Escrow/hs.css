@@ -10,7 +10,7 @@
     --accent-dim: rgba(214,221,227,0.16);
     --on-accent: #0b1416;
     --ink-dim: rgba(231,243,245,0.68);
-    --ink-faint: rgba(231,243,245,0.44);
+    --ink-faint: rgba(231,243,245,0.6);
     --give: #ff8b6a;
     --give-dim: rgba(255,139,106,0.14);
     --get: #37d3f4;
@@ -36,10 +36,10 @@
       --accent-dim: rgba(68,82,91,0.12);
       --on-accent: #ffffff;
       --ink-dim: rgba(11,31,36,0.72);
-      --ink-faint: rgba(11,31,36,0.52);
-      --give: #bd4322;
+      --ink-faint: rgba(11,31,36,0.68);
+      --give: #a93a1c;
       --give-dim: rgba(201,74,40,0.12);
-      --get: #077490;
+      --get: #066079;
       --get-dim: rgba(8,127,158,0.12);
       --private: #44525b;
       --private-dim: rgba(68,82,91,0.12);
@@ -63,10 +63,10 @@
       --accent-dim: rgba(68,82,91,0.12);
       --on-accent: #ffffff;
       --ink-dim: rgba(11,31,36,0.72);
-      --ink-faint: rgba(11,31,36,0.52);
-      --give: #bd4322;
+      --ink-faint: rgba(11,31,36,0.68);
+      --give: #a93a1c;
       --give-dim: rgba(201,74,40,0.12);
-      --get: #077490;
+      --get: #066079;
       --get-dim: rgba(8,127,158,0.12);
       --private: #44525b;
       --private-dim: rgba(68,82,91,0.12);
@@ -731,6 +731,8 @@ a.card { color:inherit; }
 .rm p { margin:3px 0 0; color:var(--ink-dim); font-size:14px; line-height:1.6; }
 .rm .pill { display:inline-block; margin-left:6px; padding:2px 8px; border-radius:999px; font:700 10.5px/1.6 'JetBrains Mono',monospace; letter-spacing:.06em; text-transform:uppercase; vertical-align:2px; }
 .pill.live { color:var(--dot-ok); border:1px solid color-mix(in srgb,var(--dot-ok) 50%,transparent); }
+:root[data-theme="light"] .pill.live { color:#0f6b40; }
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .pill.live { color:#0f6b40; } }
 .phase { display:flex; align-items:center; gap:10px; }
 .phase i { width:11px; height:11px; border-radius:50%; display:block; }
 .phase i.done { background:var(--dot-ok); } .phase i.now { background:var(--get); box-shadow:0 0 10px var(--get); } .phase i.next { border:2px solid var(--give); }
