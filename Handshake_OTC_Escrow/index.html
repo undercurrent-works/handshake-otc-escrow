@@ -130,7 +130,7 @@
 /* Handshake at a glance: read live from chain 1404; a tile keeps its dash if a read fails. */
 (function () {
   var HS = "0xDf55Ac60F6436CD06b221b4Fd7252990EFC5C040", WBDAG = "0x62ba5c4F067989a7f6644488C875bEa69Bfa1FBA";
-  var RPCS = ["https://rpc.community.bdag-us.org", "https://rpc.capedag.com", "https://rpc.dvdmining.com", "https://rpc.england.bdag-us.org", "https://rpc.blockdag.engineering"];
+  var RPCS = ["https://rpc.community.bdag-us.org", "https://rpc.capedag.com", "https://rpc.england.bdag-us.org", "https://rpc.bdagexplorer.com"];
   var pad = function (a) { return a.slice(2).toLowerCase().padStart(64, "0"); };
   var CALLS = { offers: [HS, "0xa9fd8ed1"], fee: [HS, "0x24a9d853"], limit: [HS, "0x8848bfa6" + "0".repeat(64)] /* the BDAG cap is stored under address(0) */, held: [WBDAG, "0x70a08231" + pad(HS)] };
   var nf = new Intl.NumberFormat("en-GB", { maximumFractionDigits: 2 });

@@ -49,9 +49,9 @@ a{color:var(--accent)}
 (function () {
   const ESCROW = "0xDf55Ac60F6436CD06b221b4Fd7252990EFC5C040"; // Handshake v4.1 (same as CONTRACT_ADDRESS on the main page)
   const SITE = "https://handshakeotc.fyi";
-  const RPCS = ["https://rpc.community.bdag-us.org", "https://rpc.capedag.com", "https://rms-bdag-rpc.de/api/rpc-live", "https://rpc.dvdmining.com", "https://rpc.cms-mining-pool.net",
-    "https://rpc.england.bdag-us.org", "https://rpc.dagcore.net", "https://rpc.escrowhubs.io", "https://rpc.brazil.bdag-us.org",
-    "https://rpc.bdagexplorer.com", "https://rpc.blockdag.engineering"];
+  const RPCS = ["https://rpc.community.bdag-us.org", "https://rpc.capedag.com",
+    "https://rpc.england.bdag-us.org", "https://rpc.escrowhubs.io", "https://rpc.brazil.bdag-us.org",
+    "https://rpc.bdagexplorer.com"];
   const ABI = ["function totalOffers() view returns (uint256)",
     "function getOffer(uint256) view returns (tuple(address maker, address taker, address token, uint256 amountNative, uint256 amountToken, bool makerGivesNative, uint8 status, uint64 createdAt, uint64 expiresAt, uint16 feeBpsAtCreation))",
     "function offerReady(uint256) view returns (bool)"];
