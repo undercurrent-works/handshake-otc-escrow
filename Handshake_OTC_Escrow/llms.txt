@@ -11,7 +11,7 @@ Built by Undercurrent Works, alongside Reef DEX, Nodal and the Kitchen on chain 
 - [How it works](https://handshakeotc.fyi/how-it-works/): what nobody can do (including us), how it's tested, FAQ.
 - [Roadmap](https://handshakeotc.fyi/roadmap/) and [Partners](https://handshakeotc.fyi/partners/).
 - [Embed widget](https://handshakeotc.fyi/embed/): show open offers on another site.
-- [Overview brief (PDF)](https://handshakeotc.fyi/overview.pdf)
+- [Overview (PDF)](https://handshakeotc.fyi/overview.pdf)
 
 ## Safety
 
@@ -21,6 +21,6 @@ Built by Undercurrent Works, alongside Reef DEX, Nodal and the Kitchen on chain 
 
 ## Related
 
-- [Reef DEX](https://reefdex.fyi/): the AMM on chain 1404, and its Terminal of every token (https://reefdex.fyi/#terminal)
-- [Nodal](https://www.nodaldex.fyi/): swap aggregator on chain 1404
+- [Reef DEX](https://reefdex.fyi/): the AMM on chain 1404, and its Terminal of every token (https://reefdex.fyi/app/#terminal)
+- [Nodal](https://nodaldex.fyi/): swap aggregator on chain 1404
 - [Reef Sonar](https://t.me/reefsonar): Telegram alerts for chain 1404, including new Handshake offers

@@ -37,7 +37,7 @@
     --accent-dim: rgba(214,221,227,0.16);
     --on-accent: #0b1416;
     --ink-dim: rgba(231,243,245,0.68);
-    --ink-faint: rgba(231,243,245,0.44);
+    --ink-faint: rgba(231,243,245,0.6);
     --give: #ff8b6a;
     --give-dim: rgba(255,139,106,0.14);
     --get: #37d3f4;
@@ -63,10 +63,10 @@
       --accent-dim: rgba(68,82,91,0.12);
       --on-accent: #ffffff;
       --ink-dim: rgba(11,31,36,0.72);
-      --ink-faint: rgba(11,31,36,0.52);
-      --give: #c94a28;
+      --ink-faint: rgba(11,31,36,0.7);
+      --give: #b5401f;
       --give-dim: rgba(201,74,40,0.12);
-      --get: #087f9e;
+      --get: #077490;
       --get-dim: rgba(8,127,158,0.12);
       --private: #44525b;
       --private-dim: rgba(68,82,91,0.12);
@@ -739,7 +739,7 @@
       </div>
 
       <div class="field" id="tokenAddrField">
-        <label>ERC-20 token address</label>
+        <label for="tokenAddrInput">ERC-20 token address</label>
         <input type="text" id="tokenAddrInput" placeholder="0x...">
         <div class="hint">
           The token's <strong>contract address</strong> on chain 1404 — not your wallet address, and not the token's
@@ -753,18 +753,18 @@
 
       <div class="row-2">
         <div class="field">
-          <label id="amountNativeLabel">BDAG amount (you give)</label>
+          <label id="amountNativeLabel" for="amountNativeInput">BDAG amount (you give)</label>
           <input type="text" id="amountNativeInput" placeholder="0.0">
         </div>
         <div class="field">
-          <label id="amountTokenLabel">Token amount (you want)</label>
+          <label id="amountTokenLabel" for="amountTokenInput">Token amount (you want)</label>
           <input type="text" id="amountTokenInput" placeholder="0.0">
         </div>
       </div>
       <div class="bal-hint" id="balanceHint"></div>
 
       <div class="field">
-        <label>Restrict to a specific address (optional)</label>
+        <label for="takerInput">Restrict to a specific address (optional)</label>
         <input type="text" id="takerInput" placeholder="0x... — leave blank to allow anyone">
       </div>
 
@@ -914,7 +914,7 @@
   </dialog>
 
   <footer>
-    handshake · otc escrow · held by code, not by us · beta software, not independently audited · <a href="https://undercurrent-works.pages.dev/security-review/" target="_blank" rel="noopener noreferrer" style="color:inherit; text-decoration:underline;">security review</a> · <a href="https://explorer.bdagexplorer.com/address/0xD907701A2D96f7D0E7596b02737C9F36446cf5CA" target="_blank" rel="noopener noreferrer" style="color:inherit; text-decoration:underline;">verify contract source</a> before trading · <a href="#security" style="color:inherit; text-decoration:underline;">security</a> · <a href="/overview.pdf" target="_blank" rel="noopener" style="color:inherit; text-decoration:underline;">overview brief (PDF)</a> · built by <a href="https://undercurrent-works.pages.dev" target="_blank" rel="noopener" style="color:inherit; text-decoration:underline;">Undercurrent Works</a> · not financial advice · <a href="/embed/" style="color:inherit; text-decoration:underline;">embed widget for your site</a>
+    handshake · otc escrow · held by code, not by us · beta software, not independently audited · <a href="https://undercurrent-works.pages.dev/security-review/" target="_blank" rel="noopener noreferrer" style="color:inherit; text-decoration:underline;">security review</a> · <a href="https://explorer.bdagexplorer.com/address/0xD907701A2D96f7D0E7596b02737C9F36446cf5CA" target="_blank" rel="noopener noreferrer" style="color:inherit; text-decoration:underline;">verify contract source</a> before trading · <a href="#security" style="color:inherit; text-decoration:underline;">security</a> · <a href="/overview.pdf" target="_blank" rel="noopener" style="color:inherit; text-decoration:underline;">overview (PDF)</a> · built by <a href="https://undercurrent-works.pages.dev" target="_blank" rel="noopener" style="color:inherit; text-decoration:underline;">Undercurrent Works</a> · not financial advice · <a href="/embed/" style="color:inherit; text-decoration:underline;">embed widget for your site</a>
   </footer>
 </div>
 
@@ -927,27 +927,22 @@
   const CHAIN_ID_DEC = 1404;
   const CHAIN_ID_HEX = "0x57c"; // 1404 in hex
   const NETWORK_NAME = "BlockDAG (Chain 1404)";
-  // RPC endpoints for chain 1404. The live list comes from https://www.nodaldex.fyi/api/rpcs, which
+  // RPC endpoints for chain 1404. The live list comes from https://nodaldex.fyi/api/rpcs, which
   // follows the community node board (bdag.community/chain#nodes): only nodes it finds on chain
   // 1404, near the head and with matching block hashes are used, and the flagged fork is never
   // used. So nodes that shut down drop off and new ones appear without a site update.
   // FALLBACK_RPC_URLS is used until that list loads, if it can't be loaded, and for the wallet's
-  // "add network" prompt. Last reviewed 20 Oct 2026 (community gateway first, nodes as fallbacks). An RPC can misreport balances/gas/tx status to
+  // "add network" prompt. Last reviewed 25 Dec 2026 (community gateway first, nodes as fallbacks; offline and lagging nodes taken out). An RPC can misreport balances/gas/tx status to
   // the wallet's confirmation dialogs before a user signs, so this list is a trust decision; the RPC
   // status panel below also cross-checks the nodes live from the visitor's browser.
-  const RPC_LIST_URL = "https://www.nodaldex.fyi/api/rpcs";
+  const RPC_LIST_URL = "https://nodaldex.fyi/api/rpcs";
   const FALLBACK_RPC_URLS = [
     "https://rpc.community.bdag-us.org",
     "https://rpc.capedag.com",
-    "https://rms-bdag-rpc.de/api/rpc-live",
-    "https://rpc.dvdmining.com",
-    "https://rpc.cms-mining-pool.net",
     "https://rpc.england.bdag-us.org",
-    "https://rpc.dagcore.net",
     "https://rpc.escrowhubs.io",
     "https://rpc.brazil.bdag-us.org",
     "https://rpc.bdagexplorer.com",
-    "https://rpc.blockdag.engineering",
   ];
   let RPC_URLS = FALLBACK_RPC_URLS.slice();
   let rpcFeed = null; // last live list: { rpcs, excluded, checkedAt }
