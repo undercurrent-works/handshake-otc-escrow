@@ -624,7 +624,8 @@
   .wrap { padding-top: 0 !important; }
   .hbrand { position:relative; flex:none; }
   .hbrandbtn { display:flex; align-items:center; gap:10px; background:none; border:0; padding:2px 4px 2px 0; cursor:pointer; color:var(--ink); font:inherit; }
-  .hbrandbtn .mark { width:34px; height:34px; border-radius:8px; background:linear-gradient(135deg, var(--give), var(--private), var(--get)); display:flex; align-items:center; justify-content:center; color:#06131a; font-weight:700; font-size:17px; }
+  /* The logo (26 Dec 2026) is the tab icon itself, the same in light and dark; the hairline keeps its edge visible on a dark header. */
+  .hbrandbtn .mark { flex:none; width:34px; height:34px; border-radius:8px; box-shadow:0 0 0 1px color-mix(in srgb, var(--ink) 16%, transparent); }
   .hbrandbtn .name-text { font: 700 21px/1 'Instrument Sans', sans-serif; letter-spacing:-.01em; background: linear-gradient(90deg, var(--give), var(--get)); -webkit-background-clip:text; background-clip:text; color:transparent; }
 /* The site menu: three lines in a small box, a cross while it's open (Dec 2026: the old arrow was easy to miss). */
 .hbrandbtn .chev{flex:none;box-sizing:border-box;width:32px;height:32px;padding:6px;border:1px solid var(--line-strong);border-radius:10px;background:color-mix(in srgb, var(--ink) 6%, transparent);color:var(--ink);fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
