@@ -19,7 +19,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/hs.css?v=11">
+<link rel="stylesheet" href="/hs.css?v=12">
 </head>
 <body class="page">
 <div class="wrap">
@@ -60,6 +60,8 @@
       <li><b>Filling an offer:</b> the taker sends their side and, in the same transaction, the contract moves yours to them. It checks each side receives exactly the agreed amount, or the whole trade is undone.</li>
       <li><b>Cancelling:</b> one transaction, any time. Nothing was deposited, so there is nothing to withdraw. You can also remove the approval under <b>Your approvals</b> on the desk.</li>
       <li><b>Private offers:</b> lock an offer to one wallet and only that wallet can fill it. Open offers can be filled by anyone.</li>
+      <li><b>End date:</b> an offer ends after 1, 7 or 30 days, or stays until you cancel it. Nobody can fill it after that. Cancel an ended offer to free its amount for new ones.</li>
+      <li><b>Counter-offers:</b> press <b>Counter</b> on an offer to suggest your own price. It's a private offer that only that maker can accept, and it ends by itself after an hour, a day or three days.</li>
     </ul>
   </div>
 
@@ -126,7 +128,7 @@
     <details class="qa">
       <summary>What does this site collect about me?</summary>
       <div class="qa-a">
-        Nothing is sent to us: there are no accounts, no sign-ups and no server of ours behind this page. Your browser talks directly to public BlockDAG RPC endpoints (listed under RPC status below) to read the chain and send transactions you sign, loads its code library from cdnjs and fonts from Google Fonts. Those services see a normal web request from your browser, as with any website. The only thing stored on your device is a note that you accepted the terms, kept in your browser's local storage.
+        There are no accounts and no sign-ups, and nothing about you is sent to us. Your browser talks directly to public BlockDAG nodes (see RPC status) to read the chain and send the transactions you sign. It also reads prices and pool figures from Reef, and a list of working nodes from Nodal. We run both, and those requests don't include your wallet address. The code library is served from this site, and fonts come from Google Fonts. Each of these services sees a normal web request from your browser, as with any website. A few notes stay in your own browser and nowhere else: that you accepted the terms, your light or dark theme, and which filled offers you've already seen.
       </div>
     </details>
     <details class="qa">
