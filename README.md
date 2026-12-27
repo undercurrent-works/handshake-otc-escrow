@@ -40,7 +40,7 @@ versions compile but then fail on-chain). No external imports, not upgradeable.
 
 ## Website
 
-The site in `Handshake_OTC_Escrow/` is static (ethers v6 from cdnjs), deployed with Cloudflare Pages:
+The site in `Handshake_OTC_Escrow/` is static (ethers v6, served from the site itself), deployed with Cloudflare Pages:
 
 - `index.html`: the front page (what Handshake is, how a trade works, live figures read from the chain). Old app links
   to the root (`#c=4.1&offer=…`, `#new&…`, `#trade`, `#market`) are sent on to the desk.
