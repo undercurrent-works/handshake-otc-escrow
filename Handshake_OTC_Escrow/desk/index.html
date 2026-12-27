@@ -28,7 +28,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/hs.css?v=10">
+<link rel="stylesheet" href="/hs.css?v=11">
 </head>
 <body>
 <div id="tosGateOverlay" class="tos-gate-overlay" style="display:none;">
@@ -158,7 +158,8 @@
         <div class="gallery-empty">Connect your wallet to load offers.</div>
       </div>
       <div class="list-foot"><button class="btn btn-outline btn-sm" id="loadMoreBtn" style="display:none">Load more</button>
-      <button type="button" class="link-btn" id="deadBtn" hidden></button></div>
+      <button type="button" class="link-btn" id="deadBtn" hidden></button>
+      <a class="link-btn" id="mineBell" target="_blank" rel="noopener" title="Reef's bot watches this wallet's offers on the chain. It never asks you to sign anything." hidden>Get a Telegram message when one is filled</a></div>
     </div>
   </div>
   </div>
@@ -1343,7 +1344,8 @@ details to be added here before this is used for real.]
       statusEl.textContent = "Posting offer…";
       await tx.wait();
 
-      statusEl.textContent = "Offer posted. Your funds stay in your wallet until someone fills it.";
+      statusEl.textContent = "Offer posted. Your funds stay in your wallet until someone fills it. ";
+      statusEl.append(Object.assign(document.createElement("a"), { href: bellLink(), target: "_blank", rel: "noopener", textContent: "Get a Telegram message when it's filled" }));
       statusEl.className = "status-msg success";
       disarmCreate();
       document.getElementById("priceCheck").innerHTML = "";
@@ -1806,8 +1808,11 @@ details to be added here before this is used for real.]
     const n = newlyFilledIds().length;
     document.getElementById("tabMine").textContent = n ? `My offers (${n} filled)` : "My offers";
   }
+  // Opens Reef's Telegram bot (@reefsonar_bot), ready to follow this wallet: it says when one of its offers is filled.
+  const bellLink = () => "https://t.me/reefsonar_bot?start=w_" + (userAddress || "").toLowerCase();
   function renderOfferList() {
     const listEl = document.getElementById("offerList");
+    const bell = document.getElementById("mineBell"); bell.hidden = currentTab !== "mine" || !userAddress; if (!bell.hidden) bell.href = bellLink();
     const rows = filteredRows();
     const show = rows.slice(0, shownCount);
     const fresh = currentTab === "mine" ? freshIds : new Set();
