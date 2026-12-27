@@ -461,6 +461,7 @@
   .status-msg { font-size: 13px; color: var(--ink-dim); margin-top: 12px; min-height: 18px; font-family: 'Instrument Sans', sans-serif; }
   .status-msg.error { color: var(--danger); }
   .status-msg.success { color: var(--get); }
+  .status-msg a { color: inherit; font-weight: 600; }
 
   /* ---- Offer list ---- */
   .offer-list { display: flex; flex-direction: column; gap: 10px; max-height: 480px; overflow-y: auto; padding-right: 4px; }
