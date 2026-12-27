@@ -28,7 +28,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/hs.css?v=12">
+<link rel="stylesheet" href="/hs.css?v=13">
 </head>
 <body>
 <div id="tosGateOverlay" class="tos-gate-overlay" style="display:none;">
@@ -1897,14 +1897,16 @@ remaining provisions continue in full force.
     const who = isMaker ? ["You give", "You get"] : open ? ["You pay", "You get"] : ["Taker pays", "Taker gets"];
     const pay = sells ? tok("give-amt") : bdag("give-amt", o.amountNative), get = sells ? bdag("get-amt", net) : tok("get-amt");
     const verb = isMaker ? (sells ? "Selling" : "Buying") : open ? (sells ? "You sell" : "You buy") : (sells ? "Sell" : "Buy");
-    const side = `<span class="side ${isMaker ? "own" : sells ? "sell" : "buy"}">${verb} ${sym}</span>`;
+    // The maker is after BDAG: these offers get their own colour in both lists (27 Dec 2026).
+    const forBdag = !o.makerGivesNative;
+    const side = `<span class="side ${isMaker ? "own" : sells ? "sell" : "buy"}">${isMaker && forBdag ? `Buying ${NATIVE_SYMBOL}` : `${verb} ${sym}`}</span>`;
     const rowSide = side.replace(` ${sym}</span>`, "</span>"); // the amounts next to it name the token
     const nat = Number(ethers.formatEther(o.amountNative)), t = Number(ethers.formatUnits(o.amountToken, meta.decimals));
     const each = nat > 0 && t > 0 ? `1 ${sym} = ${fmtNum(nat / t)} ${NATIVE_SYMBOL}` : "";
     const answers = open && isRestricted && !isMaker && sameAddr(o.taker, userAddress) ? answered(o)[0] : null; // it answers one of your own offers
     const actions = (canFill ? `<button class="btn btn-primary btn-sm" data-action="${o.makerGivesNative ? "fillGivingToken" : "fillGivingNative"}" data-id="${id}">${isRestricted ? "Accept" : "Fill offer"}</button>${isRestricted ? "" : `<button class="btn btn-outline btn-sm" data-counter="${id}" title="Suggest your own price to this maker">Counter</button>`}` : "")
       + (canCancel ? `<button class="btn btn-danger btn-sm" data-action="cancel" data-id="${id}">Cancel</button>` : "");
-    return { meta, sym, isMaker, open, isRestricted, unavailable, sells, who, pay, get, side, rowSide, each, actions, answers, dirClass: sells ? "dir-give-native" : "dir-give-token" };
+    return { meta, sym, isMaker, open, isRestricted, unavailable, sells, who, pay, get, side, rowSide, each, actions, answers, dirClass: (sells ? "dir-give-native" : "dir-give-token") + (forBdag ? " for-bdag" : "") };
   }
   const reefSlot = (id, pill) => { const h = reefHtml.get(Number(id)), p = reefPctById.get(Number(id)); return pill
     ? `<span class="or-pill${h && h.cls ? " " + h.cls : ""}" data-pill data-reef-id="${id}">${p === undefined ? "" : pctPill(p)}</span>`

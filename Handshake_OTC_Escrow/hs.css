@@ -885,3 +885,11 @@ dialog.filldlg .fd-note.ok { color: var(--dot-ok); } dialog.filldlg .fd-note.war
 .fill-list small { margin-left: auto; font: 500 12.5px 'Instrument Sans', sans-serif; color: var(--ink-dim); }
 .offer-card.row .or-act { display: flex; gap: 8px; }
 @media (max-width: 560px) { .offer-card.row { grid-template-columns: minmax(0,1fr); gap: 8px; } }
+
+/* Offers whose maker is buying BDAG (27 Dec 2026): violet, next to the orange and blue of the rest. */
+:root { --bdag: #c3a6ff; --bdag-dim: rgba(160,120,255,.13); --bdag-line: rgba(180,150,255,.38); }
+:root[data-theme="light"] { --bdag: #5b34a8; --bdag-dim: rgba(110,70,200,.10); --bdag-line: rgba(91,52,168,.32); }
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) { --bdag: #5b34a8; --bdag-dim: rgba(110,70,200,.10); --bdag-line: rgba(91,52,168,.32); } }
+.offer-card.for-bdag { border-color: var(--bdag-line); border-left-color: var(--bdag); background: linear-gradient(var(--bdag-dim), var(--bdag-dim)), var(--surface-raised); }
+.offer-card.for-bdag .side { color: var(--bdag); background: var(--bdag-dim); }
+.direction-toggle button.active#dirGiveToken { border-color: var(--bdag); color: var(--bdag); background: var(--bdag-dim); }
