@@ -722,7 +722,7 @@
         const token = new ethers.Contract(address, ERC20_ABI, p);
         // A contract without a name or decimals gets a stand-in. A node that didn't answer doesn't: that throws, so the
         // next node is tried. Guessing 18 decimals would show the wrong amounts.
-        const or = (v) => (e) => { if (e && (e.code === "CALL_EXCEPTION" || e.code === "BAD_DATA")) return v; throw e; };
+        const or = (v) => (e) => { if (e && (e.code === "BAD_DATA" || (e.code === "CALL_EXCEPTION" && /revert/i.test(e.info?.error?.message || "")))) return v; throw e; }; // ethers calls a node's own "busy" a CALL_EXCEPTION too
         return Promise.all([token.symbol().catch(or("TOKEN")), token.decimals().catch(or(18))]);
       });
       // Symbols are chosen by whoever deployed the token, so treat them as untrusted:
