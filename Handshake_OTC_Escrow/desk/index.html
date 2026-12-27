@@ -654,7 +654,7 @@
   const rpcProviderCache = new Map();
   function getRpcProvider(url) {
     if (!rpcProviderCache.has(url)) {
-      rpcProviderCache.set(url, new ethers.JsonRpcProvider(url, { chainId: CHAIN_ID_DEC, name: "chain1404" }, { staticNetwork: true }));
+      rpcProviderCache.set(url, new ethers.JsonRpcProvider(url, { chainId: CHAIN_ID_DEC, name: "chain1404" }, { staticNetwork: true, batchMaxCount: 20 }));
     }
     return rpcProviderCache.get(url);
   }
@@ -720,17 +720,23 @@
     try {
       const [symbol, decimals] = await withReadFallback(async (p) => {
         const token = new ethers.Contract(address, ERC20_ABI, p);
-        return Promise.all([
-          token.symbol().catch(() => "TOKEN"),
-          token.decimals().catch(() => 18),
-        ]);
+        // A contract without a name or decimals gets a stand-in. A node that didn't answer doesn't: that throws, so the
+        // next node is tried. Guessing 18 decimals would show the wrong amounts.
+        const or = (v) => (e) => { if (e && (e.code === "CALL_EXCEPTION" || e.code === "BAD_DATA")) return v; throw e; };
+        return Promise.all([token.symbol().catch(or("TOKEN")), token.decimals().catch(or(18))]);
       });
       // Symbols are chosen by whoever deployed the token, so treat them as untrusted:
       // keep only plain characters before they are shown anywhere on the page.
       meta = { symbol: cleanLabel(symbol, 16, "TOKEN"), decimals: Number(decimals) };
-    } catch (e) { /* keep fallback */ }
+    } catch (e) { return { ...meta, unread: true }; } // not kept, so the next look tries again
     tokenMetaCache.set(key, meta);
     return meta;
+  }
+  // For amounts that are about to be signed: the real decimals, or a clear stop.
+  async function sureTokenMeta(address) {
+    const m = await getTokenMeta(address);
+    if (m.unread) throw new Error("Couldn't read this token from the chain just now. Nothing was sent. Try again in a moment.");
+    return m;
   }
 
   function copyToClipboard(text, btn) {
@@ -1207,10 +1213,9 @@ details to be added here before this is used for real.]
     const code = await provider.getCode(tokenAddr);
     if (code === "0x") { say("No contract found at that address on chain 1404 — check the address and network.", "error"); return 0; }
     const token = new ethers.Contract(tokenAddr, ERC20_ABI, signer);
-    const decimals = await token.decimals().catch(() => 18);
+    const { symbol, decimals } = await sureTokenMeta(tokenAddr);
     const amountNativeWei = ethers.parseEther(amountNativeStr);
     const amountTokenUnits = ethers.parseUnits(amountTokenStr, decimals);
-    const { symbol } = await getTokenMeta(tokenAddr);
 
     // Check the contract's own rules first, so users get a clear message instead of a failed transaction.
     const [isPaused, capNative, capToken] = await withReadFallback((p) => {
@@ -1986,7 +1991,7 @@ details to be added here before this is used for real.]
   async function openCounter(id, from) {
     const statusEl = from.closest(".offer-card").querySelector(".status-msg");
     if (!userAddress) { statusEl.className = "status-msg"; statusEl.textContent = "Connect your wallet first, then press Counter."; document.getElementById("connectBtn").click(); return; }
-    const o = await withReadFallback((p) => getReadContract(p).getOffer(id)), meta = await getTokenMeta(o.token);
+    const o = await withReadFallback((p) => getReadContract(p).getOffer(id)), meta = await sureTokenMeta(o.token);
     counterTo = { id: Number(id), o, meta };
     const tok = `${fullAmt(o.amountToken, meta.decimals)} ${escHtml(meta.symbol)}`, nat = `${fullAmt(o.amountNative, 18)} ${NATIVE_SYMBOL}`;
     cEl("counterTitle").textContent = `Counter offer #${id}`;
@@ -2067,8 +2072,8 @@ details to be added here before this is used for real.]
       const cancelOwn = async (own) => { for (const r of own) { say(`Cancelling your offer #${r.id} first. Confirm in your wallet…`); await (await contract.cancelOffer(r.id)).wait(); r.status = "Cancelled"; } };
       if (action === "fillGivingToken") {
         const o = await withReadFallback(p => getReadContract(p).getOffer(id));
-        const token = new ethers.Contract(o.token, ERC20_ABI, signer), meta = await getTokenMeta(o.token);
-        const decimals = await token.decimals().catch(() => 18), own = sameAddr(o.taker, userAddress) ? answered(o) : [];
+        const token = new ethers.Contract(o.token, ERC20_ABI, signer), meta = await sureTokenMeta(o.token);
+        const decimals = meta.decimals, own = sameAddr(o.taker, userAddress) ? answered(o) : [];
         const tokenBal = await token.balanceOf(userAddress).catch(() => null);
         // v4.1: your own open offers on this token must stay backed after the fill, or the contract refuses it.
         const mine = await contract.committed(userAddress, o.token).catch(() => 0n);
@@ -2101,7 +2106,7 @@ details to be added here before this is used for real.]
         if (nativeBal === 0n || !has(mine - freed)) {
           return stop(`You have ${ethers.formatEther(nativeBal)} ${NATIVE_SYMBOL}${wBal > 0n ? ` and ${ethers.formatEther(wBal)} WBDAG` : ""}, but filling this offer needs ${ethers.formatEther(o.amountNative)} ${NATIVE_SYMBOL} (plus gas)${mine - freed > 0n ? `, and your other open offers promise ${ethers.formatEther(mine - freed)}` : ""}.`);
         }
-        const drop = await confirmFill(o, await getTokenMeta(o.token), own, !has(mine));
+        const drop = await confirmFill(o, await sureTokenMeta(o.token), own, !has(mine));
         if (!drop) { say(""); btn.disabled = false; return; }
         await cancelOwn(drop);
         if (nativeBal < want) {

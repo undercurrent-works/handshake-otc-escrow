@@ -1008,7 +1008,7 @@
   const rpcProviderCache = new Map();
   function getRpcProvider(url) {
     if (!rpcProviderCache.has(url)) {
-      rpcProviderCache.set(url, new ethers.JsonRpcProvider(url, { chainId: CHAIN_ID_DEC, name: "chain1404" }, { staticNetwork: true }));
+      rpcProviderCache.set(url, new ethers.JsonRpcProvider(url, { chainId: CHAIN_ID_DEC, name: "chain1404" }, { staticNetwork: true, batchMaxCount: 20 }));
     }
     return rpcProviderCache.get(url);
   }

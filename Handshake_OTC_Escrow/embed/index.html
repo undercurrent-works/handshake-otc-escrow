@@ -66,7 +66,7 @@ a{color:var(--accent)}
   // Ask every node at once; use the first that answers (6 s each).
   async function pickProvider() {
     return Promise.any(RPCS.map(async (u) => {
-      const p = new ethers.JsonRpcProvider(u, 1404, { staticNetwork: true });
+      const p = new ethers.JsonRpcProvider(u, 1404, { staticNetwork: true, batchMaxCount: 20 });
       await Promise.race([p.getCode(ESCROW).then((c) => { if (c === "0x") throw new Error("no escrow here"); }), new Promise((_, r) => setTimeout(() => r(new Error("timeout")), 6000))]);
       return p;
     }));
