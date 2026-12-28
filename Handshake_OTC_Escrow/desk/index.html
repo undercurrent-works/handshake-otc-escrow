@@ -337,7 +337,7 @@
     <details class="qa">
       <summary>What does this site collect about me?</summary>
       <div class="qa-a">
-        There are no accounts and no sign-ups, and nothing about you is sent to us. Your browser talks directly to public BlockDAG nodes (see RPC status) to read the chain and send the transactions you sign. It also reads prices and pool figures from Reef, and a list of working nodes from Nodal. We run both, and those requests don't include your wallet address. The code library is served from this site, and fonts come from Google Fonts. Each of these services sees a normal web request from your browser, as with any website. A few notes stay in your own browser and nowhere else: that you accepted the terms, your light or dark theme, and which filled offers you've already seen.
+        There are no accounts and no sign-ups, and nothing about you is sent to us. Your browser talks directly to public BlockDAG nodes (see RPC status) to read the chain and send the transactions you sign. It also reads prices and pool figures from Reef, and a list of working nodes from Nodal. We run both, and those requests don't include your wallet address. The code library is served from this site, and fonts come from Google Fonts. If you pick WalletConnect, its servers pass encrypted messages between this page and your phone wallet. Each of these services sees a normal web request from your browser, as with any website. A few notes stay in your own browser and nowhere else: that you accepted the terms, your light or dark theme, the kind of wallet you used last, and which filled offers you've already seen.
       </div>
     </details>
     <details class="qa">
@@ -544,6 +544,7 @@
 })();
 </script>
 <script src="/assets/vendor/ethers-6.13.1.umd.min.js"></script>
+<script src="/wallet.js?v=1"></script>
 <script>
   // ---------------------------------------------------------------------
   // CONFIG — fill these in after you deploy the contract
@@ -790,13 +791,13 @@
     const network = await provider.getNetwork();
     if (Number(network.chainId) !== CHAIN_ID_DEC) {
       try {
-        await window.ethereum.request({
+        await WALLET.request({
           method: "wallet_switchEthereumChain",
           params: [{ chainId: CHAIN_ID_HEX }],
         });
       } catch (switchError) {
         if (switchError.code === 4902) {
-          await window.ethereum.request({
+          await WALLET.request({
             method: "wallet_addEthereumChain",
             params: [{
               chainId: CHAIN_ID_HEX,
@@ -886,8 +887,7 @@ remaining provisions continue in full force.
   });
 
   async function doConnectWallet() {
-    if (!window.ethereum) { walletNoWallet(); return; }
-    provider = new ethers.BrowserProvider(window.ethereum);
+    provider = new ethers.BrowserProvider(WALLET);
     try { await provider.send("eth_requestAccounts", []); }
     catch (e) {
       const c = e?.code ?? e?.error?.code ?? e?.info?.error?.code;
@@ -896,7 +896,7 @@ remaining provisions continue in full force.
       return;
     }
     await ensureCorrectNetwork();
-    provider = new ethers.BrowserProvider(window.ethereum);
+    provider = new ethers.BrowserProvider(WALLET);
     signer = await provider.getSigner();
     userAddress = await signer.getAddress();
     contract = new ethers.Contract(CONTRACT_ADDRESS, CONTRACT_ABI, signer);
@@ -917,7 +917,14 @@ remaining provisions continue in full force.
 
   document.getElementById("connectBtn").addEventListener("click", async () => {
     if (!tosAgreed()) { showTosGate(); return; }
+    if (userAddress) { WALLET.account(); return; } // connected: which wallet, and a way out
     doConnectWallet();
+  });
+  // Disconnected, or moved to another account: everything on this page belongs to one address, so start again from it.
+  WALLET.on("accountsChanged", (a) => {
+    if (!userAddress) return;
+    if (!a || !a[0]) return location.reload();
+    if (a[0].toLowerCase() !== userAddress.toLowerCase()) doConnectWallet();
   });
 
   // No dollar price is shown: the community chain's BDAG has no established outside market price,
@@ -2168,13 +2175,6 @@ remaining provisions continue in full force.
     document.getElementById("walletDlgTitle").textContent = title;
     document.getElementById("walletDlgBody").innerHTML = html.startsWith("<") ? html : "<p>" + html.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c])) + "</p>";
     if (!dlg.open) dlg.showModal();
-  };
-  window.walletNoWallet = function () {
-    const mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-    const here = location.host + location.pathname, url = encodeURIComponent(location.href);
-    walletNotice("No wallet found", mobile
-      ? '<p>Phone browsers can\'t reach a wallet app directly. Open Handshake inside your wallet\'s own browser instead:</p><div class="wbtns"><a href="https://metamask.app.link/dapp/' + here + '">Open in MetaMask</a><a href="https://link.trustwallet.com/open_url?coin_id=60&url=' + url + '">Open in Trust Wallet</a></div><p style="font-size:12.5px;margin:0">Using another wallet? Open its browser and go to handshakeotc.fyi.</p>'
-      : "<p>Handshake needs an EVM browser wallet such as MetaMask, Rabby or Trust Wallet. Install one, refresh this page, then press Connect wallet again.</p>");
   };
 })();
 </script>
