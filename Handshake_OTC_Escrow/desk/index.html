@@ -1911,7 +1911,8 @@ remaining provisions continue in full force.
     const nat = Number(ethers.formatEther(o.amountNative)), t = Number(ethers.formatUnits(o.amountToken, meta.decimals));
     const each = nat > 0 && t > 0 ? `1 ${sym} = ${fmtNum(nat / t)} ${NATIVE_SYMBOL}` : "";
     const answers = open && isRestricted && !isMaker && sameAddr(o.taker, userAddress) ? answered(o)[0] : null; // it answers one of your own offers
-    const actions = (canFill ? `<button class="btn btn-primary btn-sm" data-action="${o.makerGivesNative ? "fillGivingToken" : "fillGivingNative"}" data-id="${id}">${isRestricted ? "Accept" : "Fill offer"}</button>${isRestricted ? "" : `<button class="btn btn-outline btn-sm" data-counter="${id}" title="Suggest your own price to this maker">Counter</button>`}` : "")
+    const actions = (unavailable && isMaker ? `<button class="btn btn-primary btn-sm" data-action="reapprove" data-id="${id}">Approve again</button>` : "")
+      + (canFill ? `<button class="btn btn-primary btn-sm" data-action="${o.makerGivesNative ? "fillGivingToken" : "fillGivingNative"}" data-id="${id}">${isRestricted ? "Accept" : "Fill offer"}</button>${isRestricted ? "" : `<button class="btn btn-outline btn-sm" data-counter="${id}" title="Suggest your own price to this maker">Counter</button>`}` : "")
       + (canCancel ? `<button class="btn btn-danger btn-sm" data-action="cancel" data-id="${id}">Cancel</button>` : "");
     return { meta, sym, isMaker, open, isRestricted, unavailable, sells, who, pay, get, side, rowSide, each, actions, answers, dirClass: (sells ? "dir-give-native" : "dir-give-token") + (forBdag ? " for-bdag" : "") };
   }
@@ -1945,7 +1946,7 @@ remaining provisions continue in full force.
           ${offerAgeText(o)}${Number(o.expiresAt) && (v.open || status === "Expired") ? ` · <span title="${new Date(Number(o.expiresAt) * 1000).toLocaleString()}">${endText(o.expiresAt)}</span>` : ""} · ${v.isMaker ? "your offer" : `maker ${shortAddr(o.maker)}`}
           ${v.isRestricted ? ` · <span class="private-tag">only for ${shortAddr(o.taker)}</span>` : " · open to anyone"}
         </div>
-        ${v.unavailable ? `<div class="offer-meta" style="color:var(--give)">${v.isMaker ? "Your wallet no longer has the funds or approval for this offer. Top up or re-approve, or cancel it." : "The maker no longer has the funds or approval in their wallet. It comes back if they top up."}</div>` : ""}
+        ${v.unavailable ? `<div class="offer-meta" style="color:var(--give)">${v.isMaker ? "Nobody can fill this right now. Your wallet is short of funds for it, or Handshake's approval was removed. Press Approve again to fix the approval, or cancel the offer." : "The maker's wallet is short of funds, or they removed the approval. It comes back by itself when they fix that."}</div>` : ""}
         ${status === "Expired" && v.isMaker ? `<div class="offer-meta" style="color:var(--give)">It has ended, so nobody can fill it. Cancel it to free the amount for new offers.</div>` : ""}
         ${v.answers ? `<div class="offer-meta answers">${answerText(o, v.answers, v.meta)}</div>` : ""}
         ${v.open && !v.unavailable ? `${reefSlot(id)}<div class="offer-safe" data-safe-id="${id}"></div>` : ""}
@@ -2049,18 +2050,36 @@ remaining provisions continue in full force.
     });
   }
 
+  // One approval backs all your open offers in the same token, so it's set to exactly what they promise together.
+  async function restoreApproval(id, statusEl) {
+    const o = await withReadFallback((p) => getReadContract(p).getOffer(id));
+    const asset = o.makerGivesNative ? WBDAG_ADDRESS : o.token, needs = o.makerGivesNative ? o.amountNative : o.amountToken;
+    const meta = o.makerGivesNative ? { symbol: "WBDAG", decimals: 18 } : await sureTokenMeta(o.token);
+    const [bal, allowed, promised] = await withReadFallback((p) => { const t = new ethers.Contract(asset, ERC20_ABI, p);
+      return Promise.all([t.balanceOf(userAddress), t.allowance(userAddress, CONTRACT_ADDRESS), getReadContract(p).committed(userAddress, asset)]); });
+    const amt = (v) => `${fullAmt(v, meta.decimals)} ${meta.symbol}`, stop = (t) => { statusEl.textContent = t; statusEl.className = "status-msg error"; return false; };
+    if (bal < needs) return stop(`This offer needs ${amt(needs)} and your wallet has ${amt(bal)}. Add ${amt(needs - bal)}${o.makerGivesNative ? " (WBDAG, Reef's wrapped BDAG)" : ""} first, or cancel the offer.`);
+    const total = promised > needs ? promised : needs;
+    if (allowed < total) {
+      statusEl.textContent = `Approve ${amt(total)}: exactly what your open offers in ${meta.symbol} promise. It stays in your wallet until someone fills one. Confirm in your wallet…`;
+      await (await new ethers.Contract(asset, ERC20_ABI, signer).approve(CONTRACT_ADDRESS, total)).wait();
+    }
+    return true;
+  }
   async function handleOfferAction(btn) {
     const id = btn.dataset.id;
     const action = btn.dataset.action;
     const statusEl = btn.closest(".offer-card").querySelector(".status-msg"); // the same offer can be in the list and shared above it
     statusEl.className = "status-msg";
-    if (!userAddress) { statusEl.textContent = "Connect your wallet first, then fill the offer."; document.getElementById("connectBtn").click(); return; }
+    if (!userAddress) { statusEl.textContent = "Connect your wallet first, then try again."; document.getElementById("connectBtn").click(); return; }
     btn.disabled = true; filling++;
     try {
       if (action === "cancel") {
         statusEl.textContent = "Cancelling…";
         const tx = await contract.cancelOffer(id);
         await tx.wait();
+      } else if (action === "reapprove") { // your own offer: put back the approval it needs (30 Dec 2026)
+        if (!(await restoreApproval(id, statusEl))) { btn.disabled = false; return; }
       } else if (action === "fillGivingToken" || action === "fillGivingNative") {
         const so = await withReadFallback(p => getReadContract(p).getOffer(id));
         if (await isSanctioned(userAddress) || await isSanctioned(so.maker)) {
@@ -2230,7 +2249,7 @@ remaining provisions continue in full force.
   paint();
 })();
 </script>
-<script src="/approvals.js?v=4"></script>
+<script src="/approvals.js?v=5"></script>
 <script>UWApprovals.mount(document.getElementById("uwApprovals"), { getReadProvider: function () { return getHealthyReadProvider(); }, getSigner: function () { return signer; }, getAccount: function () { return userAddress; }, app: "Handshake" });</script>
 </body>
 </html>
