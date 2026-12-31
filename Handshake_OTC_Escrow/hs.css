@@ -640,6 +640,15 @@
   .appmenu .mgrp a { display:block; padding:8px 10px; border-radius:8px; font-size:14px; color:var(--ink); text-decoration:none; }
   .appmenu .mgrp a:hover { background: color-mix(in srgb, var(--get) 10%, transparent); }
   .appmenu .msoc { display:flex; gap:8px; padding:10px 10px 4px; }
+  /* Wide and in columns on a computer, with the languages on one line (31 Dec 2026); two columns on a phone. */
+  .appmenu { --menu-pad:10px; }
+  .appmenu:not([hidden]) { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-content:start; }
+  .appmenu .lang-pick, .appmenu .msoc { grid-column:1/-1; }
+  .appmenu .mgrp { border-bottom:0; }
+  @media (max-width:760px) { .appmenu .mcol { display:contents; } } /* its two groups side by side */
+  .appmenu .lang-pick { border-bottom:1px solid var(--line); }
+  .appmenu .msoc { border-top:1px solid var(--line); margin-top:4px; }
+  @media (min-width:761px) { .appmenu { width:min(700px,calc(100vw - 28px)); padding:12px 14px; } .appmenu:not([hidden]) { grid-template-columns:repeat(3,minmax(0,1fr)); } }
   .appmenu .msoc a { width:34px; height:34px; display:grid; place-items:center; border-radius:50%; border:1px solid var(--line-strong); color:var(--ink-dim); }
   .appmenu .msoc a:hover { color:var(--get); border-color:var(--get); }
   .appmenu .msoc svg { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
