@@ -294,3 +294,28 @@ The chain 1404 RPC didn't return a usable response for that query — it may be 
 A connection request is already waiting in your wallet. Open your wallet and approve it there. | Ya hay una solicitud de conexión en tu billetera. Ábrela y apruébala allí. | Já há um pedido de conexão na sua carteira. Abra-a e aprove lá. | 您的钱包中已有待处理的连接请求。请打开钱包批准。
 No RPC reachable right now | Ningún RPC responde ahora | Nenhum RPC responde agora | 目前没有可用的 RPC
 Check now | Comprobar ahora | Verificar agora | 立即检查
+## With both numbers
+In line with Reef right now ({a} here vs {b} on Reef). | Similar a Reef ahora mismo ({a} aquí y {b} en Reef). | Parecido com a Reef agora ({a} aqui e {b} na Reef). | 与 Reef 当前价格相近（此处 {a}，Reef 上 {b}）。
+({a} here vs {b} on Reef), so takers may prefer Reef and this may not fill. | ({a} aquí y {b} en Reef), así que otros pueden preferir Reef y quizá nadie la acepte. | ({a} aqui e {b} na Reef), então outros podem preferir a Reef e talvez ninguém aceite. | （此处 {a}，Reef 上 {b}），因此对方可能更倾向 Reef，此报价可能无法成交。
+({a} here vs {b} on Reef), so takers may prefer Reef and this may not fill. That's a big gap, so check you haven't added a zero or swapped the two amounts. | ({a} aquí y {b} en Reef), así que otros pueden preferir Reef y quizá nadie la acepte. Es mucha diferencia: revisa que no sobre un cero ni hayas cambiado las dos cantidades. | ({a} aqui e {b} na Reef), então outros podem preferir a Reef e talvez ninguém aceite. É uma diferença grande: confira se não sobrou um zero nem trocou os dois valores. | （此处 {a}，Reef 上 {b}），因此对方可能更倾向 Reef，此报价可能无法成交。差距很大，请检查是否多写了一个零，或把两个数量写反了。
+({a} here vs {b} on Reef). That's a big gap, so check you haven't added a zero or swapped the two amounts. | ({a} aquí y {b} en Reef). Es mucha diferencia: revisa que no sobre un cero ni hayas cambiado las dos cantidades. | ({a} aqui e {b} na Reef). É uma diferença grande: confira se não sobrou um zero nem trocou os dois valores. | （此处 {a}，Reef 上 {b}）。差距很大，请检查是否多写了一个零，或把两个数量写反了。
+right now ({a} here vs {b} on Reef). | ahora mismo ({a} aquí y {b} en Reef). | agora ({a} aqui e {b} na Reef). | 目前（此处 {a}，Reef 上 {b}）。
+posted {a} min ago | publicada hace {a} min | publicada há {a} min | {a} 分钟前发布
+posted {a} h ago | publicada hace {a} h | publicada há {a} h | {a} 小时前发布
+posted {a} d ago | publicada hace {a} d | publicada há {a} d | {a} 天前发布
+· maker {a} · open to anyone | · creada por {a} · abierta a cualquiera | · criada por {a} · aberta a qualquer pessoa | · 创建者 {a} · 对所有人开放
+· maker {a} · | · creada por {a} · | · criada por {a} · | · 创建者 {a} ·
+· your offer · | · tu oferta · | · sua oferta · | · 您的报价 ·
+{a} BDAG across the last {b} fills | {a} BDAG en las últimas {b} operaciones | {a} BDAG nas últimas {b} negociações | 最近 {b} 笔成交共 {a} BDAG
+Handshake OTC desk: make or fill an offer | Mesa OTC de Handshake: crea o acepta una oferta | Mesa OTC da Handshake: crie ou aceite uma oferta | Handshake OTC 交易台：创建或成交报价
+IN USE | EN USO | EM USO | 使用中
+offline | sin conexión | fora do ar | 离线
+unreachable | sin respuesta | sem resposta | 无法访问
+behind the chain head — not used | atrasado: no se usa | atrasado: não é usado | 落后于链头，未使用
+different chain — not used | otra cadena: no se usa | outra rede: não é usado | 不同的链，未使用
+block hashes don't match — not used | los bloques no coinciden: no se usa | os blocos não coincidem: não é usado | 区块哈希不符，未使用
+Loading the endpoint list… | Cargando la lista… | Carregando a lista… | 正在加载列表…
+Cross-checking block hashes across responsive RPCs… | Comparando bloques entre los RPC que responden… | Comparando blocos entre os RPCs que respondem… | 正在比对各 RPC 的区块哈希…
+✓ All {a} responsive RPCs agree on block #{b}'s hash. | ✓ Los {a} RPC que responden coinciden en el bloque #{b}. | ✓ Os {a} RPCs que respondem concordam no bloco #{b}. | ✓ 有响应的 {a} 个 RPC 在区块 #{b} 上一致。
+⚠ These RPCs do NOT agree on block #{a} — they may be serving different chain forks: {b} | ⚠ Estos RPC NO coinciden en el bloque #{a}: pueden seguir versiones distintas de la cadena: {b} | ⚠ Estes RPCs NÃO concordam no bloco #{a}: podem seguir versões diferentes da rede: {b} | ⚠ 这些 RPC 在区块 #{a} 上不一致，可能处于不同的分叉：{b}
+0x... — leave blank to allow anyone | 0x... — vacío: cualquiera | 0x... — vazio: qualquer pessoa | 0x... — 留空则任何人可成交
