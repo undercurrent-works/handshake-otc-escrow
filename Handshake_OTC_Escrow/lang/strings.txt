@@ -1,0 +1,296 @@
+# Handshake in other languages (31 Dec 2026). One line each: English | Spanish | Portuguese | Chinese.
+# The words shared with Reef and Nodal are in common.txt, a copy of lang/strings.txt in Reef's repo. A line here wins over one there.
+# {a}, {b}… stand for a number or a name. Edit, then run: node lang/build.mjs
+# The full terms, How it works, the FAQ, Partners, Roadmap and the older offer pages are in English on purpose.
+## Menus
+What is Handshake? | ¿Qué es Handshake? | O que é a Handshake? | 什么是 Handshake？
+Security & trust | Seguridad y confianza | Segurança e confiança | 安全与信任
+Embed widget for your site | Widget para tu sitio | Widget para o seu site | 适用于您网站的嵌入组件
+Embed widget | Widget | Widget | 嵌入组件
+Report a vulnerability | Avisar de una vulnerabilidad | Relatar uma vulnerabilidade | 报告漏洞
+Older offers | Ofertas antiguas | Ofertas antigas | 旧版报价
+Older offers (v3) | Ofertas antiguas (v3) | Ofertas antigas (v3) | 旧版报价（v3）
+v4 offers | Ofertas v4 | Ofertas v4 | v4 报价
+v3 offers | Ofertas v3 | Ofertas v3 | v3 报价
+OTC desk | Mesa OTC | Mesa OTC | OTC 交易台
+Desk | Mesa | Mesa | 交易台
+Market | Mercado | Mercado | 市场
+Open the desk | Abrir la mesa | Abrir a mesa | 打开交易台
+Contract ↗ | Contrato ↗ | Contrato ↗ | 合约 ↗
+Contract source | Código del contrato | Código do contrato | 合约源码
+Source code | Código fuente | Código-fonte | 源代码
+Dark mode | Modo oscuro | Modo escuro | 深色模式
+Light mode | Modo claro | Modo claro | 浅色模式
+Handshake on your phone | Handshake en tu teléfono | Handshake no seu celular | 在手机上使用 Handshake
+Handshake is peer-to-peer OTC on BlockDAG (chain 1404). It never holds your funds: you review and sign every transaction. | Handshake es OTC entre personas en BlockDAG (cadena 1404). Nunca guarda tus fondos: tú revisas y firmas cada transacción. | A Handshake é OTC entre pessoas na BlockDAG (rede 1404). Ela nunca guarda seus fundos: você confere e assina cada transação. | Handshake 是 BlockDAG（1404 链）上的点对点 OTC。它从不保管您的资金：每笔交易均由您核对并签名。
+Handshake is peer-to-peer OTC on BlockDAG (chain 1404). It never holds your funds: you review and sign every transaction. · | Handshake es OTC entre personas en BlockDAG (cadena 1404). Nunca guarda tus fondos: tú revisas y firmas cada transacción. · | A Handshake é OTC entre pessoas na BlockDAG (rede 1404). Ela nunca guarda seus fundos: você confere e assina cada transação. · | Handshake 是 BlockDAG（1404 链）上的点对点 OTC。它从不保管您的资金：每笔交易均由您核对并签名。·
+## Front page
+PEER-TO-PEER OTC ON CHAIN 1404 | OTC ENTRE PERSONAS EN LA CADENA 1404 | OTC ENTRE PESSOAS NA REDE 1404 | 1404 链点对点 OTC
+Trade at the price | Opera al precio | Negocie pelo preço | 按您设定的价格交易，
+you set | que tú pongas | que você definir | 由您作主
+Hand to hand. | De mano a mano. | De mão em mão. | 手对手成交。
+Swap BDAG for any token on chain 1404 at exactly your price. Post an offer, anyone (or one wallet you choose) can fill it, and both sides settle in one transaction. No sign-up, no slippage, and nobody holds your funds, not even Handshake. | Cambia BDAG por cualquier token de la cadena 1404 exactamente a tu precio. Publica una oferta, cualquiera (o una billetera que elijas) puede aceptarla, y ambas partes se liquidan en una sola transacción. Sin registro, sin deslizamiento, y nadie guarda tus fondos, ni siquiera Handshake. | Troque BDAG por qualquer token da rede 1404 exatamente pelo seu preço. Publique uma oferta, qualquer pessoa (ou uma carteira que você escolher) pode aceitar, e os dois lados são liquidados em uma única transação. Sem cadastro, sem slippage, e ninguém guarda seus fundos, nem a Handshake. | 以您设定的确切价格，用 BDAG 与 1404 链上任何代币互换。发布报价后，任何人（或您指定的一个钱包）都可成交，双方在一笔交易内完成结算。无需注册，没有滑点，也没有任何人保管您的资金，包括 Handshake。
+How a trade works | Cómo funciona una operación | Como funciona uma negociação | 交易如何进行
+A few minutes, start to finish. | Unos minutos, de principio a fin. | Poucos minutos, do começo ao fim. | 从头到尾只需几分钟。
+Name your price | Pon tu precio | Defina seu preço | 设定价格
+Pick a token, how much you give and what you want back. | Elige un token, cuánto das y qué quieres a cambio. | Escolha um token, quanto você dá e o que quer em troca. | 选择代币、您付出的数量以及想换回的数量。
+Someone takes it | Alguien la acepta | Alguém aceita | 有人接受
+Anyone can fill your offer, or make it private so only one wallet can. Share it with a link. | Cualquiera puede aceptar tu oferta, o hazla privada para que solo pueda una billetera. Compártela con un enlace. | Qualquer pessoa pode aceitar sua oferta, ou deixe-a privada para que só uma carteira possa. Compartilhe com um link. | 任何人都可以成交您的报价，也可设为私密，仅限一个钱包。通过链接分享。
+Settled in one go | Liquidada de una vez | Liquidada de uma vez | 一次完成结算
+Both sides move wallet to wallet in a single transaction, or nothing moves at all. Exactly the amounts agreed. | Ambas partes van de billetera a billetera en una sola transacción, o no se mueve nada. Exactamente las cantidades acordadas. | Os dois lados vão de carteira para carteira em uma única transação, ou nada se move. Exatamente os valores combinados. | 双方资产在一笔交易内从钱包到钱包转移，否则什么都不会移动。数量与约定完全一致。
+Why trade OTC | Por qué operar por OTC | Por que negociar por OTC | 为什么选择 OTC
+For trades a pool handles badly. | Para operaciones que un pool resuelve mal. | Para negociações que um pool não atende bem. | 适合资金池难以处理的交易。
+Big trades | Operaciones grandes | Negociações grandes | 大额交易
+Same price, any size | El mismo precio, cualquier tamaño | Mesmo preço, qualquer tamanho | 任何规模，同一价格
+A block that would move a pool's price trades at exactly the amount you agreed, with no slippage. | Una cantidad que movería el precio de un pool se cambia exactamente por lo acordado, sin deslizamiento. | Um volume que mexeria no preço de um pool é trocado exatamente pelo valor combinado, sem slippage. | 会推动池内价格的大额交易，按约定的确切数量成交，没有滑点。
+Agreed deals | Tratos acordados | Acordos combinados | 约定交易
+Settle with someone you know | Cierra un trato con alguien que conoces | Feche com alguém que você conhece | 与您认识的人结算
+Lock a private offer to one wallet, so neither side has to send first and trust the other. | Limita una oferta privada a una sola billetera, así nadie tiene que enviar primero y confiar en el otro. | Restrinja uma oferta privada a uma única carteira, assim ninguém precisa enviar primeiro e confiar no outro. | 将私密报价限定给一个钱包，双方都无需先付款再信任对方。
+Your keys | Tus claves | Suas chaves | 您的私钥
+No deposits, no custody | Sin depósitos ni custodia | Sem depósitos nem custódia | 无需存入，无人托管
+The contract only moves funds when both sides settle. Cancel any time: nothing was deposited. | El contrato solo mueve fondos cuando ambas partes se liquidan. Cancela cuando quieras: no se depositó nada. | O contrato só move fundos quando os dois lados são liquidados. Cancele quando quiser: nada foi depositado. | 合约仅在双方结算时才转移资金。可随时取消：没有存入任何资产。
+What you can trade | Qué puedes negociar | O que você pode negociar | 可交易的资产
+Every offer pairs BDAG with a token on chain 1404. Open to any wallet: no sign-up and no approval list. | Cada oferta empareja BDAG con un token de la cadena 1404. Abierto a cualquier billetera: sin registro ni lista de aprobados. | Cada oferta combina BDAG com um token da rede 1404. Aberto a qualquer carteira: sem cadastro nem lista de aprovados. | 每个报价都是 BDAG 与 1404 链上一种代币的配对。对任何钱包开放：无需注册，也没有准入名单。
+any ERC-20 on chain 1404 | cualquier ERC-20 de la cadena 1404 | qualquer ERC-20 da rede 1404 | 1404 链上任何 ERC-20
+The desk lists Reef's tokens with live prices to check against, and runs a code check on any other token you paste. Handshake doesn't vet tokens, so check one yourself before trusting it. | La mesa muestra los tokens de Reef con precios en vivo para comparar, y revisa el código de cualquier otro token que pegues. Handshake no avala tokens: comprueba tú cada uno antes de confiar en él. | A mesa mostra os tokens da Reef com preços ao vivo para comparar, e verifica o código de qualquer outro token que você colar. A Handshake não avalia tokens: confira cada um antes de confiar. | 交易台列出 Reef 的代币及实时价格供对照，并对您粘贴的其他代币进行代码检查。Handshake 不审核代币，信任之前请自行核实。
+Handshake at a glance | Handshake de un vistazo | A Handshake em resumo | Handshake 概览
+Read live from chain 1404 each time you load this page. | Leído en vivo de la cadena 1404 cada vez que abres esta página. | Lido ao vivo da rede 1404 cada vez que você abre esta página. | 每次打开本页时实时读取自 1404 链。
+offers made so far | ofertas creadas hasta ahora | ofertas criadas até agora | 个报价（累计）
+On the current contract (v4.1) | En el contrato actual (v4.1) | No contrato atual (v4.1) | 当前合约（v4.1）
+BDAG held by the contract | BDAG en el contrato | BDAG no contrato | 合约持有的 BDAG
+Should always be 0: trades settle wallet to wallet | Siempre debería ser 0: todo va de billetera a billetera | Deve ser sempre 0: tudo vai de carteira para carteira | 应始终为 0：交易在钱包之间结算
+fee | comisión | taxa | 费用
+Fixed when an offer is made; capped at 3% in the contract | Se fija al crear la oferta; el contrato la limita al 3% | Fixada ao criar a oferta; o contrato a limita a 3% | 创建报价时固定；合约规定上限为 3%
+BDAG limit per offer | límite de BDAG por oferta | limite de BDAG por oferta | 单个报价的 BDAG 上限
+A beta limit until an independent audit | Un límite de la beta hasta una auditoría independiente | Um limite da beta até uma auditoria independente | 独立审计之前的测试版上限
+No limit | Sin límite | Sem limite | 无上限
+no limit | sin límite | sem limite | 无上限
+More from Undercurrent Works | Más de Undercurrent Works | Mais da Undercurrent Works | Undercurrent Works 的更多产品
+Other tools on chain 1404, free to use. | Otras herramientas en la cadena 1404, gratis. | Outras ferramentas na rede 1404, grátis. | 1404 链上的其他免费工具。
+The DEX for chain 1404: swaps, pools, token launches, and a Limit tab that posts orders as Handshake offers. | El DEX de la cadena 1404: intercambios, pools, lanzamientos y una pestaña Límite que publica órdenes como ofertas de Handshake. | A DEX da rede 1404: trocas, pools, lançamentos e uma aba Limite que publica ordens como ofertas da Handshake. | 1404 链的 DEX：兑换、资金池、代币发行，还有可将订单发布为 Handshake 报价的限价页。
+See the numbers ↗ | Ver los números ↗ | Ver os números ↗ | 查看数据 ↗
+Connect a wallet on the desk. Nothing to sign up for. | Conecta una billetera en la mesa. No hay que registrarse. | Conecte uma carteira na mesa. Não precisa se cadastrar. | 在交易台连接钱包即可，无需注册。
+Questions | Preguntas | Perguntas | 常见问题
+BlockDAG RPCs aren't answering right now, so pages may be slow to load. | Los RPC de BlockDAG no responden ahora, así que las páginas pueden tardar. | Os RPCs da BlockDAG não estão respondendo agora, então as páginas podem demorar. | BlockDAG 的 RPC 目前没有响应，页面加载可能较慢。
+## The notice before connecting
+Please read and accept the terms below. This only needs to happen once. | Lee y acepta los términos de abajo (en inglés). Solo hace falta una vez. | Leia e aceite os termos abaixo (em inglês). Só é preciso uma vez. | 请阅读并接受以下条款（英文）。只需一次。
+## The desk: a new offer
+not connected | sin conectar | não conectado | 未连接
+connected | conectada | conectada | 已连接
+PAUSED | EN PAUSA | PAUSADA | 已暂停
+Handshake is paused by the contract owner: new offers and fills are on hold. Your funds are in your own wallet, and you can still cancel your offers. | El dueño del contrato puso Handshake en pausa: no se pueden crear ni aceptar ofertas. Tus fondos están en tu billetera y puedes cancelar tus ofertas. | O dono do contrato pausou a Handshake: não é possível criar nem aceitar ofertas. Seus fundos estão na sua carteira e você ainda pode cancelar suas ofertas. | 合约所有者已暂停 Handshake：暂不能创建或成交报价。您的资金在自己的钱包中，仍可取消报价。
+Price check | Precios de referencia | Preços de referência | 价格参考
+Reef pools · BDAG · 24h · tap to make an offer | Pools de Reef · BDAG · 24 h · toca para crear una oferta | Pools da Reef · BDAG · 24h · toque para criar uma oferta | Reef 资金池 · BDAG · 24 小时 · 点击创建报价
+New offer | Nueva oferta | Nova oferta | 新报价
+I give BDAG, want token | Doy BDAG, quiero token | Dou BDAG, quero token | 我付 BDAG，换代币
+I give token, want BDAG | Doy token, quiero BDAG | Dou token, quero BDAG | 我付代币，换 BDAG
+ERC-20 token address | Dirección del token ERC-20 | Endereço do token ERC-20 | ERC-20 代币地址
+Paste the token's contract address, or pick one below. | Pega la dirección del contrato del token o elige uno abajo. | Cole o endereço do contrato do token ou escolha um abaixo. | 粘贴代币合约地址，或从下方选择。
+Where do I find it? | ¿Dónde la encuentro? | Onde encontro? | 在哪里可以找到？
+On the token's official website, or on a chain 1404 block explorer. It is not your wallet address, and not the token's name. Check that it's the address on | En el sitio oficial del token o en un explorador de la cadena 1404. No es la dirección de tu billetera ni el nombre del token. Comprueba que sea la dirección en | No site oficial do token ou em um explorador da rede 1404. Não é o endereço da sua carteira nem o nome do token. Confira se é o endereço | 在代币官方网站或 1404 链的区块浏览器上。它不是您的钱包地址，也不是代币名称。请确认它是
+this | esta | nesta | 本
+chain: the same token on another chain has a different one. | cadena: el mismo token en otra cadena tiene otra dirección. | rede: o mesmo token em outra rede tem outro endereço. | 链上的地址：同一代币在其他链上的地址不同。
+BDAG amount (you give) | Cantidad de BDAG (das) | Valor em BDAG (você dá) | BDAG 数量（您付出）
+Token amount (you want) | Cantidad del token (quieres) | Valor do token (você quer) | 代币数量（您想要）
+BDAG amount (you want) | Cantidad de BDAG (quieres) | Valor em BDAG (você quer) | BDAG 数量（您想要）
+Token amount (you give) | Cantidad del token (das) | Valor do token (você dá) | 代币数量（您付出）
+Fill at Reef price | Usar el precio de Reef | Usar o preço da Reef | 按 Reef 价格填写
+Restrict to a specific address (optional) | Limitar a una dirección (opcional) | Restringir a um endereço (opcional) | 限定给特定地址（可选）
+Offer ends | La oferta termina | A oferta termina | 报价截止
+In 1 hour | En 1 hora | Em 1 hora | 1 小时后
+In 1 day | En 1 día | Em 1 dia | 1 天后
+In 3 days | En 3 días | Em 3 dias | 3 天后
+In 7 days | En 7 días | Em 7 dias | 7 天后
+In 30 days | En 30 días | Em 30 dias | 30 天后
+Never (until you cancel it) | Nunca (hasta que la canceles) | Nunca (até você cancelar) | 永不（直到您取消）
+Create offer | Crear oferta | Criar oferta | 创建报价
+Create anyway | Crear de todos modos | Criar mesmo assim | 仍然创建
+🔒 Handshake only asks your wallet to approve what your open offers need. Never unlimited. | 🔒 Handshake solo pide a tu billetera aprobar lo que necesitan tus ofertas abiertas. Nunca sin límite. | 🔒 A Handshake só pede à sua carteira para aprovar o que suas ofertas abertas precisam. Nunca ilimitado. | 🔒 Handshake 只会请求授权您未成交报价所需的数量，绝不会请求无限授权。
+Popular on Reef: | Populares en Reef: | Populares na Reef: | Reef 热门：
+Search symbol, name or address | Busca por símbolo, nombre o dirección | Busque por símbolo, nome ou endereço | 搜索符号、名称或地址
+No Reef pool matches. You can still paste any token address above. | Ningún pool de Reef coincide. Puedes pegar arriba la dirección de cualquier token. | Nenhum pool da Reef corresponde. Você ainda pode colar acima o endereço de qualquer token. | 没有匹配的 Reef 资金池。您仍可在上方粘贴任何代币地址。
+All {a} tokens ▾ | Los {a} tokens ▾ | Todos os {a} tokens ▾ | 全部 {a} 种代币 ▾
+Close ▴ | Cerrar ▴ | Fechar ▴ | 收起 ▴
+{a} BDAG pool | pool de {a} BDAG | pool de {a} BDAG | {a} BDAG 资金池
+Use all | Usar todo | Usar tudo | 全部使用
+You have {a}. | Tienes {a}. | Você tem {a}. | 您有 {a}。
+Type one amount first. | Escribe primero una cantidad. | Digite um valor primeiro. | 请先输入一个数量。
+Checking against Reef… | Comparando con Reef… | Comparando com a Reef… | 正在与 Reef 对比…
+Your price: {a} | Tu precio: {a} | Seu preço: {a} | 您的价格：{a}
+Your price: | Tu precio: | Seu preço: | 您的价格：
+No Reef pool to compare with for this token, so double-check the amounts yourself. | No hay un pool de Reef para comparar este token: revisa bien las cantidades. | Não há um pool da Reef para comparar este token: confira bem os valores. | 该代币没有可供对比的 Reef 资金池，请自行仔细核对数量。
+In line with Reef right now ({a}). | Similar a Reef ahora mismo ({a}). | Parecido com a Reef agora ({a}). | 与 Reef 当前价格相近（{a}）。
+You'd receive {a} less than swapping on Reef right now | Recibirías {a} menos que intercambiando en Reef ahora | Você receberia {a} a menos do que trocando na Reef agora | 比现在在 Reef 上兑换少收到 {a}
+You're asking {a} more than Reef gives right now | Pides {a} más de lo que Reef da ahora | Você está pedindo {a} a mais do que a Reef dá agora | 您的要价比 Reef 目前给出的多 {a}
+({a}), so takers may prefer Reef and this may not fill. | ({a}), así que otros pueden preferir Reef y quizá nadie la acepte. | ({a}), então outros podem preferir a Reef e talvez ninguém aceite. | （{a}），因此对方可能更倾向 Reef，此报价可能无法成交。
+({a}), so takers may prefer Reef and this may not fill. That's a big gap, so check you haven't added a zero or swapped the two amounts. | ({a}), así que otros pueden preferir Reef y quizá nadie la acepte. Es mucha diferencia: revisa que no sobre un cero ni hayas cambiado las dos cantidades. | ({a}), então outros podem preferir a Reef e talvez ninguém aceite. É uma diferença grande: confira se não sobrou um zero nem trocou os dois valores. | （{a}），因此对方可能更倾向 Reef，此报价可能无法成交。差距很大，请检查是否多写了一个零，或把两个数量写反了。
+({a}). That's a big gap, so check you haven't added a zero or swapped the two amounts. | ({a}). Es mucha diferencia: revisa que no sobre un cero ni hayas cambiado las dos cantidades. | ({a}). É uma diferença grande: confira se não sobrou um zero nem trocou os dois valores. | （{a}）。差距很大，请检查是否多写了一个零，或把两个数量写反了。
+{a} here vs {b} on Reef | {a} aquí y {b} en Reef | {a} aqui e {b} na Reef | 此处 {a}，Reef 上 {b}
+That doesn't look like a valid address yet. | Aún no parece una dirección válida. | Ainda não parece um endereço válido. | 这看起来还不是有效地址。
+Checking this address on chain 1404… | Comprobando esta dirección en la cadena 1404… | Verificando este endereço na rede 1404… | 正在 1404 链上检查此地址…
+⚠ No contract found at this address on chain 1404 — check the address and that you're on the right network. | ⚠ No hay ningún contrato en esta dirección de la cadena 1404: revisa la dirección y la red. | ⚠ Nenhum contrato encontrado neste endereço na rede 1404: confira o endereço e a rede. | ⚠ 1404 链上此地址没有合约：请核对地址和网络。
+⚠ Found a contract here, but it doesn't look like a standard ERC-20 token (no symbol/decimals). Proceed with caution. | ⚠ Aquí hay un contrato, pero no parece un token ERC-20 estándar (sin símbolo ni decimales). Ten cuidado. | ⚠ Há um contrato aqui, mas não parece um token ERC-20 padrão (sem símbolo/decimais). Tenha cuidado. | ⚠ 此处有合约，但不像标准 ERC-20 代币（无符号/小数位）。请谨慎操作。
+Couldn't verify this address right now. | No se pudo comprobar esta dirección ahora. | Não foi possível verificar este endereço agora. | 暂时无法核实此地址。
+Token filled in from your link. Check its address, enter your amounts, then press Create offer. | El token viene de tu enlace. Revisa su dirección, escribe las cantidades y pulsa Crear oferta. | O token veio do seu link. Confira o endereço, digite os valores e toque em Criar oferta. | 代币由您的链接填入。请核对地址，输入数量，然后点击“创建报价”。
+Filled in from your Reef limit order. It stays open until you cancel it, unless you pick an end date. Check the amounts, then press Create offer. | Viene de tu orden límite de Reef. Sigue abierta hasta que la canceles, salvo que elijas una fecha. Revisa las cantidades y pulsa Crear oferta. | Veio da sua ordem limite da Reef. Fica aberta até você cancelar, a menos que escolha uma data. Confira os valores e toque em Criar oferta. | 由您的 Reef 限价单填入。除非选择截止日期，否则会一直有效直到您取消。请核对数量，然后点击“创建报价”。
+Filled in from your Reef limit order. Check the amounts, then press Create offer. | Viene de tu orden límite de Reef. Revisa las cantidades y pulsa Crear oferta. | Veio da sua ordem limite da Reef. Confira os valores e toque em Criar oferta. | 由您的 Reef 限价单填入。请核对数量，然后点击“创建报价”。
+Posting offer… | Publicando la oferta… | Publicando a oferta… | 正在发布报价…
+Last step: confirm the offer in your wallet (nothing is deposited)… | Último paso: confirma la oferta en tu billetera (no se deposita nada)… | Último passo: confirme a oferta na sua carteira (nada é depositado)… | 最后一步：在钱包中确认报价（不会存入任何资产）…
+Step 1 of 3: wrap {a} BDAG into WBDAG (stays in your wallet, 1:1). Confirm in your wallet… | Paso 1 de 3: convertir {a} BDAG en WBDAG (sigue en tu billetera, 1:1). Confirma en tu billetera… | Passo 1 de 3: converter {a} BDAG em WBDAG (fica na sua carteira, 1:1). Confirme na sua carteira… | 第 1 步，共 3 步：将 {a} BDAG 包装为 WBDAG（留在您的钱包中，1:1）。请在钱包中确认…
+Step 2 of 3: approve Handshake to move this WBDAG only if your offer is filled. Confirm in your wallet… | Paso 2 de 3: aprueba que Handshake mueva este WBDAG solo si alguien acepta tu oferta. Confirma en tu billetera… | Passo 2 de 3: aprove que a Handshake mova este WBDAG só se sua oferta for aceita. Confirme na sua carteira… | 第 2 步，共 3 步：授权 Handshake 仅在报价成交时转移这些 WBDAG。请在钱包中确认…
+Step 2 of 3: approve Handshake to move this WBDAG only if your offer is filled (the approval also covers your other open offers). Confirm in your wallet… | Paso 2 de 3: aprueba que Handshake mueva este WBDAG solo si alguien acepta tu oferta (también cubre tus otras ofertas abiertas). Confirma en tu billetera… | Passo 2 de 3: aprove que a Handshake mova este WBDAG só se sua oferta for aceita (também cobre suas outras ofertas abertas). Confirme na sua carteira… | 第 2 步，共 3 步：授权 Handshake 仅在报价成交时转移这些 WBDAG（该授权也涵盖您的其他未成交报价）。请在钱包中确认…
+Step 1 of 2: approve Handshake to move these tokens only if your offer is filled. Confirm in your wallet… | Paso 1 de 2: aprueba que Handshake mueva estos tokens solo si alguien acepta tu oferta. Confirma en tu billetera… | Passo 1 de 2: aprove que a Handshake mova estes tokens só se sua oferta for aceita. Confirme na sua carteira… | 第 1 步，共 2 步：授权 Handshake 仅在报价成交时转移这些代币。请在钱包中确认…
+Step 1 of 2: approve Handshake to move these tokens only if your offer is filled (the approval also covers your other open offers). Confirm in your wallet… | Paso 1 de 2: aprueba que Handshake mueva estos tokens solo si alguien acepta tu oferta (también cubre tus otras ofertas abiertas). Confirma en tu billetera… | Passo 1 de 2: aprove que a Handshake mova estes tokens só se sua oferta for aceita (também cobre suas outras ofertas abertas). Confirme na sua carteira… | 第 1 步，共 2 步：授权 Handshake 仅在报价成交时转移这些代币（该授权也涵盖您的其他未成交报价）。请在钱包中确认…
+Offer posted. Your funds stay in your wallet until someone fills it. | Oferta publicada. Tus fondos siguen en tu billetera hasta que alguien la acepte. | Oferta publicada. Seus fundos ficam na sua carteira até alguém aceitar. | 报价已发布。成交之前，资金一直留在您的钱包中。
+Get a Telegram message when it's filled or someone sends you a counter-offer | Recibe un mensaje de Telegram cuando se acepte o te hagan una contraoferta | Receba uma mensagem no Telegram quando for aceita ou alguém fizer uma contraproposta | 成交或有人还价时，通过 Telegram 通知我
+Get a Telegram message when one is filled or countered | Recibe un mensaje de Telegram cuando se acepte una o te hagan una contraoferta | Receba uma mensagem no Telegram quando uma for aceita ou tiver contraproposta | 报价成交或被还价时，通过 Telegram 通知我
+This price is far from Reef's (see the note above). Check the amounts, then press "Create anyway" if it's what you meant. | Este precio está lejos del de Reef (mira la nota de arriba). Revisa las cantidades y pulsa «Crear de todos modos» si es lo que quieres. | Este preço está longe do da Reef (veja a nota acima). Confira os valores e toque em "Criar mesmo assim" se for isso mesmo. | 此价格与 Reef 相差较大（见上方说明）。请核对数量，确认无误后点击“仍然创建”。
+Enter a valid token address. | Escribe una dirección de token válida. | Digite um endereço de token válido. | 请输入有效的代币地址。
+Restricted address isn't valid. | La dirección a la que limitas la oferta no es válida. | O endereço restrito não é válido. | 限定的地址无效。
+Connect your wallet first. | Conecta primero tu billetera. | Conecte sua carteira primeiro. | 请先连接钱包。
+Connect your wallet first, then try again. | Conecta primero tu billetera y vuelve a intentarlo. | Conecte sua carteira primeiro e tente de novo. | 请先连接钱包，然后重试。
+Connect your wallet first, then press Counter. | Conecta primero tu billetera y luego pulsa Contraoferta. | Conecte sua carteira primeiro e depois toque em Contraproposta. | 请先连接钱包，然后点击“还价”。
+## The desk: the market
+Offers | Ofertas | Ofertas | 报价
+All open | Todas abiertas | Todas abertas | 全部有效
+My offers | Mis ofertas | Minhas ofertas | 我的报价
+All | Todas | Todas | 全部
+Best price | Mejor precio | Melhor preço | 最优价格
+Newest | Más nuevas | Mais novas | 最新
+Oldest | Más antiguas | Mais antigas | 最早
+Largest | Más grandes | Maiores | 最大
+All tokens | Todos los tokens | Todos os tokens | 全部代币
+Loading offers from the chain… | Cargando ofertas de la cadena… | Carregando ofertas da rede… | 正在从链上加载报价…
+Load more | Cargar más | Carregar mais | 加载更多
+Connect your wallet to see your offers. | Conecta tu billetera para ver tus ofertas. | Conecte sua carteira para ver suas ofertas. | 连接钱包以查看您的报价。
+No open offers for "{a}". | No hay ofertas abiertas de «{a}». | Não há ofertas abertas de "{a}". | 没有“{a}”的有效报价。
+Hide the ones you can't fill | Ocultar las que no puedes aceptar | Ocultar as que você não pode aceitar | 隐藏您无法成交的报价
+Show {a} you can't fill right now | Mostrar {a} que no puedes aceptar ahora | Mostrar {a} que você não pode aceitar agora | 显示 {a} 个目前无法成交的报价
+Offers for you | Ofertas para ti | Ofertas para você | 给您的报价
+Only your wallet can accept these. | Solo tu billetera puede aceptarlas. | Só a sua carteira pode aceitar estas. | 只有您的钱包可以接受这些报价。
+You give | Das | Você dá | 您付出
+You get | Recibes | Você recebe | 您得到
+Taker pays | Paga quien acepta | Quem aceita paga | 接受方支付
+Taker gets | Recibe quien acepta | Quem aceita recebe | 接受方得到
+Selling {a} | Vendes {a} | Vendendo {a} | 出售 {a}
+Buying {a} | Compras {a} | Comprando {a} | 购买 {a}
+You sell {a} | Vendes {a} | Você vende {a} | 您卖出 {a}
+You buy {a} | Compras {a} | Você compra {a} | 您买入 {a}
+Sell {a} | Vende {a} | Vende {a} | 卖出 {a}
+Buy {a} | Compra {a} | Compra {a} | 买入 {a}
+Selling | Vendes | Vendendo | 出售
+Buying | Compras | Comprando | 购买
+You sell | Vendes | Você vende | 您卖出
+You buy | Compras | Você compra | 您买入
+Fill offer | Aceptar oferta | Aceitar oferta | 成交
+Fill | Aceptar | Aceitar | 成交
+Accept | Aceptar | Aceitar | 接受
+Counter | Contraoferta | Contraproposta | 还价
+Approve again | Aprobar otra vez | Aprovar de novo | 重新授权
+Details | Detalles | Detalhes | 详情
+private | privada | privada | 私密
+can't be filled now | no se puede aceptar ahora | não pode ser aceita agora | 目前无法成交
+open | abierta | aberta | 有效
+filled | completada | concluída | 已成交
+cancelled | cancelada | cancelada | 已取消
+expired | vencida | expirada | 已过期
+filled since your last visit | completada desde tu última visita | concluída desde sua última visita | 自上次访问后成交
+· your offer · open to anyone | · tu oferta · abierta a cualquiera | · sua oferta · aberta a qualquer pessoa | · 您的报价 · 对所有人开放
+ended | terminó | terminou | 已结束
+ends in {a} days | termina en {a} días | termina em {a} dias | {a} 天后结束
+ends in 1 day | termina en 1 día | termina em 1 dia | 1 天后结束
+ends in {a} hours | termina en {a} horas | termina em {a} horas | {a} 小时后结束
+ends in 1 hour | termina en 1 hora | termina em 1 hora | 1 小时后结束
+ends in {a} minutes | termina en {a} minutos | termina em {a} minutos | {a} 分钟后结束
+ends in 1 minute | termina en 1 minuto | termina em 1 minuto | 1 分钟后结束
+only for {a} | solo para {a} | só para {a} | 仅限 {a}
+{a}% better than Reef | {a}% mejor que Reef | {a}% melhor que a Reef | 比 Reef 好 {a}%
+{a}% worse than Reef | {a}% peor que Reef | {a}% pior que a Reef | 比 Reef 差 {a}%
+About the same as swapping on | Más o menos igual que intercambiar en | Quase igual a trocar na | 与在以下平台兑换大致相同：
+right now ({a}). | ahora mismo ({a}). | agora ({a}). | 目前（{a}）。
+For the person filling it: {a}% more than swapping the same amount on | Para quien la acepta: {a}% más que intercambiar la misma cantidad en | Para quem aceita: {a}% a mais do que trocar o mesmo valor na | 对成交方而言：比兑换相同数量多 {a}%，对比平台：
+For the person filling it: {a}% less than swapping the same amount on | Para quien la acepta: {a}% menos que intercambiar la misma cantidad en | Para quem aceita: {a}% a menos do que trocar o mesmo valor na | 对成交方而言：比兑换相同数量少 {a}%，对比平台：
+Reef liquidity {a} BDAG · LP lock unknown. | Liquidez en Reef: {a} BDAG · bloqueo de LP desconocido. | Liquidez na Reef: {a} BDAG · bloqueio de LP desconhecido. | Reef 流动性 {a} BDAG · LP 锁定情况未知。
+Reef liquidity {a} BDAG · {b}% of LP locked or burned (take care). | Liquidez en Reef: {a} BDAG · {b}% del LP bloqueado o quemado (ten cuidado). | Liquidez na Reef: {a} BDAG · {b}% do LP bloqueado ou queimado (tenha cuidado). | Reef 流动性 {a} BDAG · {b}% 的 LP 已锁定或销毁（请小心）。
+Reef liquidity {a} BDAG · {b}% of LP locked or burned. | Liquidez en Reef: {a} BDAG · {b}% del LP bloqueado o quemado. | Liquidez na Reef: {a} BDAG · {b}% do LP bloqueado ou queimado. | Reef 流动性 {a} BDAG · {b}% 的 LP 已锁定或销毁。
+Reef liquidity {a} BDAG · LP lock unknown (take care). | Liquidez en Reef: {a} BDAG · bloqueo de LP desconocido (ten cuidado). | Liquidez na Reef: {a} BDAG · bloqueio de LP desconhecido (tenha cuidado). | Reef 流动性 {a} BDAG · LP 锁定情况未知（请小心）。
+Chart and safety report | Gráfico e informe de seguridad | Gráfico e relatório de segurança | 图表与安全报告
+No Reef pool for this token, so there's no market price to check against. | Este token no tiene pool en Reef, así que no hay precio de mercado para comparar. | Este token não tem pool na Reef, então não há preço de mercado para comparar. | 该代币没有 Reef 资金池，因此没有可对照的市场价格。
+Check the token's safety report | Mira el informe de seguridad del token | Veja o relatório de segurança do token | 查看代币安全报告
+before trading. | antes de operar. | antes de negociar. | ，再进行交易。
+Nobody can fill this right now. Your wallet is short of funds for it, or Handshake's approval was removed. Press Approve again to fix the approval, or cancel the offer. | Nadie puede aceptarla ahora. A tu billetera le faltan fondos o se quitó la aprobación de Handshake. Pulsa Aprobar otra vez o cancela la oferta. | Ninguém pode aceitar agora. Faltam fundos na sua carteira ou a aprovação da Handshake foi removida. Toque em Aprovar de novo ou cancele a oferta. | 目前无人能成交此报价。您的钱包资金不足，或 Handshake 的授权已被移除。请点击“重新授权”，或取消报价。
+The maker's wallet is short of funds, or they removed the approval. It comes back by itself when they fix that. | A la billetera de quien la hizo le faltan fondos, o quitó la aprobación. Volverá sola cuando lo arregle. | Faltam fundos na carteira de quem a criou, ou a aprovação foi removida. Ela volta sozinha quando isso for resolvido. | 创建者的钱包资金不足或已移除授权。对方处理后会自动恢复。
+It has ended, so nobody can fill it. Cancel it to free the amount for new offers. | Ya terminó, así que nadie puede aceptarla. Cancélala para liberar la cantidad para nuevas ofertas. | Já terminou, então ninguém pode aceitar. Cancele para liberar o valor para novas ofertas. | 已结束，无法成交。取消后可释放该数量用于新报价。
+bdag limit / offer | límite bdag / oferta | limite bdag / oferta | BDAG 上限 / 报价
+total offers | ofertas totales | total de ofertas | 报价总数
+protocol fee | comisión | taxa | 协议费
+wallet | billetera | carteira | 钱包
+network | red | rede | 网络
+Wallet | Billetera | Carteira | 钱包
+Recent fills | Operaciones recientes | Negociações recentes | 最近成交
+Reading fills from the chain… | Leyendo operaciones de la cadena… | Lendo negociações da rede… | 正在从链上读取成交记录…
+No fills yet. Trades show up here once an offer is filled. | Aún no hay operaciones. Aparecerán aquí cuando se acepte una oferta. | Ainda não há negociações. Elas aparecem aqui quando uma oferta é aceita. | 暂无成交。报价成交后会显示在这里。
+Copied! | ¡Copiado! | Copiado! | 已复制！
+Shared offer #{a} | Oferta compartida n.º {a} | Oferta compartilhada nº {a} | 分享的报价 #{a}
+Loading offer #{a}… | Cargando la oferta n.º {a}… | Carregando a oferta nº {a}… | 正在加载报价 #{a}…
+Couldn't find offer #{a}. Check the link, or try again in a moment. | No se encontró la oferta n.º {a}. Revisa el enlace o inténtalo en un momento. | Não foi possível encontrar a oferta nº {a}. Confira o link ou tente de novo em instantes. | 找不到报价 #{a}。请检查链接或稍后重试。
+This offer has already been filled. | Esta oferta ya fue aceptada. | Esta oferta já foi aceita. | 此报价已成交。
+This offer has expired. | Esta oferta venció. | Esta oferta expirou. | 此报价已过期。
+This offer was cancelled by its maker. | Quien hizo esta oferta la canceló. | Quem criou esta oferta a cancelou. | 此报价已被创建者取消。
+## The desk: filling an offer
+You pay | Pagas | Você paga | 您支付
+Go back | Volver | Voltar | 返回
+after the {a} fee | después de la comisión de {a} | depois da taxa de {a} | 扣除 {a} 费用后
+{a} contract | contrato de {a} | contrato de {a} | {a} 合约
+About the same as swapping on Reef right now. | Más o menos igual que intercambiar en Reef ahora. | Quase igual a trocar na Reef agora. | 与目前在 Reef 上兑换大致相同。
+There's no Reef price to compare with. Check the token before you trade it. | No hay precio de Reef para comparar. Revisa el token antes de operar. | Não há preço da Reef para comparar. Confira o token antes de negociar. | 没有 Reef 价格可对比。交易前请核实该代币。
+You get {a}% more than swapping on Reef right now. | Recibes {a}% más que intercambiando en Reef ahora. | Você recebe {a}% a mais do que trocando na Reef agora. | 比目前在 Reef 上兑换多得 {a}%。
+You get {a}% less than swapping on Reef right now. Check it's what you want. | Recibes {a}% menos que intercambiando en Reef ahora. Comprueba que es lo que quieres. | Você recebe {a}% a menos do que trocando na Reef agora. Confira se é isso que você quer. | 比目前在 Reef 上兑换少得 {a}%。请确认这是您想要的。
+You get {a}% less than swapping on Reef right now. | Recibes {a}% menos que intercambiando en Reef ahora. | Você recebe {a}% a menos do que trocando na Reef agora. | 比目前在 Reef 上兑换少得 {a}%。
+Another token on this chain is also called {a}. Make sure this is the contract you want. | Otro token de esta cadena también se llama {a}. Asegúrate de que este es el contrato que quieres. | Outro token desta rede também se chama {a}. Confirme que este é o contrato que você quer. | 本链上另有一个代币也叫 {a}。请确认这是您想要的合约。
+Both sides move in one transaction. It can't be undone. | Ambas partes se mueven en una sola transacción. No se puede deshacer. | Os dois lados se movem em uma única transação. Não pode ser desfeito. | 双方资产在一笔交易内转移，无法撤销。
+Approving exactly {a} in your wallet… | Aprobando exactamente {a} en tu billetera… | Aprovando exatamente {a} na sua carteira… | 正在钱包中授权确切数量 {a}…
+Filling offer… | Aceptando la oferta… | Aceitando a oferta… | 正在成交…
+Confirm in your wallet… | Confirma en tu billetera… | Confirme na sua carteira… | 请在钱包中确认…
+Cancelling… | Cancelando… | Cancelando… | 正在取消…
+Cancelling your offer #{a} first. Confirm in your wallet… | Primero se cancela tu oferta n.º {a}. Confirma en tu billetera… | Primeiro sua oferta nº {a} é cancelada. Confirme na sua carteira… | 先取消您的报价 #{a}。请在钱包中确认…
+Unwrapping {a} of your WBDAG back into BDAG. Confirm in your wallet… | Convirtiendo {a} de tu WBDAG en BDAG. Confirma en tu billetera… | Convertendo {a} do seu WBDAG em BDAG. Confirme na sua carteira… | 正在将您的 {a} WBDAG 解包为 BDAG。请在钱包中确认…
+Approve {a}: exactly what your open offers in {b} promise. It stays in your wallet until someone fills one. Confirm in your wallet… | Aprueba {a}: exactamente lo que prometen tus ofertas abiertas en {b}. Sigue en tu billetera hasta que alguien acepte una. Confirma en tu billetera… | Aprove {a}: exatamente o que suas ofertas abertas em {b} prometem. Fica na sua carteira até alguém aceitar uma. Confirme na sua carteira… | 授权 {a}：正好是您 {b} 未成交报价所承诺的数量。成交之前一直留在您的钱包中。请在钱包中确认…
+Done. | Listo. | Pronto. | 完成。
+Done | Listo | Pronto | 完成
+You only hold {a}, but this offer needs {b}. Lower the amount or get more of the token first. | Solo tienes {a}, pero esta oferta necesita {b}. Baja la cantidad o consigue más del token. | Você só tem {a}, mas esta oferta precisa de {b}. Reduza o valor ou consiga mais do token. | 您仅持有 {a}，但此报价需要 {b}。请减少数量或先获取更多该代币。
+You only hold {a}, but filling this offer needs {b}. | Solo tienes {a}, pero aceptar esta oferta necesita {b}. | Você só tem {a}, mas aceitar esta oferta precisa de {b}. | 您仅持有 {a}，但成交此报价需要 {b}。
+During the beta, each offer can be at most {a}. Lower the amount and try again. | Durante la beta, cada oferta puede ser como máximo de {a}. Baja la cantidad e inténtalo de nuevo. | Durante a beta, cada oferta pode ser de no máximo {a}. Reduza o valor e tente de novo. | 测试版期间，单个报价最多为 {a}。请减少数量后重试。
+This offer can't be filled right now: the maker no longer has the funds or approval in their wallet, or it has expired. Nothing was sent. | Esta oferta no se puede aceptar ahora: quien la hizo ya no tiene los fondos o la aprobación, o ya venció. No se envió nada. | Esta oferta não pode ser aceita agora: quem a criou não tem mais os fundos ou a aprovação, ou ela expirou. Nada foi enviado. | 此报价目前无法成交：创建者的钱包已无相应资金或授权，或报价已过期。没有发送任何内容。
+Couldn't read this token from the chain just now. Nothing was sent. Try again in a moment. | No se pudo leer este token de la cadena ahora. No se envió nada. Inténtalo en un momento. | Não foi possível ler este token da rede agora. Nada foi enviado. Tente de novo em instantes. | 暂时无法从链上读取该代币。没有发送任何内容。请稍后重试。
+## The desk: a counter-offer
+Counter offer #{a} | Contraoferta a la n.º {a} | Contraproposta à nº {a} | 对报价 #{a} 还价
+They give | Da | A pessoa dá | 对方付出
+and want | y quiere | e quer | ，想要
+. Change the amounts to your price. | . Cambia las cantidades a tu precio. | . Mude os valores para o seu preço. | 。请将数量改为您的价格。
+You give ({a}) | Das ({a}) | Você dá ({a}) | 您付出（{a}）
+You want ({a}) | Quieres ({a}) | Você quer ({a}) | 您想要（{a}）
+These are the maker's own amounts. Change one, or close this and press Fill offer. | Son las cantidades de quien hizo la oferta. Cambia una, o cierra esto y pulsa Aceptar oferta. | Estes são os valores de quem criou a oferta. Mude um, ou feche isto e toque em Aceitar oferta. | 这是创建者的原数量。请更改其中一项，或关闭此窗口并点击“成交”。
+Counter-offer ends | La contraoferta termina | A contraproposta termina | 还价截止
+Only this maker can accept it. Your side stays in your wallet until then, and you can cancel any time. | Solo quien hizo esta oferta puede aceptarla. Lo tuyo sigue en tu billetera hasta entonces y puedes cancelar cuando quieras. | Só quem criou esta oferta pode aceitá-la. A sua parte fica na sua carteira até lá, e você pode cancelar quando quiser. | 只有该创建者可以接受。在此之前您的资产留在自己的钱包中，可随时取消。
+Send counter | Enviar contraoferta | Enviar contraproposta | 发送还价
+Copy a link to send them | Copiar un enlace para enviárselo | Copiar um link para enviar | 复制链接发给对方
+Counter-offer #{a} sent. The maker sees it at the top of their offers here, and on Telegram if they follow their wallet with Reef Sonar. | Contraoferta n.º {a} enviada. Quien hizo la oferta la verá arriba de sus ofertas, y en Telegram si sigue su billetera con Reef Sonar. | Contraproposta nº {a} enviada. Quem criou a oferta a verá no topo das ofertas dela aqui, e no Telegram se seguir a carteira com o Reef Sonar. | 还价 #{a} 已发送。创建者会在其报价列表顶部看到；若用 Reef Sonar 关注自己的钱包，也会在 Telegram 收到。
+## Errors
+You rejected the transaction. | Rechazaste la transacción. | Você recusou a transação. | 您已拒绝该交易。
+Insufficient funds for this transaction. | Fondos insuficientes para esta transacción. | Fundos insuficientes para esta transação. | 资金不足，无法完成此交易。
+This offer is no longer open. | Esta oferta ya no está abierta. | Esta oferta não está mais aberta. | 此报价已不再有效。
+You are not the counterparty for this offer. | Esta oferta es para otra billetera. | Esta oferta é para outra carteira. | 此报价并非面向您的钱包。
+Sent BDAG amount doesn't match the offer. | La cantidad de BDAG enviada no coincide con la oferta. | O valor de BDAG enviado não corresponde à oferta. | 发送的 BDAG 数量与报价不符。
+Handshake is paused right now: no new offers or fills. You can still cancel your offers. | Handshake está en pausa: no se pueden crear ni aceptar ofertas. Puedes cancelar las tuyas. | A Handshake está pausada: não é possível criar nem aceitar ofertas. Você ainda pode cancelar as suas. | Handshake 目前已暂停：无法创建或成交报价。您仍可取消自己的报价。
+The approval didn't go through. Approve, then try again. | La aprobación no se completó. Aprueba e inténtalo de nuevo. | A aprovação não foi concluída. Aprove e tente de novo. | 授权未成功。请授权后重试。
+Your wallet doesn't hold enough for this offer. | Tu billetera no tiene suficiente para esta oferta. | Sua carteira não tem o suficiente para esta oferta. | 您的钱包余额不足以完成此报价。
+That's your own offer. You can cancel it instead. | Esa oferta es tuya. Puedes cancelarla. | Essa oferta é sua. Você pode cancelá-la. | 这是您自己的报价。您可以取消它。
+The restricted address can't be your own wallet. | La dirección no puede ser tu propia billetera. | O endereço restrito não pode ser a sua própria carteira. | 限定地址不能是您自己的钱包。
+This token takes a fee or changes balances when it moves, so Handshake can't trade it. Nothing was sent. | Este token cobra una comisión o cambia los saldos al moverse, así que Handshake no puede usarlo. No se envió nada. | Este token cobra uma taxa ou muda os saldos ao se mover, então a Handshake não pode negociá-lo. Nada foi enviado. | 该代币在转移时会收取费用或改变余额，因此 Handshake 无法交易。没有发送任何内容。
+The token transfer failed: the maker's funds or approval may have changed. Nothing was sent. | La transferencia falló: los fondos o la aprobación de quien hizo la oferta pueden haber cambiado. No se envió nada. | A transferência falhou: os fundos ou a aprovação de quem criou a oferta podem ter mudado. Nada foi enviado. | 代币转账失败：创建者的资金或授权可能已变化。没有发送任何内容。
+That's above Handshake's beta limit per offer. Try a smaller amount. | Supera el límite de la beta por oferta. Prueba con menos cantidad. | Passa do limite da beta por oferta. Tente um valor menor. | 超出 Handshake 测试版的单个报价上限。请减少数量。
+The chain 1404 RPC didn't return a usable response for that query — it may be overloaded or rate-limiting. Try refreshing in a moment. | El RPC de la cadena 1404 no respondió bien: puede estar saturado. Actualiza en un momento. | O RPC da rede 1404 não respondeu bem: pode estar sobrecarregado. Atualize em instantes. | 1404 链的 RPC 未返回有效响应，可能过载或限流。请稍后刷新。
+A connection request is already waiting in your wallet. Open your wallet and approve it there. | Ya hay una solicitud de conexión en tu billetera. Ábrela y apruébala allí. | Já há um pedido de conexão na sua carteira. Abra-a e aprove lá. | 您的钱包中已有待处理的连接请求。请打开钱包批准。
+No RPC reachable right now | Ningún RPC responde ahora | Nenhum RPC responde agora | 目前没有可用的 RPC
+Check now | Comprobar ahora | Verificar agora | 立即检查
