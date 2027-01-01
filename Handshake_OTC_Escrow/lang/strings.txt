@@ -319,3 +319,21 @@ Cross-checking block hashes across responsive RPCs… | Comparando bloques entre
 ✓ All {a} responsive RPCs agree on block #{b}'s hash. | ✓ Los {a} RPC que responden coinciden en el bloque #{b}. | ✓ Os {a} RPCs que respondem concordam no bloco #{b}. | ✓ 有响应的 {a} 个 RPC 在区块 #{b} 上一致。
 ⚠ These RPCs do NOT agree on block #{a} — they may be serving different chain forks: {b} | ⚠ Estos RPC NO coinciden en el bloque #{a}: pueden seguir versiones distintas de la cadena: {b} | ⚠ Estes RPCs NÃO concordam no bloco #{a}: podem seguir versões diferentes da rede: {b} | ⚠ 这些 RPC 在区块 #{a} 上不一致，可能处于不同的分叉：{b}
 0x... — leave blank to allow anyone | 0x... — vacío: cualquiera | 0x... — vazio: qualquer pessoa | 0x... — 留空则任何人可成交
+
+## The menu's short lines (menu.js)
+The idea in one page | La idea en una página | A ideia em uma página | 一页看懂它的作用
+Step by step, with the fees | Paso a paso, con las comisiones | Passo a passo, com as taxas | 分步说明，包括费用
+What can go wrong, and who can do what | Qué puede salir mal y quién puede hacer qué | O que pode dar errado e quem pode fazer o quê | 可能的风险，以及谁有什么权限
+Short answers for beginners | Respuestas cortas para empezar | Respostas curtas para iniciantes | 新手简明问答
+What's done and what's next | Lo hecho y lo que viene | O que foi feito e o que vem | 已完成的和接下来的
+Projects we work with | Proyectos con los que trabajamos | Projetos com que trabalhamos | 与我们合作的项目
+How the contracts were checked | Cómo se revisaron los contratos | Como os contratos foram verificados | 合约是如何检查的
+Find a bug, earn SHARK | Encuentra un error y gana SHARK | Encontre um erro e ganhe SHARK | 发现漏洞，赢取 SHARK
+Tell us privately, by email | Avísanos en privado, por correo | Avise em particular, por e-mail | 通过邮件私下告诉我们
+Show your token's offers on your site | Muestra las ofertas de tu token en tu web | Mostre as ofertas do seu token no seu site | 在您的网站上显示代币报价
+Handshake in a few pages | Handshake en pocas páginas | Handshake em poucas páginas | 几页看懂 Handshake
+Swap, add liquidity, launch a token | Intercambia, aporta liquidez, lanza un token | Troque, adicione liquidez, lance um token | 兑换、提供流动性、发行代币
+Finds the best price across DEXs | Busca el mejor precio entre los DEX | Busca o melhor preço entre as DEXs | 在多个 DEX 中寻找最优价格
+Launch and trade new tokens | Lanza y opera tokens nuevos | Lance e negocie novos tokens | 发行和交易新代币
+Fill or cancel offers made on v4 | Toma o cancela ofertas creadas en la v4 | Aceite ou cancele ofertas criadas na v4 | 成交或取消在 v4 上创建的报价
+Fill or cancel offers made on v3 | Toma o cancela ofertas creadas en la v3 | Aceite ou cancele ofertas criadas na v3 | 成交或取消在 v3 上创建的报价
