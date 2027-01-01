@@ -28,6 +28,7 @@ a{color:var(--accent)}
 .btn{flex:none;font-size:12.5px;font-weight:600;text-decoration:none;border:1px solid var(--accent);color:var(--accent);padding:5px 10px;border-radius:8px;white-space:nowrap}
 .empty{color:var(--faint);font-size:13px;padding:14px 0;text-align:center}
 .foot{font-size:11px;color:var(--faint);margin-top:6px}
+.time{font-size:11.5px;color:var(--faint);margin:-4px 0 8px}.time.old{color:var(--give)}.w.old .card{opacity:.6}
 /* builder */
 .builder{max-width:720px;margin:0 auto;padding:28px 16px 48px}
 .builder h1{font-size:26px;margin:0 0 8px}
@@ -71,6 +72,8 @@ a{color:var(--accent)}
       return p;
     }));
   }
+  // The contract saying no is an answer. A node that doesn't answer isn't: then the list would look empty when it may not be.
+  const no = (e) => { if (e && e.code === "CALL_EXCEPTION") return null; throw e; };
   async function openOffers(p, token, limit) {
     const c = new ethers.Contract(ESCROW, ABI, p);
     const total = Number(await c.totalOffers());
@@ -78,10 +81,10 @@ a{color:var(--accent)}
     // Newest first, 20 at a time in parallel, looking back at most 400 offers.
     for (let id = total; id >= 1 && out.length < limit && total - id < 400; id -= 20) {
       const ids = []; for (let k = id; k > id - 20 && k >= 1; k--) ids.push(k);
-      const got = await Promise.all(ids.map((i) => c.getOffer(i).then((o) => ({ id: i, o })).catch(() => null)));
+      const got = await Promise.all(ids.map((i) => c.getOffer(i).then((o) => ({ id: i, o })).catch(no)));
       for (const g of got) {
         if (!g || Number(g.o.status) !== 1) continue;
-        if (!(await c.offerReady(g.id).catch(() => false))) continue; // expired, or the maker's funds moved
+        if (!(await c.offerReady(g.id).catch(no))) continue; // expired, or the maker's funds moved
         if (g.o.taker !== ethers.ZeroAddress) continue; // private offers stay private
         if (token && g.o.token.toLowerCase() !== token) continue;
         out.push(g);
@@ -91,8 +94,18 @@ a{color:var(--accent)}
     return out;
   }
 
+  // Read again every five minutes while someone can see it. Offers that couldn't be read again, or are over 15 minutes old,
+  // are dimmed and say so: one of them may already be filled or cancelled.
+  const EVERY = 300000, RETRY = 60000, OLD = 900000;
+  let at = 0, next = 0, busy = false, seen = true;
+  const clock = (ms) => new Date(ms).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  function markOld() {
+    const t = app.querySelector(".time"); if (!t) return;
+    t.textContent = `From ${clock(at)}, couldn't be updated. Some may be gone: Handshake shows the current ones.`; t.classList.add("old"); app.querySelector(".w").classList.add("old");
+  }
   async function widget(token, limit) {
-    app.innerHTML = '<div class="w"><div class="empty">Loading offers…</div></div>';
+    if (busy) return; busy = true; next = Date.now() + EVERY;
+    if (!at) app.innerHTML = '<div class="w"><div class="empty">Loading offers…</div></div>';
     try {
       const p = await pickProvider();
       let sym = "token", dec = 18;
@@ -120,12 +133,19 @@ a{color:var(--accent)}
         return `<div class="card"><div><div class="trade">${what}</div><div class="meta">${side} · offer #${id}</div></div><a class="btn" href="${SITE}/desk/#c=4.1&offer=${id}" target="_blank" rel="noopener">View &amp; fill</a></div>`;
       });
       const title = token ? `Open OTC offers for ${esc(sym)}` : "Open OTC offers";
-      app.innerHTML = `<div class="w"><div class="head"><b>${title}</b><a href="${SITE}/" target="_blank" rel="noopener">Handshake OTC</a></div>` +
+      app.innerHTML = `<div class="w"><div class="head"><b>${title}</b><a href="${SITE}/" target="_blank" rel="noopener">Handshake OTC</a></div><div class="time">Updated ${clock(Date.now())}</div>` +
         (cards.length ? cards.join("") : `<div class="empty">No open offers${token ? " for " + esc(sym) : ""} right now. <a href="${SITE}/" target="_blank" rel="noopener">Post one on Handshake</a>.</div>`) +
         `<div class="foot">Peer-to-peer OTC on chain 1404: funds stay in wallets until a trade settles. Unaudited beta: check the token address before you trade. Not for US/UK persons.</div></div>`;
+      at = Date.now();
     } catch (e) {
-      app.innerHTML = `<div class="w"><div class="empty">Couldn't reach the chain right now. <a href="${SITE}/" target="_blank" rel="noopener">Open Handshake</a>.</div></div>`;
-    }
+      next = Date.now() + RETRY;
+      if (at) markOld(); else app.innerHTML = `<div class="w"><div class="empty">Couldn't reach the chain right now. <a href="${SITE}/" target="_blank" rel="noopener">Open Handshake</a>.</div></div>`;
+    } finally { busy = false; }
+  }
+  function keepFresh(token, limit) {
+    const tick = () => { if (at && Date.now() - at > OLD) markOld(); if (seen && !document.hidden && Date.now() >= next) widget(token, limit); };
+    if (typeof IntersectionObserver !== "undefined") new IntersectionObserver((e) => { seen = e[0].isIntersecting; tick(); }).observe(document.body);
+    document.addEventListener("visibilitychange", tick); setInterval(tick, 5000); tick();
   }
 
   function builder() {
@@ -171,7 +191,7 @@ a{color:var(--accent)}
 
   const tokenParam = (q.get("token") || "").trim();
   const limit = Math.min(10, Math.max(1, parseInt(q.get("limit") || "5", 10) || 5));
-  if (q.has("token") || q.has("limit") || q.has("theme")) widget(ethers.isAddress(tokenParam) ? tokenParam.toLowerCase() : "", limit);
+  if (q.has("token") || q.has("limit") || q.has("theme")) keepFresh(ethers.isAddress(tokenParam) ? tokenParam.toLowerCase() : "", limit);
   else builder();
 })();
 </script>
