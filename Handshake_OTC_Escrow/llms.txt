@@ -7,7 +7,7 @@ Built by Undercurrent Works, alongside Reef DEX, Nodal and the Kitchen on chain 
 ## Using it
 
 - [Handshake](https://handshakeotc.fyi/): what Handshake is, how a trade works, and live figures read from the chain.
-- [OTC desk](https://handshakeotc.fyi/desk/): post an offer, browse open offers, fill one. Each open offer shows how its price compares with swapping the same amount on Reef DEX right now, plus the token's Reef liquidity and LP lock. Offers can end after 1, 7 or 30 days. "Counter" sends the maker a private offer at another price, which only they can accept.
+- [OTC desk](https://handshakeotc.fyi/desk/): post an offer, browse open offers, fill one. Each open offer shows how its price compares with swapping the same amount on Reef DEX right now, plus the token's Reef liquidity and LP lock. Offers can end after 1, 7 or 30 days. "Change price" on your own offer cancels it and posts the same one at a new price, with a new number and link. "Counter" sends the maker a private offer at another price, which only they can accept.
 - [How it works](https://handshakeotc.fyi/how-it-works/): what nobody can do (including us), how it's tested, FAQ.
 - [Roadmap](https://handshakeotc.fyi/roadmap/) and [Partners](https://handshakeotc.fyi/partners/).
 - [Embed widget](https://handshakeotc.fyi/embed/): show open offers on another site.

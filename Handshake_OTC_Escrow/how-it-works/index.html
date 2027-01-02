@@ -20,7 +20,7 @@
 <link rel="manifest" href="/manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="Handshake"><script src="/install.js?v=1" defer></script><script src="/menu.js?v=1" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/hs.css?v=14">
+<link rel="stylesheet" href="/hs.css?v=15">
 </head>
 <body class="page">
 <div class="wrap">
@@ -59,6 +59,7 @@
     <ul class="plain">
       <li><b>Making an offer:</b> the contract records only the terms and the fee at that moment. Your side stays in your wallet, covered by an approval for exactly that amount (BDAG is offered as WBDAG, see the FAQ).</li>
       <li><b>Filling an offer:</b> the taker sends their side and, in the same transaction, the contract moves yours to them. It checks each side receives exactly the agreed amount, or the whole trade is undone.</li>
+      <li><b>Changing your price:</b> has the market moved? Press <b>Change price</b> on your offer. Your wallet asks twice: the desk cancels the old offer, then posts the same one at the new price, so the two are never open together. The new offer has a new number and link, and pays the fee that applies on the day you change it. The contract itself can't alter an offer once it's made, and neither can we.</li>
       <li><b>Cancelling:</b> one transaction, any time. Nothing was deposited, so there is nothing to withdraw. You can also remove the approval under <b>Your approvals</b> on the desk.</li>
       <li><b>Private offers:</b> lock an offer to one wallet and only that wallet can fill it. Open offers can be filled by anyone.</li>
       <li><b>End date:</b> an offer ends after 1, 7 or 30 days, or stays until you cancel it. Nobody can fill it after that. Cancel an ended offer to free its amount for new ones.</li>

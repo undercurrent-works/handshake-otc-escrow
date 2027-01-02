@@ -263,6 +263,32 @@ You only hold {a}, but filling this offer needs {b}. | Solo tienes {a}, pero ace
 During the beta, each offer can be at most {a}. Lower the amount and try again. | Durante la beta, cada oferta puede ser como máximo de {a}. Baja la cantidad e inténtalo de nuevo. | Durante a beta, cada oferta pode ser de no máximo {a}. Reduza o valor e tente de novo. | 测试版期间，单个报价最多为 {a}。请减少数量后重试。
 This offer can't be filled right now: the maker no longer has the funds or approval in their wallet, or it has expired. Nothing was sent. | Esta oferta no se puede aceptar ahora: quien la hizo ya no tiene los fondos o la aprobación, o ya venció. No se envió nada. | Esta oferta não pode ser aceita agora: quem a criou não tem mais os fundos ou a aprovação, ou ela expirou. Nada foi enviado. | 此报价目前无法成交：创建者的钱包已无相应资金或授权，或报价已过期。没有发送任何内容。
 Couldn't read this token from the chain just now. Nothing was sent. Try again in a moment. | No se pudo leer este token de la cadena ahora. No se envió nada. Inténtalo en un momento. | Não foi possível ler este token da rede agora. Nada foi enviado. Tente de novo em instantes. | 暂时无法从链上读取该代币。没有发送任何内容。请稍后重试。
+## The desk: change price
+Change price | Cambiar precio | Mudar preço | 修改价格
+Change the price of #{a} | Cambiar el precio de la n.º {a} | Mudar o preço da nº {a} | 修改报价 #{a} 的价格
+and ask for | y pides | e pede | ，要价
+now. | ahora. | agora. | 。
+Same as Reef | Igual que Reef | Igual à Reef | 与 Reef 相同
+1% less | 1% menos | 1% menos | 减少 1%
+1% more | 1% más | 1% mais | 增加 1%
+New offer ends | La oferta nueva termina | A nova oferta termina | 新报价截止
+Same as now | Igual que ahora | Igual a agora | 与现在相同
+Your wallet asks twice: first to cancel the old offer, then to post the new one. They are never open together. The new offer gets a new number and link. | Tu billetera te pide confirmar dos veces: primero para cancelar la oferta anterior y luego para publicar la nueva. Nunca están abiertas las dos a la vez. La oferta nueva recibe otro número y otro enlace. | Sua carteira pede confirmação duas vezes: primeiro para cancelar a oferta antiga e depois para publicar a nova. As duas nunca ficam abertas ao mesmo tempo. A nova oferta recebe outro número e outro link. | 钱包会请您确认两次：先取消旧报价，再发布新报价。两者绝不会同时有效。新报价会有新的编号和链接。
+This offer isn't open any more. | Esta oferta ya no está abierta. | Esta oferta não está mais aberta. | 此报价已不再有效。
+Enter an amount. | Escribe una cantidad. | Digite um valor. | 请输入数量。
+New price: 1 {a} = {b} BDAG. | Precio nuevo: 1 {a} = {b} BDAG. | Novo preço: 1 {a} = {b} BDAG. | 新价格：1 {a} = {b} BDAG。
+New price: 1 {a} = {b} BDAG. You'd get {c} BDAG after the fee. | Precio nuevo: 1 {a} = {b} BDAG. Recibirías {c} BDAG después de la comisión. | Novo preço: 1 {a} = {b} BDAG. Você receberia {c} BDAG depois da taxa. | 新价格：1 {a} = {b} BDAG。扣除手续费后您将收到 {c} BDAG。
+No Reef price to compare with for this token, so check the amount yourself. | No hay precio en Reef para comparar con este token, así que revisa tú la cantidad. | Não há preço na Reef para comparar com este token, então confira o valor você mesmo. | 此代币在 Reef 上没有可比较的价格，请自行核对数量。
+This offer was made with another wallet. | Esta oferta se creó con otra billetera. | Esta oferta foi criada com outra carteira. | 此报价由另一个钱包创建。
+Checking your offer and balance… | Revisando tu oferta y tu saldo… | Verificando sua oferta e seu saldo… | 正在检查您的报价和余额…
+This offer is already cancelled. | Esta oferta ya está cancelada. | Esta oferta já está cancelada. | 此报价已经取消。
+Your open offers promise {a} and you hold {b}. Your offer stays as it is. | Tus ofertas abiertas prometen {a} y tienes {b}. Tu oferta queda como está. | Suas ofertas abertas prometem {a} e você tem {b}. A sua oferta fica como está. | 您的有效报价共承诺 {a}，而您持有 {b}。您的报价保持不变。
+You need a little more BDAG for the network fee. Your offer stays as it is. | Necesitas un poco más de BDAG para la comisión de red. Tu oferta queda como está. | Você precisa de um pouco mais de BDAG para a taxa de rede. A sua oferta fica como está. | 您需要更多 BDAG 支付网络费。您的报价保持不变。
+Step 1 of 2: cancel your offer #{a}. Confirm in your wallet… | Paso 1 de 2: cancela tu oferta n.º {a}. Confirma en tu billetera… | Passo 1 de 2: cancele a sua oferta nº {a}. Confirme na sua carteira… | 第 1 步，共 2 步：取消您的报价 #{a}。请在钱包中确认…
+New offer #{a} is open. It replaces #{b}. | La oferta nueva n.º {a} está abierta. Reemplaza a la n.º {b}. | A nova oferta nº {a} está aberta. Ela substitui a nº {b}. | 新报价 #{a} 已生效，取代报价 #{b}。
+Copy the new link | Copiar el enlace nuevo | Copiar o link novo | 复制新链接
+Offer #{a} is cancelled, but the new one isn't posted yet. | La oferta n.º {a} está cancelada, pero la nueva aún no se ha publicado. | A oferta nº {a} foi cancelada, mas a nova ainda não foi publicada. | 报价 #{a} 已取消，但新报价尚未发布。
+Post the new offer | Publicar la oferta nueva | Publicar a nova oferta | 发布新报价
 ## The desk: a counter-offer
 Counter offer #{a} | Contraoferta a la n.º {a} | Contraproposta à nº {a} | 对报价 #{a} 还价
 They give | Da | A pessoa dá | 对方付出
@@ -295,6 +321,9 @@ A connection request is already waiting in your wallet. Open your wallet and app
 No RPC reachable right now | Ningún RPC responde ahora | Nenhum RPC responde agora | 目前没有可用的 RPC
 Check now | Comprobar ahora | Verificar agora | 立即检查
 ## With both numbers
+({a} here vs {b} on Reef). | ({a} aquí y {b} en Reef). | ({a} aqui e {b} na Reef). | （此处 {a}，Reef 上 {b}）。
+Your offer: | Tu oferta: | Sua oferta: | 您的报价：
+Your offer: In line with Reef right now ({a} here vs {b} on Reef). | Tu oferta: similar a Reef ahora mismo ({a} aquí y {b} en Reef). | Sua oferta: parecida com a Reef agora ({a} aqui e {b} na Reef). | 您的报价：与 Reef 当前价格相近（此处 {a}，Reef 上 {b}）。
 In line with Reef right now ({a} here vs {b} on Reef). | Similar a Reef ahora mismo ({a} aquí y {b} en Reef). | Parecido com a Reef agora ({a} aqui e {b} na Reef). | 与 Reef 当前价格相近（此处 {a}，Reef 上 {b}）。
 ({a} here vs {b} on Reef), so takers may prefer Reef and this may not fill. | ({a} aquí y {b} en Reef), así que otros pueden preferir Reef y quizá nadie la acepte. | ({a} aqui e {b} na Reef), então outros podem preferir a Reef e talvez ninguém aceite. | （此处 {a}，Reef 上 {b}），因此对方可能更倾向 Reef，此报价可能无法成交。
 ({a} here vs {b} on Reef), so takers may prefer Reef and this may not fill. That's a big gap, so check you haven't added a zero or swapped the two amounts. | ({a} aquí y {b} en Reef), así que otros pueden preferir Reef y quizá nadie la acepte. Es mucha diferencia: revisa que no sobre un cero ni hayas cambiado las dos cantidades. | ({a} aqui e {b} na Reef), então outros podem preferir a Reef e talvez ninguém aceite. É uma diferença grande: confira se não sobrou um zero nem trocou os dois valores. | （此处 {a}，Reef 上 {b}），因此对方可能更倾向 Reef，此报价可能无法成交。差距很大，请检查是否多写了一个零，或把两个数量写反了。

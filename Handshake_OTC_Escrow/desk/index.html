@@ -26,10 +26,10 @@
 <link rel="icon" href="/favicon.ico?v=2" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="manifest" href="/manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="Handshake"><script src="/install.js?v=1" defer></script><script src="/menu.js?v=1" defer></script><script src="/lang.js?v=3" defer></script>
+<link rel="manifest" href="/manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="Handshake"><script src="/install.js?v=1" defer></script><script src="/menu.js?v=1" defer></script><script src="/lang.js?v=4" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/hs.css?v=14">
+<link rel="stylesheet" href="/hs.css?v=15">
 </head>
 <body>
 <div id="tosGateOverlay" class="tos-gate-overlay" style="display:none;">
@@ -420,6 +420,18 @@
   <div class="status-msg" id="counterStatus" aria-live="polite"></div>
   <div class="fd-btns"><button type="button" class="btn btn-outline" id="counterNo">Close</button><button type="button" class="btn btn-primary" id="counterYes">Send counter</button></div>
 </dialog>
+<dialog class="walletdlg filldlg" id="priceDialog" aria-labelledby="priceTitle">
+  <h3 id="priceTitle"></h3>
+  <p id="priceNow"></p>
+  <div class="field"><label for="pWant" id="pWantLabel"></label><input id="pWant" inputmode="decimal" autocomplete="off"></div>
+  <div class="pnudge"><button type="button" class="btn btn-outline btn-sm" id="pReef" hidden>Same as Reef</button><button type="button" class="btn btn-outline btn-sm" data-pn="-1">1% less</button><button type="button" class="btn btn-outline btn-sm" data-pn="1">1% more</button></div>
+  <p class="fd-note" id="pPrice" aria-live="polite"></p>
+  <p class="fd-note" id="pReefNote" aria-live="polite"></p>
+  <div class="field"><label for="pExpiry">New offer ends</label><select id="pExpiry"><option value="keep">Same as now</option><option value="86400">In 1 day</option><option value="604800">In 7 days</option><option value="2592000">In 30 days</option><option value="0">Never (until you cancel it)</option></select></div>
+  <p class="cnote">Your wallet asks twice: first to cancel the old offer, then to post the new one. They are never open together. The new offer gets a new number and link.</p>
+  <div class="status-msg" id="priceStatus" aria-live="polite"></div>
+  <div class="fd-btns"><button type="button" class="btn btn-outline" id="priceNo">Close</button><button type="button" class="btn btn-primary" id="priceYes">Change price</button></div>
+</dialog>
 <dialog class="walletdlg" id="walletDialog" aria-labelledby="walletDlgTitle">
   <button type="button" class="dclose" id="walletDlgClose" aria-label="Close">&times;</button>
   <h3 id="walletDlgTitle">Wallet</h3>
@@ -764,7 +776,7 @@
 
   function friendlyError(err) {
     const raw = err?.reason || err?.shortMessage || err?.message || String(err);
-    if (raw.includes("user rejected")) return "You rejected the transaction.";
+    if (raw.includes("user rejected") || raw === "rejected" || err?.code === "ACTION_REJECTED") return "You rejected the transaction.";
     if (raw.includes("insufficient funds")) return "Insufficient funds for this transaction.";
     if (raw.includes("not open")) return "This offer is no longer open.";
     if (raw.includes("not your offer")) return "You are not the counterparty for this offer.";
@@ -1216,7 +1228,7 @@ remaining provisions continue in full force.
     const n = (x, u) => `ends in ${x} ${u}${x === 1 ? "" : "s"}`;
     return left < 5400 ? n(Math.max(1, Math.round(left / 60)), "minute") : left < 172800 ? n(Math.round(left / 3600), "hour") : n(Math.round(left / 86400), "day");
   };
-  async function postOffer({ tokenAddr, amountNativeStr, amountTokenStr, giveNative, taker, expiresIn, say }) {
+  async function postOffer({ tokenAddr, amountNativeStr, amountTokenStr, giveNative, taker, expiresIn, endsAt, say }) {
     const code = await provider.getCode(tokenAddr);
     if (code === "0x") { say("No contract found at that address on chain 1404 — check the address and network.", "error"); return 0; }
     const token = new ethers.Contract(tokenAddr, ERC20_ABI, signer);
@@ -1272,7 +1284,7 @@ remaining provisions continue in full force.
     say("Last step: confirm the offer in your wallet (nothing is deposited)…");
     // The fee shown is the most this offer can be charged: if it rises before you sign, the create fails instead.
     const maxFee = currentFeeBps ?? Number(await contract.feeBps());
-    const expiresAt = expiresIn ? Math.floor(Date.now() / 1000) + expiresIn : 0; // set last, so the steps above don't use it up
+    const expiresAt = endsAt !== undefined ? endsAt : expiresIn ? Math.floor(Date.now() / 1000) + expiresIn : 0; // set last, so the steps above don't use it up
     const tx = await contract.createOffer(tokenAddr, amountTokenUnits, amountNativeWei, giveNative, taker, expiresAt, maxFee);
     say("Posting offer…");
     const rc = await tx.wait();
@@ -1916,6 +1928,7 @@ remaining provisions continue in full force.
     const answers = open && isRestricted && !isMaker && sameAddr(o.taker, userAddress) ? answered(o)[0] : null; // it answers one of your own offers
     const actions = (unavailable && isMaker ? `<button class="btn btn-primary btn-sm" data-action="reapprove" data-id="${id}">Approve again</button>` : "")
       + (canFill ? `<button class="btn btn-primary btn-sm" data-action="${o.makerGivesNative ? "fillGivingToken" : "fillGivingNative"}" data-id="${id}">${isRestricted ? "Accept" : "Fill offer"}</button>${isRestricted ? "" : `<button class="btn btn-outline btn-sm" data-counter="${id}" title="Suggest your own price to this maker">Counter</button>`}` : "")
+      + (open && isMaker && !unavailable ? `<button class="btn btn-outline btn-sm" data-reprice="${id}">Change price</button>` : "")
       + (canCancel ? `<button class="btn btn-danger btn-sm" data-action="cancel" data-id="${id}">Cancel</button>` : "");
     return { meta, sym, isMaker, open, isRestricted, unavailable, sells, who, pay, get, side, rowSide, each, actions, answers, dirClass: (sells ? "dir-give-native" : "dir-give-token") + (forBdag ? " for-bdag" : "") };
   }
@@ -2044,7 +2057,106 @@ remaining provisions continue in full force.
     } catch (err) { say(friendlyError(err), "error"); } finally { busy(false); }
   });
 
+  // ---- Change price (2 Jan 2027). No contract change: the contract can't edit an offer, so this cancels it and posts the
+  // same one again at the new price. Cancel first, so the two can never both be open and the same funds back the new one.
+  // What could stop the second step is checked before the first. If it still fails, the box stays open for that step alone.
+  let priceFor = null, priceSeq = 0, priceTimer = null; // priceFor: { id, o, meta, reef, gone: the old offer is cancelled }
+  async function openPrice(id, from) {
+    const o = await withReadFallback((p) => getReadContract(p).getOffer(id)), meta = await sureTokenMeta(o.token);
+    if (!sameAddr(o.maker, userAddress) || offerStatus(o) !== "Open") { const st = from.closest(".offer-card").querySelector(".status-msg"); st.className = "status-msg error"; st.textContent = "This offer isn't open any more."; loadOffers(); return; }
+    await getFeeBps();
+    priceFor = { id: Number(id), o, meta, reef: null, gone: false };
+    const tok = `${fullAmt(o.amountToken, meta.decimals)} ${escHtml(meta.symbol)}`, nat = `${fullAmt(o.amountNative, 18)} ${NATIVE_SYMBOL}`;
+    cEl("priceTitle").textContent = `Change the price of #${id}`;
+    cEl("priceNow").innerHTML = `You give <b>${o.makerGivesNative ? nat : tok}</b> and ask for <b>${o.makerGivesNative ? tok : nat}</b> now.`;
+    cEl("pWantLabel").textContent = `You want (${o.makerGivesNative ? meta.symbol : NATIVE_SYMBOL})`;
+    cEl("pWant").value = ethers.formatUnits(o.makerGivesNative ? o.amountToken : o.amountNative, o.makerGivesNative ? meta.decimals : 18).replace(/\.0$/, "");
+    const keep = cEl("pExpiry").options[0], ending = Number(o.expiresAt) && Number(o.expiresAt) - Date.now() / 1000 < 600;
+    keep.hidden = keep.disabled = !!ending; cEl("pExpiry").value = ending ? "604800" : "keep";
+    cEl("pReef").hidden = true; cEl("pReefNote").textContent = ""; cEl("pWant").disabled = false;
+    cEl("priceStatus").textContent = ""; cEl("priceStatus").className = "status-msg"; cEl("priceYes").hidden = false; cEl("priceYes").textContent = "Change price"; cEl("priceNo").textContent = "Close"; cEl("priceNo").disabled = false;
+    priceShow(); cEl("priceDialog").showModal(); cEl("pWant").focus();
+  }
+  function priceAmounts() {
+    const { o, meta } = priceFor, w = cEl("pWant").value.trim().replace(/,/g, "");
+    try { const v = ethers.parseUnits(w, o.makerGivesNative ? meta.decimals : 18); return v > 0n ? { amountNative: o.makerGivesNative ? o.amountNative : v, amountToken: o.makerGivesNative ? v : o.amountToken } : null; } catch (e) { return null; }
+  }
+  function priceShow() {
+    const a = priceAmounts(), { o, meta, gone } = priceFor, seq = ++priceSeq, note = cEl("pReefNote"); clearTimeout(priceTimer);
+    const same = a && a.amountNative === o.amountNative && a.amountToken === o.amountToken && cEl("pExpiry").value === "keep";
+    cEl("priceYes").disabled = !a || (same && !gone);
+    if (!a) { cEl("pPrice").textContent = "Enter an amount."; note.textContent = ""; return; }
+    const fee = (a.amountNative * BigInt(currentFeeBps ?? 25)) / 10000n;
+    cEl("pPrice").textContent = `New price: 1 ${meta.symbol} = ${fmtNum(unitPrice(a, meta.decimals))} ${NATIVE_SYMBOL}.${o.makerGivesNative ? "" : ` You'd get ${shortAmt(a.amountNative - fee, 18)} ${NATIVE_SYMBOL} after the fee.`}`;
+    priceTimer = setTimeout(async () => {
+      const c = await makerVsReef(o.makerGivesNative, o.token, a.amountNative, a.amountToken, currentFeeBps ?? 25, meta).catch(() => null);
+      if (seq !== priceSeq) return;
+      if (!c) { note.className = "fd-note"; note.textContent = "No Reef price to compare with for this token, so check the amount yourself."; return; }
+      const v = makerVerdict(c); note.className = "fd-note" + (v.level === "ok" ? " ok" : " warn"); note.innerHTML = v.html;
+      priceFor.reef = c.reef; cEl("pReef").hidden = false;
+    }, 350);
+  }
+  function setWant(v) { // a raw amount into the box, kept to 6 significant figures
+    const dec = priceFor.o.makerGivesNative ? priceFor.meta.decimals : 18, cut = 10n ** BigInt(Math.max(0, v.toString().length - 6));
+    cEl("pWant").value = ethers.formatUnits((v / cut) * cut || v, dec).replace(/\.0$/, ""); priceShow();
+  }
+  cEl("pReef").addEventListener("click", () => { // what Reef would give you for the same amount; in BDAG, before Handshake's fee
+    const { o, reef } = priceFor; if (reef) setWant(o.makerGivesNative ? reef : (reef * 10000n) / (10000n - BigInt(currentFeeBps ?? 25)));
+  });
+  document.querySelectorAll("#priceDialog [data-pn]").forEach((b) => b.addEventListener("click", () => {
+    const a = priceAmounts(); if (a) setWant(((priceFor.o.makerGivesNative ? a.amountToken : a.amountNative) * BigInt(100 + Number(b.dataset.pn))) / 100n);
+  }));
+  cEl("pWant").addEventListener("input", priceShow); cEl("pExpiry").addEventListener("change", priceShow);
+  cEl("priceNo").addEventListener("click", () => cEl("priceDialog").close());
+  cEl("priceDialog").addEventListener("cancel", (e) => { if (cEl("priceNo").disabled) e.preventDefault(); }); // not while the wallet is open
+  cEl("priceYes").addEventListener("click", async () => {
+    const a = priceAmounts(), job = priceFor, { id, o, meta } = job, st = cEl("priceStatus"); if (!a) return;
+    const say = (t, cls) => { st.textContent = t; st.className = "status-msg" + (cls ? " " + cls : ""); }, stop = (t) => say(t, "error");
+    const busy = (yes) => { ["priceYes", "priceNo", "pWant", "pExpiry", "pReef"].forEach((x) => { cEl(x).disabled = yes; }); document.querySelectorAll("#priceDialog [data-pn]").forEach((b) => { b.disabled = yes; }); };
+    const giveNative = o.makerGivesNative, asset = giveNative ? WBDAG_ADDRESS : o.token, gives = giveNative ? o.amountNative : o.amountToken, sym = giveNative ? "WBDAG" : meta.symbol, dec = giveNative ? 18 : meta.decimals;
+    busy(true); filling++; let stopped = "";
+    try {
+      if (!sameAddr(o.maker, userAddress)) return stop("This offer was made with another wallet.");
+      if (await isSanctioned(userAddress)) return stop(SANCTION_MSG);
+      if (o.taker !== ethers.ZeroAddress && await isSanctioned(o.taker)) return stop("That wallet is on a sanctions list, so an offer can't be made for it.");
+      if (!job.gone) { // everything that would stop the new offer, before the old one is touched
+        say("Checking your offer and balance…");
+        const [now, isPaused, capNative, capToken, held, promised, gasBal] = await withReadFallback((p) => { const c = getReadContract(p);
+          return Promise.all([c.getOffer(id), c.paused(), c.maxOfferAmount(ethers.ZeroAddress), c.maxOfferAmount(o.token), new ethers.Contract(asset, ERC20_ABI, p).balanceOf(userAddress), c.committed(userAddress, asset), p.getBalance(userAddress)]); });
+        if (Number(now.status) !== 1) { loadOffers(); return stop(Number(now.status) === 2 ? "This offer has already been filled." : "This offer is already cancelled."); }
+        if (isPaused) return stop("Handshake is paused right now: no new offers or fills. You can still cancel your offers.");
+        const over = capNative > 0n && a.amountNative > capNative ? `${ethers.formatEther(capNative)} ${NATIVE_SYMBOL}` : capToken > 0n && a.amountToken > capToken ? `${ethers.formatUnits(capToken, meta.decimals)} ${meta.symbol}` : "";
+        if (over) return stop(`During the beta, each offer can be at most ${over}. Lower the amount and try again.`);
+        const need = promised > gives ? promised : gives;
+        if (held < need) return stop(`Your open offers promise ${fullAmt(need, dec)} ${sym} and you hold ${fullAmt(held, dec)}. Your offer stays as it is.`);
+        const gas = await provider.getFeeData().then((f) => (f.maxFeePerGas || f.gasPrice || 0n) * 600000n).catch(() => 0n);
+        if (gasBal === 0n || gasBal < gas) return stop(`You need a little more ${NATIVE_SYMBOL} for the network fee. Your offer stays as it is.`);
+        say(`Step 1 of 2: cancel your offer #${id}. Confirm in your wallet…`);
+        await (await contract.cancelOffer(id)).wait();
+        job.gone = true; const row = offerCache.get(id); if (row) row.status = "Cancelled";
+        for (let i = 0; i < 8; i++) { // until the wallet's own node no longer counts the old offer
+          if ((await contract.committed(userAddress, asset).catch(() => 0n)) <= promised - gives) break; await new Promise((r) => setTimeout(r, 1000));
+        }
+      }
+      const secs = cEl("pExpiry").value;
+      const newId = await postOffer({ tokenAddr: o.token, amountNativeStr: ethers.formatEther(a.amountNative), amountTokenStr: ethers.formatUnits(a.amountToken, meta.decimals), giveNative, taker: o.taker,
+        ...(secs === "keep" ? { endsAt: o.expiresAt } : { expiresIn: Number(secs) }), say: (t, cls) => { say(t, cls); stopped = cls === "error" ? t : ""; } });
+      if (!newId) return;
+      say(`New offer #${newId} is open. It replaces #${id}. `, "success"); job.done = true;
+      const b = Object.assign(document.createElement("button"), { type: "button", className: "link-btn", textContent: "Copy the new link" }); b.onclick = () => copyOfferLink(newId, b); st.append(b);
+      cEl("priceYes").hidden = true; cEl("priceNo").textContent = "Done";
+    } catch (err) { stopped = friendlyError(err); stop(stopped); } finally {
+      filling--; busy(false);
+      if (job.gone && !job.done) { // the old one is gone and the new one isn't there yet
+        st.textContent = `Offer #${id} is cancelled, but the new one isn't posted yet. `; st.className = "status-msg error"; if (stopped) st.append(document.createElement("br"), stopped);
+        cEl("priceYes").textContent = "Post the new offer";
+      }
+      if (job.gone) { refreshStats(); loadOffers(); }
+    }
+  });
+
   function attachOfferActions() {
+    document.querySelectorAll("[data-reprice]").forEach((b) => { if (b.dataset.bound) return; b.dataset.bound = "1"; b.addEventListener("click", () => openPrice(b.dataset.reprice, b).catch((e) => { const st = b.closest(".offer-card").querySelector(".status-msg"); st.textContent = friendlyError(e); st.className = "status-msg error"; })); });
     document.querySelectorAll("[data-counter]").forEach((b) => { if (b.dataset.bound) return; b.dataset.bound = "1"; b.addEventListener("click", () => openCounter(b.dataset.counter, b).catch((e) => { const st = b.closest(".offer-card").querySelector(".status-msg"); st.textContent = friendlyError(e); st.className = "status-msg error"; })); });
     document.querySelectorAll("[data-action]").forEach(btn => {
       if (btn.dataset.bound) return;
