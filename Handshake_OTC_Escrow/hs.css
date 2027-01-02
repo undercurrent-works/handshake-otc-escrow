@@ -886,6 +886,8 @@ dialog.filldlg .fd-note.ok { color: var(--dot-ok); } dialog.filldlg .fd-note.war
 .forme > p { margin: -6px 0 0; font-size: 12.5px; color: var(--ink-dim); }
 .offer-meta.answers { color: var(--ink); margin-top: 6px; }
 #counterDialog .field { margin-bottom: 14px; } #counterDialog .cnote { font-size: 12.5px; color: var(--ink-dim); }
+#priceDialog .field { margin-bottom: 12px; } #priceDialog .cnote { font-size: 12.5px; color: var(--ink-dim); } #priceDialog .status-msg { overflow-wrap: anywhere; } #priceDialog .status-msg:empty, #priceDialog .fd-note:empty { display: none; }
+.pnudge { display: flex; gap: 6px; margin: 0 0 12px; } .pnudge .btn { flex: 1 1 auto; min-width: 0; min-height: 40px; padding: 0 6px; }
 #counterDialog .status-msg { overflow-wrap: anywhere; } #counterDialog .status-msg:empty { display: none; }
 .fd-own { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 1.5; margin: 0 0 12px; } .fd-own input { margin-top: 3px; flex: none; }
 .fill-list { list-style: none; margin: 34px 0 0; padding: 0; }
